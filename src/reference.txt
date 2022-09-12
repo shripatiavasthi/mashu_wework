@@ -1,0 +1,77 @@
+Design Link : 
+https://xd.adobe.com/view/84f7e1c6-f9c5-47be-9147-8719aa182f62-d1a4/
+
+https://xd.adobe.com/view/02281b2b-0e1a-4a82-a51e-0e3b2a728d02-577b/
+
+React Navigation
+https://reactnavigation.org/ 
+npm install react-native-screens react-native-safe-area-context
+npm install @react-navigation/stack
+
+React Native Paper
+https://reactnativepaper.com/
+npm install react-native-paper
+
+React Native Vector Icons
+https://www.npmjs.com/package/react-native-vector-icons
+npm i react-native-vector-icons
+react-native link react-native-vector-icons
+
+React Native Svg
+https://www.npmjs.com/package/react-native-svg
+npm i react-native-svg
+
+React Native Svg transformer
+https://www.npmjs.com/package/react-native-svg-transformer
+npm i react-native-svg-transformer
+
+Axios
+https://www.npmjs.com/package/axios
+npm i axios
+
+React Native Async Storage
+https://www.npmjs.com/package/@react-native-async-storage/async-storage
+npm i @react-native-async-storage/async-storage
+
+React Native Environment
+https://www.npmjs.com/package/react-native-dotenv
+npm i react-native-dotenv
+
+React Native Gesture
+https://www.npmjs.com/package/react-native-gesture-handler
+npm i react-native-gesture-handler
+
+React Native Render HTML
+https://www.npmjs.com/package/react-native-render-html
+npm i react-native-render-html
+
+React Native Calendar
+https://github.com/wix/react-native-calendars
+npm install --save react-native-calendars
+
+React Native Range Slider
+https://github.com/githuboftigran/rn-range-slider
+
+
+
+
+Common Update:
+Sidebar navigation: 1
+
+Agent Dashboard:
+User Profile view: 1
+User Edit Profile, Rating Details: 3
+Quick Quotes, Protection Plan, Lead Managament: 1
+Insurer, Product Performace: 1.5
+Right Side Bar Graph: 1.5
+Add and Edit user KYC: 2.5
+
+Public Profile Desktop:
+2.5
+
+Mobile Responsive: 3
+
+
+Agent, Admin & Employee Dashboard: 12 days
+Agent Public Profile : 1.5 days
+Mobile Responsive: 4 days

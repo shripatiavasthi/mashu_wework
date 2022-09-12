@@ -1,0 +1,83 @@
+import React, { useCallback, useState } from 'react';
+import { View, Text } from 'react-native';
+import Slider from 'rn-range-slider';
+
+// assets
+import { COLORS } from '../../assets/styles/imports/variables';
+import { FONT_REGULAR, FONT_SIZE_16 } from '../../assets/styles/imports/typography';
+
+import Thumb from './thumb';
+import Rail from './rail';
+import RailSelected from './rail-selected';
+import Notch from './notch';
+import Label from './label';
+
+import {STYLE} from './style';
+import Btn from '../buttons/btn';
+import { useEffect } from 'react/cjs/react.production.min';
+
+
+const RangeSlider = (props) => {
+
+  const [rangeDisabled, setRangeDisabled] = useState(true);
+  const [low, setLow] = useState(1);
+  const [high, setHigh] = useState(21);
+  const [min, setMin] = useState(props.min);
+  const [max, setMax] = useState(props.max);
+  const [floatingLabel, setFloatingLabel] = useState(false);
+
+  const renderThumb = useCallback(() => <Thumb/>, []);
+  const renderRail = useCallback(() => <Rail/>, []);
+  const renderRailSelected = useCallback(() => <RailSelected/>, []);
+  const renderLabel = useCallback(value => <Label text={value}/>, []);
+  const renderNotch = useCallback(() => <Notch/>, []);
+  const handleValueChange = useCallback((low, high) => {
+    setLow(low);
+    setHigh(high);
+
+    console.log(low, high, "value")
+    props.onChange(low, high)
+  }, []);
+
+
+  return (
+    <View style={STYLE.sliderWrap}>
+      <Slider
+        style={STYLE.slider}
+        min={min}
+        max={max}
+        step={1}
+        // low={props.value}
+        disableRange={rangeDisabled}
+        floatingLabel={floatingLabel}
+        renderThumb={renderThumb}
+        renderRail={renderRail}
+        renderRailSelected={renderRailSelected}
+        renderLabel={renderLabel}
+        renderNotch={renderNotch}
+        onValueChanged={handleValueChange}
+      />
+      <View style={STYLE.sliderTextWrap}>
+        <View>
+          <Text style={[STYLE.labelText]}>{min}</Text>
+          <Text style={[STYLE.sliderSubTextText, {color: COLORS.greenColor}]}>{props.minLabel}</Text>
+        </View>
+        <View>
+          <Text style={[STYLE.labelText, {textAlign: "right"}]}>{max}</Text>
+          <Text style={[STYLE.sliderSubTextText, {color: COLORS.redColor}]}>{props.maxLabel}</Text>
+        </View>
+      </View>
+    </View>
+  );
+};
+
+RangeSlider.defaultProps = {
+  min: "",
+  max: "",
+  minLabel: "",
+  maxLabel: "",
+  onChange: () => {},
+  value: ""
+}
+
+export default RangeSlider;
