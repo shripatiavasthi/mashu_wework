@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import {Svg, Image as ImageSvg, SvgUri} from 'react-native-svg';
 import {TextInput, Button, IconButton} from 'react-native-paper';
+import moment from 'moment/moment';
 import RenderHTML from 'react-native-render-html';
 
 // splash screen
@@ -100,9 +101,11 @@ const HomeScreen = () => {
           <View style={[STYLE.titleWrap]}>
             <View style={[STYLE.titleWelcomeWrap]}>
               <Text style={[STYLE.titleLight]}>Welcome </Text>
-              <Text style={[STYLE.title]}>Lee Simon</Text>
+              <Text style={[STYLE.title]}>{loginState.username}</Text>
             </View>
-            <Text style={[STYLE.subTitle]}>Tuesday, Jul 13, 2022</Text>
+            <Text style={[STYLE.subTitle]}>
+              {moment(new Date()).format('dddd, MMM D, YYYY')}
+            </Text>
           </View>
           <View style={[STYLE.titleWrap]}>
             <Text style={[STYLE.title]}>Today</Text>

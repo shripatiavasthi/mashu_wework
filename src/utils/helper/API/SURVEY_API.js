@@ -1,0 +1,26 @@
+import axios from 'axios';
+
+// ! ENVIRONMENT VARIABLE
+import {ENVIRONMENT} from '@env';
+
+// ! BASE URL
+import URL from '../../config/constants';
+console.log('Linked link:', ENVIRONMENT);
+console.log(URL);
+console.log('Link: in SURVEY:', `${URL['BASE_URL_' + ENVIRONMENT]}/survey/all`);
+
+// * User Login.
+const surveyAPI = authToken =>
+  axios({
+    method: 'get',
+    url: `${URL['BASE_URL_' + ENVIRONMENT]}/survey/all`,
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${authToken}`,
+    },
+    validateStatus: false,
+  });
+
+export default SURVEY_API = {
+  SURVEY: surveyAPI,
+};
