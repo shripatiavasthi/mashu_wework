@@ -8,8 +8,8 @@ import {
   StatusBar,
 } from 'react-native';
 import {Svg, Image as ImageSvg, SvgUri} from 'react-native-svg';
-import { TextInput, Button, IconButton } from 'react-native-paper';
-
+import {TextInput, Button, IconButton, HelperText} from 'react-native-paper';
+import {Formik} from 'formik';
 
 // splash screen
 // import SplashScreen from 'react-native-splash-screen';
@@ -19,9 +19,13 @@ import {COLORS} from '../../../assets/styles/imports/variables';
 import {GLOBAL_STYLE} from '../../../assets/styles/global-style';
 import {FORM_STYLE} from '../../../assets/styles/imports/form-style';
 import THEMES from '../../../assets/styles/themes';
+import {STYLE} from './style';
 
 // images
-import {GLOBAL_IMAGES, GLOBAL_ILLUSTRATION} from '../../../assets/images/global-images';
+import {
+  GLOBAL_IMAGES,
+  GLOBAL_ILLUSTRATION,
+} from '../../../assets/images/global-images';
 import SurveySvg from '../../../assets/images/imports/illustration/survey.svg';
 import ProfileSvg from '../../../assets/images/imports/icons/profile.svg';
 import LockSvg from '../../../assets/images/imports/icons/lock.svg';
@@ -38,31 +42,73 @@ import {AuthContext} from '../../../redux/store';
 
 // navigation
 import {useIsFocused} from '@react-navigation/native';
-import { STYLE } from './style';
+
+// utils
+import USER_API from '../../../utils/helper/API/USER_API';
+import {storeData} from '../../../utils/helper/localStorage';
+import {FONT_SIZE_14} from '../../../assets/styles/imports/typography';
 
 const LoginScreen = () => {
   const isFocused = useIsFocused();
-  
+
   const [loading, setLoading] = useState(true);
+  const [errorMessage, setErrorMessage] = useState(null);
 
   const {dispatch} = useContext(AuthContext);
   const {loginState} = useContext(AuthContext);
   const [showPass, setShowPass] = useState(true);
 
-  useEffect(() => {
-   
-  }, []);
+  useEffect(() => {}, []);
 
-  const submitHandler = () => {
-    dispatch({
-      type: "LOGIN",
-      username: "test"
-    })
-  }
+  const submitHandler = data => {
+    setErrorMessage(null);
+
+    // ! Manually adding fcm_token to the user data
+    data['fcm_token'] = 'daaduwehf7efuefkusebgkus';
+
+    console.log(data);
+
+    // * Calling api on press and returning appropriate data accordingly.
+    // loginAPI(userData)
+    const authorize = async () => {
+      try {
+        const response = await USER_API.LOGIN(data);
+        if (response) {
+          let data = response.data;
+          console.log('API response data:', data);
+
+          if (data.status === 'success') {
+            console.log('Account has been found!');
+
+            // store authToken in local-storage
+            storeData('@authToken', data.access_token)
+              .then(res => console.log('Auth-token stored in local-storage'))
+              .catch(err => console.log(err));
+
+            // store username in local-storage
+            storeData('@username', data.username)
+              .then(res => console.log('Username stored in local-storage'))
+              .catch(err => console.log(err));
+
+            dispatch({
+              type: 'LOGIN',
+              username: data.username,
+              authToken: data.access_token,
+            });
+          } else {
+            setErrorMessage(data.message);
+          }
+        }
+      } catch (err) {
+        console.log(err);
+      }
+    };
+
+    authorize();
+  };
 
   return (
-    <SafeAreaView
-      style={[GLOBAL_STYLE.safeAreaView, GLOBAL_STYLE.bgColor]}>
+    <SafeAreaView style={[GLOBAL_STYLE.safeAreaView, GLOBAL_STYLE.bgColor]}>
       {isFocused && (
         <View
           style={{
@@ -84,89 +130,157 @@ const LoginScreen = () => {
         showsVerticalScrollIndicator={false}>
         <View style={[GLOBAL_STYLE.container]}>
           <View style={[STYLE.logoWrap]}>
-            <Image
-              source={GLOBAL_IMAGES.logo}
-              style={[STYLE.logo]}
-            />
+            <Image source={GLOBAL_IMAGES.logo} style={[STYLE.logo]} />
           </View>
           <View style={[STYLE.logoWrap]}>
-            <SurveySvg width="100%" height="195"/>
+            <SurveySvg width="100%" height="195" />
           </View>
           <View style={[STYLE.titleWrap]}>
-            <Text style={[STYLE.title]}>
-              Login
-            </Text>
+            <Text style={[STYLE.title]}>Login</Text>
           </View>
           <View style={[FORM_STYLE.formWrap]}>
-            <View style={[FORM_STYLE.formRow]}>
-              <TextInput
-                mode="outlined"
-                selectionColor={COLORS.primaryColor}
-                label="Username"
-                keyboardType="default"
-                style={[FORM_STYLE.inputText]}
-                theme={THEMES.inputTheme}
-                outlineColor={COLORS.textBorderColor}
-                placeholder="Username"
-                name="username"
-                // value={values.facebook}
-                // onChangeText={handleChange("facebook")}
-                // onBlur={handleBlur("facebook")}
-                right={
-                  <TextInput.Icon
-                    style={{ marginRight: 30, paddingLeft: 0 }}
-                    rippleColor="rgba(0,0,0,0)"
-                    onPress={() => {console.log("test")}}
-                    name={() => (
-                      <ProfileSvg/>
-                    )}
-                  />
+            <Formik
+              initialValues={{
+                username: '',
+                password: '',
+              }}
+              validate={values => {
+                const errors = {};
+                if (!values.username) {
+                  errors.username = 'Required';
                 }
-              />
-            </View>
-            <View style={[FORM_STYLE.formRow]}>
-              <TextInput
-                mode="outlined"
-                secureTextEntry={showPass}
-                selectionColor={COLORS.primaryColor}
-                label="Password"
-                style={[FORM_STYLE.inputText]}
-                theme={THEMES.inputTheme}
-                outlineColor={COLORS.textBorderColor}
-                placeholder="Password"
-                name="password"
-                // value={values.facebook}
-                // onChangeText={handleChange("facebook")}
-                // onBlur={handleBlur("facebook")}
-                right={
-                  <TextInput.Icon
-                    name={() => (
-                        <IconButton
-                          icon={({ color, size }) => (
-                            showPass ? <LockSvg width={size} height={size} /> : <UnLockSvg width={size} height={size} />
-                          )}
-                          size={24}
-                          onPress={() => { setShowPass(!showPass) }}
+                if (!values.password) {
+                  errors.password = 'Required';
+                }
+                // if (
+                //   !/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(
+                //     values.username,
+                //   ) &&
+                //   !/^[6789]\d{9}$/i.test(values.username)
+                // ) {
+                //   errors.username = 'Enter username';
+                // }
+                return errors;
+              }}
+              onSubmit={values => {
+                console.log('Values:', values);
+                submitHandler(values);
+              }}>
+              {({
+                handleChange,
+                handleBlur,
+                handleSubmit,
+                values,
+                errors,
+                touched,
+              }) => (
+                <React.Fragment>
+                  <View style={[FORM_STYLE.formRow]}>
+                    <TextInput
+                      mode="outlined"
+                      selectionColor={COLORS.primaryColor}
+                      label="Username"
+                      keyboardType="default"
+                      style={[FORM_STYLE.inputText]}
+                      theme={THEMES.inputTheme}
+                      outlineColor={COLORS.textBorderColor}
+                      placeholder="Username"
+                      name="username"
+                      onChangeText={handleChange('username')}
+                      onBlur={handleBlur('username')}
+                      value={values.username}
+                      error={
+                        errors.username && touched.username && errors.username
+                      }
+                      // value={values.facebook}
+                      // onChangeText={handleChange("facebook")}
+                      // onBlur={handleBlur("facebook")}
+                      right={
+                        <TextInput.Icon
+                          style={{marginRight: 30, paddingLeft: 0}}
+                          rippleColor="rgba(0,0,0,0)"
+                          onPress={() => {
+                            console.log('test');
+                          }}
+                          name={() => <ProfileSvg />}
                         />
+                      }
+                    />
+                    {errors.username && touched.username && errors.username && (
+                      <HelperText type="error" visible={errors.username}>
+                        {errors.username}
+                      </HelperText>
                     )}
-                    style={{ marginRight: 30, paddingLeft: 0 }}
-                  />
-                }
-              />
-            </View>
-            <View style={[FORM_STYLE.formRow, FORM_STYLE.btnWrap]}>
-              <Btn
-                label="Login"
-                mode="contained"
-                color={COLORS.primaryColor}
-                labelColor={COLORS.primaryDarkColor}
-                size="default"
-                // style={}
-                onPress={() => {
-                  submitHandler()
-                }}
-              />
-            </View>
+                  </View>
+                  <View style={[FORM_STYLE.formRow]}>
+                    <TextInput
+                      mode="outlined"
+                      secureTextEntry={showPass}
+                      selectionColor={COLORS.primaryColor}
+                      label="Password"
+                      style={[FORM_STYLE.inputText]}
+                      theme={THEMES.inputTheme}
+                      outlineColor={COLORS.textBorderColor}
+                      placeholder="Password"
+                      name="password"
+                      onChangeText={handleChange('password')}
+                      onBlur={handleBlur('password')}
+                      value={values.password}
+                      error={
+                        errors.password && touched.password && errors.password
+                      }
+                      // value={values.facebook}
+                      // onChangeText={handleChange("facebook")}
+                      // onBlur={handleBlur("facebook")}
+                      right={
+                        <TextInput.Icon
+                          name={() => (
+                            <IconButton
+                              icon={({color, size}) =>
+                                showPass ? (
+                                  <LockSvg width={size} height={size} />
+                                ) : (
+                                  <UnLockSvg width={size} height={size} />
+                                )
+                              }
+                              size={24}
+                              onPress={() => {
+                                setShowPass(!showPass);
+                              }}
+                            />
+                          )}
+                          style={{marginRight: 30, paddingLeft: 0}}
+                        />
+                      }
+                    />
+                    {errors.password && touched.password && errors.password && (
+                      <HelperText type="error" visible={errors.password}>
+                        {errors.password}
+                      </HelperText>
+                    )}
+                  </View>
+                  {errorMessage != null && (
+                    <HelperText
+                      style={{textAlign: 'center', fontSize: FONT_SIZE_14}}
+                      type="error"
+                      visible={errorMessage}>
+                      {errorMessage}
+                    </HelperText>
+                  )}
+                  <View style={[FORM_STYLE.formRow, FORM_STYLE.btnWrap]}>
+                    <Btn
+                      label="Login"
+                      mode="contained"
+                      color={COLORS.primaryColor}
+                      labelColor={COLORS.primaryDarkColor}
+                      size="default"
+                      // style={}
+                      onPress={handleSubmit}
+                    />
+                  </View>
+                </React.Fragment>
+              )}
+            </Formik>
           </View>
         </View>
       </ScrollView>

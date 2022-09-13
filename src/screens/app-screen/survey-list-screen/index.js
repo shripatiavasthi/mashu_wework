@@ -50,11 +50,32 @@ import {AuthContext} from '../../../redux/store';
 import {useIsFocused} from '@react-navigation/native';
 import {STYLE} from './style';
 
+// utils
+import SURVEY_API from '../../../utils/helper/API/SURVEY_API';
+
 const SurveyListScreen = () => {
   const {dispatch} = useContext(AuthContext);
   const {loginState} = useContext(AuthContext);
 
-  useEffect(() => {}, []);
+  const [surveyList, setSurveyList] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchSurvey = async token => {
+      try {
+        const res = await SURVEY_API.SURVEY(token);
+        let _data = res.data;
+        if (_data) {
+          console.log('SURVEY LIST: ', _data);
+          setSurveyList(_data?.list);
+          setIsLoading(false);
+        }
+      } catch (error) {
+        console.log(error);
+      }
+    };
+    fetchSurvey(loginState.authToken);
+  }, []);
 
   return (
     <SafeAreaView style={[GLOBAL_STYLE.safeAreaView, GLOBAL_STYLE.bgColor]}>
@@ -63,36 +84,44 @@ const SurveyListScreen = () => {
         barStyle={'dark-content'}
         homeAction={true}
       />
-      <ScrollView
-        style={[GLOBAL_STYLE.safeAreaView]}
-        contentInsetAdjustmentBehavior="automatic"
-        showsVerticalScrollIndicator={false}>
-        <View style={[GLOBAL_STYLE.container]}>
-          <View style={[STYLE.cardBlankWrap]}>
-            <InfoCard
-              image={<SurveySvg />}
-              title="Workforce survey"
-              btn={
-                <View style={[STYLE.btnWrap]}>
-                  <Btn
-                    label=""
-                    mode="contained"
-                    color={COLORS.primaryColor}
-                    labelColor={COLORS.primaryDarkColor}
-                    size="default"
-                    icon={<ArrowRightSvg style={{marginLeft: 20}} />}
-                    onPress={() => {
-                      NavigationService.navigate('survey-quiz-screen');
-                    }}
-                    // onPress={() => {}}
+      {isLoading ? (
+        <Loader />
+      ) : (
+        <ScrollView
+          style={[GLOBAL_STYLE.safeAreaView]}
+          contentInsetAdjustmentBehavior="automatic"
+          showsVerticalScrollIndicator={false}>
+          <View style={[GLOBAL_STYLE.container]}>
+            {surveyList.map((item, index) => {
+              return (
+                <View key={index} style={[STYLE.cardBlankWrap]}>
+                  <InfoCard
+                    image={<SurveySvg />}
+                    title={item.survey_name}
+                    btn={
+                      <View style={[STYLE.btnWrap]}>
+                        <Btn
+                          label=""
+                          mode="contained"
+                          color={COLORS.primaryColor}
+                          labelColor={COLORS.primaryDarkColor}
+                          size="default"
+                          icon={<ArrowRightSvg style={{marginLeft: 20}} />}
+                          onPress={() => {
+                            NavigationService.navigate('survey-quiz-screen');
+                          }}
+                          // onPress={() => {}}
+                        />
+                      </View>
+                    }
                   />
                 </View>
-              }
-            />
+              );
+            })}
           </View>
-        </View>
-        <View style={{height: 100}}></View>
-      </ScrollView>
+          <View style={{height: 100}}></View>
+        </ScrollView>
+      )}
     </SafeAreaView>
   );
 };

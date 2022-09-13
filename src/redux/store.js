@@ -3,6 +3,7 @@ import React from 'react';
 // * Initial state of the redux.
 export const initialState = {
   username: null,
+  authToken: null,
   permissions: true,
   inProgress: false,
   isCompleted: false,
@@ -16,6 +17,7 @@ export const loginReducer = (prevState, action) => {
       return {
         ...prevState,
         username: action.username,
+        authToken: action.authToken,
       };
       break;
 
@@ -23,6 +25,7 @@ export const loginReducer = (prevState, action) => {
       return {
         ...prevState,
         username: null,
+        authToken: null,
       };
       break;
 

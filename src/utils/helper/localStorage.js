@@ -18,3 +18,12 @@ export const getData = async key => {
     console.log(error);
   }
 };
+
+// Remove data from local-storage
+export const removeData = async key => {
+  try {
+    await AsyncStorage.removeItem(key);
+  } catch (error) {
+    console.log(error);
+  }
+};
