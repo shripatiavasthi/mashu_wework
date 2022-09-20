@@ -19,7 +19,6 @@ target 'weworksmart' do
     :app_path => "#{Pod::Config.instance.installation_root}/.."
   )
 
-  pod 'RNSVG', :path => '../node_modules/react-native-svg'
 
   target 'weworksmartTests' do
     inherit! :complete
