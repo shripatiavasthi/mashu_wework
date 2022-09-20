@@ -7,7 +7,7 @@ import {
   SafeAreaView,
 } from 'react-native';
 import {SvgUri} from 'react-native-svg';
-
+import moment from 'moment';
 import {Text, ProgressBar} from 'react-native-paper';
 
 // styles
@@ -29,7 +29,9 @@ const SurveyPendingCard = props => {
   const [currentQuiz, setCurrentQuiz] = useState(0);
   const {loginState} = useContext(AuthContext);
 
-  useEffect(() => {}, []);
+  useEffect(() => {
+    console.log(props);
+  }, [props]);
 
   return (
     <View style={[STYLE.cardWrap]}>
@@ -39,15 +41,16 @@ const SurveyPendingCard = props => {
       <View style={[STYLE.cardContentWrap]}>
         <View style={[STYLE.titleWrap]}>
           <Text style={[STYLE.title]}>Workforce survey</Text>
-          <Text style={[STYLE.subTitle]}>Jul 05, 2022 | 2:15 pm</Text>
+          <Text style={[STYLE.subTitle]}>
+            {moment(props.date).format('MMM D, YYYY | h:mm a')}
+          </Text>
         </View>
       </View>
       <View style={[STYLE.cardFootertWrap]}>
         <View style={[STYLE.progressWrap]}>
           <View style={[STYLE.progressCountWrap]}>
             <Text style={[STYLE.progressCountBold]}>
-              {Math.round((loginState.currentQuiz / SURVEY_QUIZ.length) * 100)}{' '}
-              %
+              {Math.round((loginState.currentQuiz / props.length) * 100)} %
             </Text>
             <Text style={[STYLE.progressCount]}> of survey completed</Text>
           </View>

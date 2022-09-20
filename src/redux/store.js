@@ -8,6 +8,12 @@ export const initialState = {
   inProgress: false,
   isCompleted: false,
   currentQuiz: 0,
+  currentSurveyId: null,
+  answerId: null,
+  lastSubmittedSurvey: null,
+  surveyLength: null,
+  cacheDataId: null,
+  cacheSListDate: null,
 };
 
 // * The reducer function that uses switch to check the type of action and returns data according to the state.
@@ -55,6 +61,45 @@ export const loginReducer = (prevState, action) => {
         currentQuiz: action.currentQuiz,
       };
       break;
+    case 'CURRENT_SURVEY_ID':
+      return {
+        ...prevState,
+        currentSurveyId: action.currentSurveyId,
+      };
+      break;
+
+    case 'ANSWER_ID':
+      return {
+        ...prevState,
+        answerId: action.answerId,
+      };
+      break;
+    case 'LAST_SUBMITTED_SURVEY':
+      return {
+        ...prevState,
+        lastSubmittedSurvey: action.lastSubmittedSurvey,
+      };
+      break;
+
+    case 'SURVEY_LENGTH':
+      return {
+        ...prevState,
+        surveyLength: action.surveyLength,
+      };
+      break;
+
+    case 'CACHE_DATA_ID':
+      return {
+        ...prevState,
+        cacheDataId: action.cacheDataId,
+      };
+      break;
+
+    case 'CACHE_DATA_DATE':
+      return {
+        ...prevState,
+        cacheSListDate: action.cacheSListDate,
+      };
   }
 };
 

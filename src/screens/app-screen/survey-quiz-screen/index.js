@@ -1,4 +1,10 @@
-import React, {Component, useState, useContext, useEffect, useCallback} from 'react';
+import React, {
+  Component,
+  useState,
+  useContext,
+  useEffect,
+  useCallback,
+} from 'react';
 import {
   View,
   SafeAreaView,
@@ -9,10 +15,12 @@ import {
   useWindowDimensions,
 } from 'react-native';
 import {Svg, Image as ImageSvg, SvgUri} from 'react-native-svg';
-import {ProgressBar, TextInput} from 'react-native-paper';
+import {HelperText, ProgressBar, TextInput} from 'react-native-paper';
 import RenderHTML from 'react-native-render-html';
-// import Slider from 'rn-range-slider';
+import moment from 'moment/moment';
+import {Formik} from 'formik';
 
+// import Slider from 'rn-range-slider';
 
 // splash screen
 // import SplashScreen from 'react-native-splash-screen';
@@ -36,7 +44,7 @@ import {
   CalendarPicker,
   CheckboxList,
   Tabs,
-  RangeSlider
+  RangeSlider,
 } from '../../../components/index';
 
 // navigation
@@ -53,9 +61,16 @@ import {STYLE} from './style';
 import {SURVEY_QUIZ} from '../../../services/service';
 
 // utils
-import {getData, storeData} from '../../../utils/helper/localStorage';
-import { GLOBAL_ICON, GLOBAL_IMAGES } from '../../../assets/images/global-images';
-import RailSvg from '../../../assets/images/imports/illustration/range-rail.svg';
+import {
+  getData,
+  removeData,
+  storeData,
+} from '../../../utils/helper/localStorage';
+import SURVEY_QUESTION_API from '../../../utils/helper/API/SURVEY_QUESTION_API';
+import {ONLY_NUMBER_REGEX} from '../../../utils/helper/regex';
+import ANSWER_API from '../../../utils/helper/API/ANSWER_API';
+import CACHE_DATAAPI from '../../../utils/helper/API/CACHE_DATA_API';
+import CACHE_DATA_API from '../../../utils/helper/API/CACHE_DATA_API';
 
 const SurveyQuizScreen = props => {
   const {width} = useWindowDimensions();
@@ -65,20 +80,143 @@ const SurveyQuizScreen = props => {
   const [currentQuiz, setCurrentQuiz] = useState(0);
   const [surveyQuizList, setSurveyQuizList] = useState([]);
 
+  const [checkboxAnswer, setCheckboxAnswer] = useState([]);
+  const [answer, setAnswer] = useState(null);
+
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(true);
+
+  const [sliderValue, setSliderValue] = useState(null);
+
+  const fetchQuestions = async surveyId => {
+    const res = await SURVEY_QUESTION_API.SURVEY_QUESTION(surveyId);
+
+    if (res != null) {
+      // console.log(res.data);
+
+      let data = res.data;
+      // console.log(data);
+      let tempList = data?.list?.map(item => {
+        if (item.question_type === 'checkbox') {
+          return {...item, answer: []};
+        } else {
+          return {...item, answer: ''};
+        }
+      });
+      // ! Resume survey logic -> Fetch ans data from ans db.
+
+      console.log('tempList', tempList);
+      setSurveyQuizList(tempList);
+      dispatch({type: 'SURVEY_LENGTH', surveyLength: tempList.length});
+      storeData('@surveyLength', tempList.length);
+      setLoading(false);
+    }
+  };
+
   useEffect(() => {
-    // if currentQuiz in props.route.params
-    if (props.route.params) {
-      setCurrentQuiz(props.route.params.currentQuiz);
+    setLoading(true);
+    if (props.route.params.id) {
+      console.log('NEW SURVEY');
+      let surveyId = props.route.params.id;
+      fetchQuestions(surveyId);
+    } else {
+      let surveyId = props.route.params.surveyId;
+      let quiz = props.route.params.currentQuiz;
+      console.log('RESUME SURVEY');
+      getData('@currentSurveyJSON')
+        .then(res => {
+          if (res != null) {
+            console.log(
+              'SURVEY QUIZ LIST FOUND FROM LOCAL-STORAGE.. LOADING...',
+            );
+            setSurveyQuizList(res);
+            setCurrentQuiz(quiz);
+            setLoading(false);
+          } else {
+            console.log(
+              'SURVEY QUIZ LIST NOT FOUND FROM LOCAL-STORAGE..FETCHING DATA FROM CACHE-DATA',
+            );
+            fetchCachedData();
+          }
+        })
+        .catch(err => console.log('Error:', err));
+
+      const fetchCachedData = async () => {
+        let data = {
+          username: loginState.username,
+          surveyId: surveyId,
+          date: 1663596627873,
+        };
+
+        console.log(data);
+        const res = await CACHE_DATA_API.GET_DATA(
+          data.username,
+          data.surveyId,
+          // data.date,
+          loginState.authToken,
+        );
+
+        let _data = res.data;
+        console.log(_data);
+
+        if (_data.status === 'success') {
+          setSurveyQuizList(_data.list);
+          setCurrentQuiz(quiz);
+          setLoading(false);
+        }
+      };
     }
 
-    getData('@surveyJSON').then(res => {
-      if (res != null) {
-        setSurveyQuizList(res);
-      } else {
-        setSurveyQuizList(SURVEY_QUIZ);
-      }
-    });
+    console.log(loginState.answerId, ' <- ANSWER ID');
   }, []);
+
+  let setFieldValueFunction = null;
+
+  const handleSelectFieldObject = setFieldValue => {
+    setFieldValueFunction = setFieldValue;
+  };
+
+  // Store surveyList in db surveyId, username, date
+  const storeSurveyList = async () => {
+    if (loginState.cacheDataId != null) {
+      let data = {
+        dataId: loginState.cacheDataId,
+        list: surveyQuizList,
+        date: Date.now(),
+      };
+
+      const res = await CACHE_DATA_API.UPDATE_DATA(data, loginState.authToken);
+      let _data = res.data;
+      console.log(_data);
+    } else {
+      let data = {
+        list: surveyQuizList,
+        surveyId: loginState.currentSurveyId,
+        username: loginState.username,
+        date: Date.now(),
+      };
+      const res = await CACHE_DATA_API.POST_DATA(data, loginState.authToken);
+
+      let _data = res.data;
+      if (_data.status === 'success') {
+        storeData('@cacheDataId', _data.dataId);
+        dispatch({type: 'CACHE_DATA_ID', cacheDataId: _data.dataId});
+      }
+    }
+    if (surveyQuizList.length - 1 == currentQuiz) {
+      if (loginState.cacheDataId) {
+        const res = await CACHE_DATA_API.DELETE_DATA(
+          loginState.cacheDataId,
+          loginState.authToken,
+        );
+
+        let data = res.data;
+        console.log(data);
+        removeData('@cacheDataId');
+        dispatch({type: 'CACHE_DATA_ID', cacheDataId: null});
+      }
+    }
+  };
 
   // previous quiz action
   const previousQuiz = () => {
@@ -97,36 +235,222 @@ const SurveyQuizScreen = props => {
 
   // next quiz action
   const nextQuiz = () => {
-    console.log(currentQuiz);
-    if (SURVEY_QUIZ.length - 1 == currentQuiz) {
+    if (currentQuiz == 0) {
+      dispatch({type: 'SURVEY_COMPLETE_STATUS', isCompleted: false});
+    }
+    if (surveyQuizList.length - 1 == currentQuiz) {
+      dispatch({type: 'SURVEY_COMPLETE_STATUS', isCompleted: true});
+      postAnswerDB();
+      storeSurveyList();
+      removeData('@currentSurveyJSON');
       NavigationService.navigate('survey-complete-screen');
     } else {
+      postAnswerDB();
+      storeSurveyList();
       dispatch({type: 'SURVEY_STATUS', inProgress: true});
       dispatch({type: 'CURRENT_QUIZ', currentQuiz: currentQuiz + 1});
       storeData('@currentQuiz', currentQuiz);
       storeData('@surveyStatus', true);
+      storeData('@currentSurveyJSON', surveyQuizList);
       setCurrentQuiz(currentQuiz + 1);
+      setError(true);
     }
   };
 
   // check for selected options and mandatory questions.
   const checkForSelectedOptions = obj => {
-    if (obj?.isMandatory) {
-      if (obj?.options.length > 0) {
-        return obj?.options.every(item => {
-          if (item.isSelected === true) {
-            return false;
-          } else {
-            return true;
-          }
-        });
-      } else if (obj?.answer.length > 0) {
-        return false;
-      } else {
-        return true;
-      }
+    if (obj?.question_type === 'text') {
+      return;
+    } else if (obj?.question_type === 'slider_group') {
+      return obj?.options.some(item => {
+        if (item.answer > 1) {
+          return false;
+        } else {
+          return true;
+        }
+      });
     } else {
-      return false;
+      if (obj?.is_mandatory) {
+        if (obj?.options.length > 0) {
+          return obj?.options.every(item => {
+            if (item.isSelected === true) {
+              return false;
+            } else {
+              return true;
+            }
+          });
+        } else if (obj?.answer.length > 0) {
+          return false;
+        } else {
+          return true;
+        }
+      } else {
+        return false;
+      }
+    }
+  };
+
+  const postAnswerDB = async () => {
+    try {
+      let is_completed = false;
+      if (surveyQuizList.length - 1 === currentQuiz) {
+        is_completed = true;
+      }
+      if (loginState.answerId != null) {
+        // if answerId is not null, then update answer
+        console.log('ANSWER ID FOUND ~ 🚀 Line 201');
+        if (surveyQuizList[currentQuiz].question_type === 'checkbox') {
+          const filteredArr = surveyQuizList[currentQuiz]?.options
+            ?.filter(item => item.isSelected === true)
+            .map(item => item.option_text);
+
+          let dataString = filteredArr.toString();
+          console.log('DataArr Checkbox:', dataString);
+
+          const dataArr = [
+            {
+              ans: dataString,
+              ansCode: surveyQuizList[currentQuiz].ans_code,
+            },
+          ];
+
+          const res = await ANSWER_API.UPDATE_ANSWER(
+            loginState.answerId,
+            is_completed,
+            dataArr,
+            loginState.authToken,
+          );
+
+          let _data = res.data;
+          console.log(_data);
+        } else if (
+          surveyQuizList[currentQuiz].question_type === 'slider_group'
+        ) {
+          const filteredArr = surveyQuizList[currentQuiz]?.options?.map(
+            item => item.answer,
+          );
+
+          let dataArr = filteredArr.map((item, index) => {
+            return {
+              // ...item,
+              ans: item,
+              ansCode: surveyQuizList[currentQuiz]?.options[index].ans_code,
+            };
+          });
+          console.log('DataArr', dataArr);
+          const res = await ANSWER_API.UPDATE_ANSWER(
+            loginState.answerId,
+            is_completed,
+            dataArr,
+            loginState.authToken,
+          );
+
+          let _data = res.data;
+          console.log(_data);
+        } else {
+          console.log('IS_COMPLETE _STATUS:', is_completed);
+
+          let data = [
+            {
+              ans: surveyQuizList[currentQuiz].answer,
+              ansCode: surveyQuizList[currentQuiz].ans_code,
+            },
+          ];
+          const res = await ANSWER_API.UPDATE_ANSWER(
+            loginState.answerId,
+            is_completed,
+            data,
+            loginState.authToken,
+          );
+
+          let _data = res.data;
+          console.log(_data);
+        }
+      } else {
+        // If answerId is null then post answer
+        console.log('NO ANSWER ID FOUND ~ 🚀 Line 262');
+
+        let username = loginState.username;
+        let surveyId = loginState.currentSurveyId;
+        let date = Date.now();
+
+        const res = await ANSWER_API.GET_ANSWER(
+          username,
+          surveyId,
+          date,
+          loginState.authToken,
+        );
+
+        console.log(
+          'NO ANS ID FOUND .. CHECKING DATABASE FOR ANY GIVEN SURVEY...',
+          res.data,
+          loginState.authToken,
+        );
+        let _data = res.data;
+        if (_data.answerId == null) {
+          if (surveyQuizList[currentQuiz].question_type === 'checkbox') {
+            const filteredArr = surveyQuizList[currentQuiz].options
+              .filter(item => item.isSelected === true)
+              .map(item => item.option_text);
+
+            console.log('FilteredArr', filteredArr);
+            const dataString = filteredArr.toString();
+
+            console.log('DataString', dataString);
+            let data = {
+              surveyId: loginState.surveyId,
+              username: loginState.username,
+              ans_code: surveyQuizList[currentQuiz].ans_code,
+              ans: dataString,
+            };
+            const response = await ANSWER_API.POST_ANSWER(data, authToken);
+            let _res = response.data;
+            storeData('@answerId', _res.answer_id);
+            dispatch({type: 'ANSWER_ID', answerId: _res.answer_id});
+          } else if (
+            surveyQuizList[currentQuiz].question_type === 'slider_group'
+          ) {
+            let arr = surveyQuizList[currentQuiz].options;
+
+            let ansId = '';
+
+            for (let index = 0; index < arr.length; index++) {
+              let data = {
+                surveyId: loginState.surveyId,
+                username: loginState.username,
+                ans_code: surveyQuizList[currentQuiz].options[index].ans_code,
+                ans: surveyQuizList[currentQuiz].options[index].answer,
+              };
+              const response = await ANSWER_API.POST_ANSWER(
+                data,
+                loginState.authToken,
+              );
+              let _data = response.data;
+              ansId = _data.answer_id;
+            }
+            storeData('@answerId', ansId);
+            dispatch({type: 'ANSWER_ID', answerId: ansId});
+          } else {
+            let data = {
+              surveyId: loginState.currentSurveyId,
+              username: loginState.username,
+              ans_code: surveyQuizList[currentQuiz].ans_code,
+              ans: surveyQuizList[currentQuiz].answer,
+            };
+            const response = await ANSWER_API.POST_ANSWER(
+              data,
+              loginState.authToken,
+            );
+
+            console.log('Text, Calendar, tab : ', response.data);
+            let _data = response.data;
+            storeData('@answerId', _data.answer_id);
+            dispatch({type: 'ANSWER_ID', answerId: _data.answer_id});
+          }
+        }
+      }
+    } catch (error) {
+      console.log('Error: ', error);
     }
   };
 
@@ -154,212 +478,297 @@ const SurveyQuizScreen = props => {
         homeAction={true}
         inSurvey={true}
       />
-      <View style={[GLOBAL_STYLE.container]}>
-        {currentQuiz != 0 && (
-          <View style={[STYLE.progressWrap]}>
-            <View style={[STYLE.progressTitleWrap]}>
-              <Text style={[STYLE.progresstitle]}>{currentQuiz} </Text>
-              <Text style={[STYLE.progressSubTitle]}>
-                of {SURVEY_QUIZ.length - 1}
-              </Text>
-            </View>
-            <ProgressBar
-              progress={currentQuiz / SURVEY_QUIZ.length}
-              color={COLORS.greenColor}
-              style={[STYLE.progressBar]}
-            />
-          </View>
-        )}
-        <View style={[STYLE.titleWrap]}>
-          <Text style={[STYLE.title]}>
-            {currentQuiz != 0 && currentQuiz + '. '}
-            {surveyQuizList[currentQuiz]?.question}
-          </Text>
-          {
-            surveyQuizList[currentQuiz]?.caption != "" && (
-              <View style={[STYLE.subTitleHTMLWrap]}>
-                <RenderHTML
-                  contentWidth={width}
-                  source={{
-                    html: surveyQuizList[currentQuiz]?.caption,
-                  }}
+      {loading ? (
+        <Loader />
+      ) : (
+        <React.Fragment>
+          <View style={[GLOBAL_STYLE.container]}>
+            {currentQuiz != 0 && (
+              <View style={[STYLE.progressWrap]}>
+                <View style={[STYLE.progressTitleWrap]}>
+                  <Text style={[STYLE.progresstitle]}>{currentQuiz} </Text>
+                  <Text style={[STYLE.progressSubTitle]}>
+                    of {surveyQuizList.length - 1}
+                  </Text>
+                </View>
+                <ProgressBar
+                  progress={currentQuiz / surveyQuizList.length}
+                  color={COLORS.greenColor}
+                  style={[STYLE.progressBar]}
                 />
               </View>
-            )
-          }
-        </View>
-      </View>
-      <ScrollView
-        style={[GLOBAL_STYLE.safeAreaView]}
-        contentInsetAdjustmentBehavior="automatic"
-        showsVerticalScrollIndicator={false}>
-        <View style={[GLOBAL_STYLE.container]}>
-          
-          <View style={[STYLE.quizOptionWrap]}>
-            <View style={[STYLE.quizOptions]}>
-              {surveyQuizList[currentQuiz]?.type == 'calendar' && (
-                <CalendarPicker
-                  selectedDate={(val, dateString) => {
-                    console.log(val, dateString, 'selected calendar props');
-                  }}
-                />
-              )}
-            </View>
-            <View style={[STYLE.quizOptions]}>
-            {
-              surveyQuizList[currentQuiz]?.type == 'slider' && (
-                surveyQuizList[currentQuiz]?.options.map((item, index) => {
-                  return (
-                    <View style={[STYLE.rangeSliderWrap]} key={index}>
-                      <View style={[STYLE.subTitleWrap]}>
-                        <Text style={[STYLE.subTitle]}>{item.label}</Text>
-                      </View>
-                      <View style={[STYLE.sliderWrap]}>
-                        <RangeSlider
-                          min={item.min}
-                          max={item.max}
-                          minLabel="Very Low"
-                          maxLabel="Very High"
-                          onChange={(low, high) => {
-                            let newQuizList = [...surveyQuizList];
-                            newQuizList[currentQuiz].answer = low;
-                            setSurveyQuizList(newQuizList);
-                          }}
-                        />
-                      </View>
-                    </View>
-                  )
-                })
-              )
-            }
-            </View>
-            <View style={[STYLE.quizOptions]}>
-              {surveyQuizList[currentQuiz]?.type == 'text' && (
-                <React.Fragment>
-                  <TextInput
-                    maxLength={2}
-                    value={surveyQuizList[currentQuiz]?.answer}
-                    onChangeText={value => {
-                      let newQuizList = [...surveyQuizList];
-                      newQuizList[currentQuiz].answer = value;
-                      setSurveyQuizList(newQuizList);
-                    }}
-                    mode="outlined"
-                    selectionColor={COLORS.primaryColor}
-                    label={surveyQuizList[currentQuiz]?.placeholder}
-                    keyboardType={surveyQuizList[currentQuiz]?.validations.keyboardType}
-                    style={[FORM_STYLE.inputText]}
-                    theme={THEMES.inputTheme}
-                    outlineColor={COLORS.textBorderColor}
-                    placeholder={surveyQuizList[currentQuiz]?.placeholder}
-                    name="username"
-                  />
-                </React.Fragment>
-              )}
-            </View>
-            <View style={[STYLE.quizOptions]}>
-              {surveyQuizList[currentQuiz]?.type == 'textarea' && (
-                  <React.Fragment>
-                    <TextInput
-                      value={surveyQuizList[currentQuiz]?.answer}
-                      onChangeText={value => {
-                        let newQuizList = [...surveyQuizList];
-                        newQuizList[currentQuiz].answer = value;
-                        setSurveyQuizList(newQuizList);
-                      }}
-                      multiline={true}
-                      mode="outlined"
-                      selectionColor={COLORS.primaryColor}
-                      label={surveyQuizList[currentQuiz]?.placeholder}
-                      keyboardType="default"
-                      style={[FORM_STYLE.inputText]}
-                      theme={THEMES.inputTheme}
-                      outlineColor={COLORS.textBorderColor}
-                      placeholder={surveyQuizList[currentQuiz]?.placeholder}
-                      name="username"
-                    />
-                  </React.Fragment>
-                )}
-            </View>
-            <View style={[STYLE.quizOptions]}>
-              {surveyQuizList[currentQuiz]?.type == 'checkbox' && (
-                <React.Fragment>
-                  <View style={[STYLE.subTitleWrap]}>
-                    <Text style={[STYLE.subTitle]}>Select all that apply</Text>
-                  </View>
-                  <CheckboxList
-                    data={surveyQuizList[currentQuiz]?.options}
-                    onChange={(value, _dataArr) => {
-                      let newQuizList = [...surveyQuizList];
-                      newQuizList[currentQuiz].options = _dataArr;
-                      setSurveyQuizList(newQuizList);
+            )}
+            <View style={[STYLE.titleWrap]}>
+              <Text style={[STYLE.title]}>
+                {currentQuiz != 0 && currentQuiz + '. '}{' '}
+                {surveyQuizList[currentQuiz]?.question_title}
+              </Text>
+              {surveyQuizList[currentQuiz]?.caption != undefined && (
+                <View style={[STYLE.subTitleHTMLWrap]}>
+                  <RenderHTML
+                    contentWidth={width}
+                    source={{
+                      html: surveyQuizList[currentQuiz]?.caption,
                     }}
                   />
-                </React.Fragment>
-              )}
-            </View>
-            <View style={[STYLE.quizOptions]}>
-              {surveyQuizList[currentQuiz]?.type == 'tab' && (
-                <React.Fragment>
-                  <Tabs
-                    showLabel={false}
-                    data={surveyQuizList[currentQuiz]?.options}
-                    onChange={(value, _dataArr) => {
-                      let newQuizList = [...surveyQuizList];
-                      newQuizList[currentQuiz].options = _dataArr;
-                      setSurveyQuizList(newQuizList);
-                    }}
-                  />
-                </React.Fragment>
-              )}
-            </View>
-            <View style={[STYLE.quizOptions]}>
-              {surveyQuizList[currentQuiz]?.type == 'radio' && (
-                <RadioList
-                  data={surveyQuizList[currentQuiz]?.options}
-                  onChange={(value, _dataArr) => {
-                    console.log(_dataArr);
-                    let newQuizList = [...surveyQuizList];
-                    newQuizList[currentQuiz].options = _dataArr;
-
-                    setSurveyQuizList(newQuizList);
-                  }}
-                />
+                </View>
               )}
             </View>
           </View>
-        </View>
-      </ScrollView>
-      <View style={[STYLE.btnWrap]}>
-        <View style={[STYLE.btnContain]}>
-          <Btn
-            label={'Previous'}
-            mode="outlined"
-            color={COLORS.primaryColor}
-            labelColor={COLORS.primaryDarkColor}
-            size="medium"
-            icon={<ArrowLeftSvg />}
-            onPress={() => {
-              previousQuiz();
-            }}
-          />
-        </View>
-        <View style={[STYLE.btnContain]}>
-          <Btn
-            disabled={checkForSelectedOptions(surveyQuizList[currentQuiz])}
-            label={'Next'}
-            mode="contained"
-            color={COLORS.primaryColor}
-            labelColor={COLORS.primaryDarkColor}
-            size="medium"
-            contentStyle={{flexDirection: 'row-reverse'}}
-            icon={<ArrowRightSvg />}
-            onPress={() => {
-              nextQuiz();
-            }}
-          />
-        </View>
-      </View>
+          <ScrollView
+            style={[GLOBAL_STYLE.safeAreaView]}
+            contentInsetAdjustmentBehavior="automatic"
+            showsVerticalScrollIndicator={false}>
+            <View style={[GLOBAL_STYLE.container]}>
+              <View style={[STYLE.quizOptionWrap]}>
+                <View style={[STYLE.quizOptions]}>
+                  {surveyQuizList[currentQuiz]?.question_type == 'calendar' && (
+                    <CalendarPicker
+                      initialDate={surveyQuizList[currentQuiz].answer}
+                      selectedDate={(val, dateString) => {
+                        console.log(val, dateString, 'selected calendar props');
+                        let newQuizList = [...surveyQuizList];
+                        newQuizList[currentQuiz].answer = val;
+                        setSurveyQuizList(newQuizList);
+                        setAnswer(dateString.timestamp);
+                      }}
+                    />
+                  )}
+                </View>
+                <View style={[STYLE.quizOptions]}>
+                  {surveyQuizList[currentQuiz]?.question_type ==
+                    'slider_group' &&
+                    surveyQuizList[currentQuiz]?.options.map((item, index) => {
+                      return (
+                        <View style={[STYLE.rangeSliderWrap]} key={item._id}>
+                          <View style={[STYLE.subTitleWrap]}>
+                            <Text style={[STYLE.subTitle]}>
+                              {item.question_title}
+                            </Text>
+                          </View>
+                          <View style={[STYLE.sliderWrap]}>
+                            <RangeSlider
+                              value={item?.answer}
+                              min={item?.min_value}
+                              max={item?.max_value}
+                              minLabel="Very Low"
+                              maxLabel="Very High"
+                              onChange={(low, high) => {
+                                console.log(low);
+
+                                let newQuizList = [...surveyQuizList];
+                                newQuizList[currentQuiz].options[index].answer =
+                                  low;
+                                setSurveyQuizList(newQuizList);
+                              }}
+                            />
+                          </View>
+                        </View>
+                      );
+                    })}
+                </View>
+                <View style={[STYLE.quizOptions]}>
+                  {surveyQuizList[currentQuiz]?.question_type == 'text' && (
+                    <Formik
+                      initialValues={{
+                        text: '',
+                      }}
+                      validate={values => {
+                        console.log('VALUES', values);
+                        const errors = {};
+                        if (!values.text) {
+                          setError(true);
+                          errors.text = 'Required';
+                        } else if (
+                          values.text > surveyQuizList[currentQuiz].max_value
+                        ) {
+                          setError(true);
+
+                          errors.text = `Maximum ${surveyQuizList[currentQuiz].max_value} only`;
+                        } else if (
+                          surveyQuizList[currentQuiz].keyboard_type ===
+                            'number-pad' &&
+                          !ONLY_NUMBER_REGEX.test(values.text)
+                        ) {
+                          setError(true);
+                          errors.text = 'Only digit required';
+                        } else {
+                          setError(false);
+                        }
+
+                        return errors;
+                      }}
+                      onSubmit={() => console.log('Pressed')}
+                      validateOnBlur={true}>
+                      {({
+                        handleChange,
+                        handleBlur,
+                        handleSubmit,
+                        setFieldValue,
+                        values,
+                        errors,
+                        touched,
+                      }) => (
+                        <React.Fragment>
+                          {handleSelectFieldObject(setFieldValue)}
+                          <TextInput
+                            maxLength={surveyQuizList[currentQuiz].max_length}
+                            value={surveyQuizList[currentQuiz]?.answer}
+                            mode="outlined"
+                            selectionColor={COLORS.primaryColor}
+                            label={surveyQuizList[currentQuiz]?.placeholder}
+                            keyboardType={
+                              surveyQuizList[currentQuiz]?.keyboard_type
+                            }
+                            style={[FORM_STYLE.inputText]}
+                            theme={THEMES.inputTheme}
+                            outlineColor={COLORS.textBorderColor}
+                            placeholder={
+                              surveyQuizList[currentQuiz]?.placeholder
+                            }
+                            name="text"
+                            onBlur={val => {
+                              console.log('OnBlur', val);
+                              handleBlur('text');
+                            }}
+                            error={errors.text && touched.text && errors.text}
+                            onChangeText={value => {
+                              handleChange('text');
+                              let newQuizList = [...surveyQuizList];
+                              newQuizList[currentQuiz].answer = value;
+                              setSurveyQuizList(newQuizList);
+                              console.log('val', value);
+                              setFieldValueFunction('text', value);
+                              setAnswer(value);
+                            }}
+                          />
+                          {errors.text && touched.text && errors.text && (
+                            <HelperText type="error" visible={errors.text}>
+                              {errors.text}
+                            </HelperText>
+                          )}
+                        </React.Fragment>
+                      )}
+                    </Formik>
+                  )}
+                </View>
+                <View style={[STYLE.quizOptions]}>
+                  {surveyQuizList[currentQuiz]?.question_type == 'textarea' && (
+                    <React.Fragment>
+                      <TextInput
+                        value={surveyQuizList[currentQuiz]?.answer}
+                        onChangeText={value => {
+                          console.log(value);
+                          let newQuizList = [...surveyQuizList];
+                          newQuizList[currentQuiz].answer = value;
+                          setSurveyQuizList(newQuizList);
+                          setAnswer(value);
+                        }}
+                        multiline={true}
+                        mode="outlined"
+                        selectionColor={COLORS.primaryColor}
+                        label={surveyQuizList[currentQuiz]?.placeholder}
+                        keyboardType={surveyQuizList[currentQuiz].keyboard_type}
+                        style={[FORM_STYLE.inputText]}
+                        theme={THEMES.inputTheme}
+                        outlineColor={COLORS.textBorderColor}
+                        placeholder={surveyQuizList[currentQuiz]?.placeholder}
+                        name="username"
+                      />
+                    </React.Fragment>
+                  )}
+                </View>
+                <View style={[STYLE.quizOptions]}>
+                  {surveyQuizList[currentQuiz]?.question_type == 'checkbox' && (
+                    <React.Fragment>
+                      <View style={[STYLE.subTitleWrap]}>
+                        <Text style={[STYLE.subTitle]}>
+                          Select all that apply
+                        </Text>
+                      </View>
+                      <CheckboxList
+                        data={surveyQuizList[currentQuiz]?.options}
+                        onChange={(value, _dataArr) => {
+                          let newQuizList = [...surveyQuizList];
+                          newQuizList[currentQuiz].options = _dataArr;
+                          setSurveyQuizList(newQuizList);
+                          setCheckboxAnswer(current => [...current, value]);
+                          console.log(_dataArr);
+                        }}
+                      />
+                    </React.Fragment>
+                  )}
+                </View>
+                <View style={[STYLE.quizOptions]}>
+                  {surveyQuizList[currentQuiz]?.question_type == 'tab' && (
+                    <React.Fragment>
+                      <Tabs
+                        showLabel={false}
+                        data={surveyQuizList[currentQuiz]?.options}
+                        onChange={(value, _dataArr) => {
+                          let newQuizList = [...surveyQuizList];
+                          newQuizList[currentQuiz].answer = value;
+                          setSurveyQuizList(newQuizList);
+                          // setAnswer(value);
+                        }}
+                      />
+                    </React.Fragment>
+                  )}
+                </View>
+                <View style={[STYLE.quizOptions]}>
+                  {surveyQuizList[currentQuiz]?.question_type == 'radio' && (
+                    <RadioList
+                      data={surveyQuizList[currentQuiz]?.options}
+                      onChange={(value, _dataArr) => {
+                        console.log(_dataArr);
+                        let newQuizList = [...surveyQuizList];
+                        newQuizList[currentQuiz].options = _dataArr;
+                        newQuizList[currentQuiz].answer = value;
+                        setSurveyQuizList(newQuizList);
+                        // setAnswer(value);
+                      }}
+                    />
+                  )}
+                </View>
+              </View>
+            </View>
+          </ScrollView>
+          <View style={[STYLE.btnWrap]}>
+            <View style={[STYLE.btnContain]}>
+              <Btn
+                label={'Previous'}
+                mode="outlined"
+                color={COLORS.primaryColor}
+                labelColor={COLORS.primaryDarkColor}
+                size="medium"
+                icon={<ArrowLeftSvg />}
+                onPress={() => {
+                  previousQuiz();
+                }}
+              />
+            </View>
+            <View style={[STYLE.btnContain]}>
+              <Btn
+                disabled={
+                  surveyQuizList[currentQuiz]?.question_type === 'text'
+                    ? error
+                    : checkForSelectedOptions(surveyQuizList[currentQuiz])
+                }
+                label={'Next'}
+                mode="contained"
+                color={COLORS.primaryColor}
+                labelColor={COLORS.primaryDarkColor}
+                size="medium"
+                contentStyle={{flexDirection: 'row-reverse'}}
+                icon={<ArrowRightSvg />}
+                onPress={() => {
+                  nextQuiz();
+                }}
+              />
+            </View>
+          </View>
+        </React.Fragment>
+      )}
     </SafeAreaView>
   );
 };

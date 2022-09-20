@@ -52,6 +52,7 @@ import {STYLE} from './style';
 
 // utils
 import SURVEY_API from '../../../utils/helper/API/SURVEY_API';
+import {storeData} from '../../../utils/helper/localStorage';
 
 const SurveyListScreen = () => {
   const {dispatch} = useContext(AuthContext);
@@ -65,8 +66,7 @@ const SurveyListScreen = () => {
       try {
         const res = await SURVEY_API.SURVEY(token);
         let _data = res.data;
-        if (_data) {
-          console.log('SURVEY LIST: ', _data);
+        if (_data != null) {
           setSurveyList(_data?.list);
           setIsLoading(false);
         }
@@ -92,32 +92,40 @@ const SurveyListScreen = () => {
           contentInsetAdjustmentBehavior="automatic"
           showsVerticalScrollIndicator={false}>
           <View style={[GLOBAL_STYLE.container]}>
-            {surveyList.map((item, index) => {
-              return (
-                <View key={index} style={[STYLE.cardBlankWrap]}>
-                  <InfoCard
-                    image={<SurveySvg />}
-                    title={item.survey_name}
-                    btn={
-                      <View style={[STYLE.btnWrap]}>
-                        <Btn
-                          label=""
-                          mode="contained"
-                          color={COLORS.primaryColor}
-                          labelColor={COLORS.primaryDarkColor}
-                          size="default"
-                          icon={<ArrowRightSvg style={{marginLeft: 20}} />}
-                          onPress={() => {
-                            NavigationService.navigate('survey-quiz-screen');
-                          }}
-                          // onPress={() => {}}
-                        />
-                      </View>
-                    }
-                  />
-                </View>
-              );
-            })}
+            {surveyList &&
+              surveyList.map((item, index) => {
+                return (
+                  <View key={index} style={[STYLE.cardBlankWrap]}>
+                    <InfoCard
+                      image={<SurveySvg />}
+                      title={item.survey_name}
+                      btn={
+                        <View style={[STYLE.btnWrap]}>
+                          <Btn
+                            label=""
+                            mode="contained"
+                            color={COLORS.primaryColor}
+                            labelColor={COLORS.primaryDarkColor}
+                            size="default"
+                            icon={<ArrowRightSvg style={{marginLeft: 20}} />}
+                            onPress={() => {
+                              storeData('@currentSurveyId', item._id);
+                              dispatch({
+                                type: 'CURRENT_SURVEY_ID',
+                                currentSurveyId: item._id,
+                              });
+                              NavigationService.navigate('survey-quiz-screen', {
+                                id: item._id,
+                              });
+                            }}
+                            // onPress={() => {}}
+                          />
+                        </View>
+                      }
+                    />
+                  </View>
+                );
+              })}
           </View>
           <View style={{height: 100}}></View>
         </ScrollView>

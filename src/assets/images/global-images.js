@@ -1,7 +1,7 @@
 const GLOBAL_IMAGES = {
   logo: require('../images/imports/logo.png'),
   rangeRail: require('../images/imports/range/range-rail.png'),
-
+  thumb: require('../images/imports/range/thumb.png'),
 };
 
 const GLOBAL_ILLUSTRATION = {
@@ -17,4 +17,4 @@ const GLOBAL_ICON = {
   fillCircleWhite: require('../images/imports/icons/fill-circle-white.png'),
 };
 
-export { GLOBAL_IMAGES, GLOBAL_ICON, GLOBAL_ILLUSTRATION };
+export {GLOBAL_IMAGES, GLOBAL_ICON, GLOBAL_ILLUSTRATION};
