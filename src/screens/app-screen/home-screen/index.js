@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import {Svg, Image as ImageSvg, SvgUri} from 'react-native-svg';
 import {TextInput, Button, IconButton} from 'react-native-paper';
+import moment from 'moment/moment';
 import RenderHTML from 'react-native-render-html';
 
 // splash screen
@@ -45,6 +46,8 @@ import {useIsFocused} from '@react-navigation/native';
 // utils
 import {getData, storeData} from '../../../utils/helper/localStorage';
 import {SURVEY_QUIZ} from '../../../services/service';
+import ANSWER_API from '../../../utils/helper/API/ANSWER_API';
+import SURVEY_API from '../../../utils/helper/API/SURVEY_API';
 
 const HomeScreen = () => {
   const {width} = useWindowDimensions();
@@ -54,8 +57,118 @@ const HomeScreen = () => {
   const {dispatch} = useContext(AuthContext);
   const {loginState} = useContext(AuthContext);
 
+  const [date, setDate] = useState(null);
+
+  // Fetch last submitted survey
+  const fetchDate = async () => {
+    try {
+      const res = await ANSWER_API.GET_LAST_SUBMITTED_SURVEY(
+        loginState.authToken,
+      );
+      let data = res.data;
+      if (data.status === 'success') {
+        dispatch({
+          type: 'LAST_SUBMITTED_SURVEY',
+          lastSubmittedSurvey: data.date,
+        });
+        storeData('@lastSubmittedSurveyDate', data.date);
+      } else {
+        dispatch({
+          type: 'LAST_SUBMITTED_SURVEY',
+          lastSubmittedSurvey: null,
+        });
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  // Fetch pending survey's from database
+  const fetchPendingSurveys = async () => {
+    try {
+      const res = await ANSWER_API.GET_PENDING_SURVEYS(
+        loginState.username,
+        loginState.authToken,
+      );
+
+      let data = res.data;
+
+      if (data.status === 'success') {
+        if (data.list?.length > 0) {
+          console.log('Pending survey found. Resuming survey....');
+
+          setDate(data.list[0].created_at);
+          dispatch({
+            type: 'CACHE_DATA_DATE',
+            cacheSListDate: data.list[0].created_at,
+          });
+          storeData('@cacheSurveyListDate', data.list[0].created_at);
+
+          // Setting survey status to pending
+          dispatch({type: 'SURVEY_STATUS', inProgress: true});
+
+          let surveyId = data?.list[0].survey_id;
+          console.log('SURVEY_ID', surveyId);
+
+          // Store surveyId in local-storage & dispatch currentSurveyId
+          storeData('@currentSurveyId', surveyId);
+          dispatch({type: 'CURRENT_SURVEY_ID', currentSurveyId: surveyId});
+
+          let ansId = data?.list[0]._id;
+          dispatch({type: 'ANSWER_ID', answerId: ansId});
+          storeData('@answerId', ansId);
+
+          const obj = data.list[0];
+
+          const keyList = Object.keys(obj);
+
+          let count = 0;
+          for (let index = 0; index < keyList.length; index++) {
+            if (keyList.includes(`ans_code_${index}`)) {
+              count = count + 1;
+            }
+          }
+
+          dispatch({type: 'CURRENT_QUIZ', currentQuiz: count});
+          const response = await SURVEY_QUESTION_API.SURVEY_QUESTION(surveyId);
+          const _data = response.data;
+
+          if (_data.status === 'success') {
+            dispatch({type: 'SURVEY_LENGTH', surveyLength: _data.list.length});
+          }
+        } else {
+          console.log('No pending survey found 👍');
+        }
+      }
+    } catch (error) {}
+  };
+
   useEffect(() => {
-    storeData('@surveyJSON', SURVEY_QUIZ).then(res => console.log('DATA SET'));
+    fetchPendingSurveys();
+
+    fetchDate();
+
+    // storeData('@surveyJSON', SURVEY_QUIZ).then(res => console.log('DATA SET'));
+    getData('@currentSurveyId')
+      .then(res => {
+        if (res == null) {
+          res = '';
+        }
+
+        console.log('CURRENT SURVEY ID FROM LOCAL-STORAGE', res);
+        dispatch({type: 'CURRENT_SURVEY_ID', currentSurveyId: res});
+      })
+      .catch(err => console.log('Error: ', err));
+    getData('@answerId')
+      .then(res => {
+        if (res == null) {
+          res = null;
+        }
+
+        console.log('CURRENT ANSWER ID FROM LOCAL-STORAGE', res);
+        dispatch({type: 'ANSWER_ID', answerId: res});
+      })
+      .catch(err => console.log('Error: ', err));
 
     getData('@surveyStatus')
       .then(res => {
@@ -83,7 +196,43 @@ const HomeScreen = () => {
         dispatch({type: 'SURVEY_COMPLETE_STATUS', isCompleted: res});
       })
       .catch(err => console.log('Error: ', err));
-  }, []);
+
+    getData('@lastSubmittedSurveyDate')
+      .then(res => {
+        if (res == null) {
+          res = null;
+        }
+        dispatch({type: 'LAST_SUBMITTED_SURVEY', lastSubmittedSurvey: res});
+      })
+      .catch(err => console.log('Error: ', err));
+
+    getData('@surveyLength')
+      .then(res => {
+        if (res == null) {
+          res = null;
+        }
+        dispatch({type: 'SURVEY_LENGTH', surveyLength: res});
+      })
+      .catch(err => console.log('Error: ', err));
+
+    getData('@cacheDataId')
+      .then(res => {
+        if (res == null) {
+          res = null;
+        }
+        dispatch({type: 'CACHE_DATA_ID', cacheDataId: res});
+      })
+      .catch(err => console.log('Error: ', err));
+
+    getData('@cacheSurveyListDate')
+      .then(res => {
+        if (res == null) {
+          res = null;
+        }
+        dispatch({type: 'CACHE_DATA_DATE', cacheSListDate: res});
+      })
+      .catch(err => console.log('Error: ', err));
+  }, [loginState.isCompleted]);
 
   return (
     <SafeAreaView style={[GLOBAL_STYLE.safeAreaView, GLOBAL_STYLE.bgColor]}>
@@ -100,9 +249,11 @@ const HomeScreen = () => {
           <View style={[STYLE.titleWrap]}>
             <View style={[STYLE.titleWelcomeWrap]}>
               <Text style={[STYLE.titleLight]}>Welcome </Text>
-              <Text style={[STYLE.title]}>Lee Simon</Text>
+              <Text style={[STYLE.title]}> {loginState.username}</Text>
             </View>
-            <Text style={[STYLE.subTitle]}>Tuesday, Jul 13, 2022</Text>
+            <Text style={[STYLE.subTitle]}>
+              {moment(new Date()).format('dddd, MMM D, YYYY')}
+            </Text>
           </View>
           <View style={[STYLE.titleWrap]}>
             <Text style={[STYLE.title]}>Today</Text>
@@ -130,13 +281,13 @@ const HomeScreen = () => {
             <React.Fragment>
               {loginState.isCompleted && (
                 <View style={[STYLE.surveyWrap]}>
-                  <SurveyStatusCard />
+                  <SurveyStatusCard date={loginState.lastSubmittedSurvey} />
                 </View>
               )}
             </React.Fragment>
           ) : (
             <View style={[STYLE.surveyWrap]}>
-              <SurveyPendingCard />
+              <SurveyPendingCard date={date} length={loginState.surveyLength} />
             </View>
           )}
         </View>
@@ -153,8 +304,10 @@ const HomeScreen = () => {
             contentStyle={{flexDirection: 'row-reverse'}}
             icon={<ArrowRightSvg />}
             onPress={() => {
+              console.log(loginState.currentQuiz, loginState.currentSurveyId);
               NavigationService.navigate('survey-quiz-screen', {
                 currentQuiz: loginState.currentQuiz,
+                surveyId: loginState.currentSurveyId,
               });
             }}
           />

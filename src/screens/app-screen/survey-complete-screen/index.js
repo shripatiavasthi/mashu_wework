@@ -48,7 +48,7 @@ import {STYLE} from './style';
 import {SURVEY_QUIZ} from '../../../services/service';
 
 // utils
-import {storeData} from '../../../utils/helper/localStorage';
+import {removeData, storeData} from '../../../utils/helper/localStorage';
 
 const SurveyCompleteScreen = () => {
   const {dispatch} = useContext(AuthContext);
@@ -86,6 +86,16 @@ const SurveyCompleteScreen = () => {
                 dispatch({type: 'SURVEY_STATUS', inProgress: false});
                 storeData('@surveyCompleteStatus', true);
                 storeData('@surveyStatus', false);
+                removeData('@answerId')
+                  .then(res =>
+                    console.log('AnswerId removed from local-storage'),
+                  )
+                  .catch(error => console.log(error));
+                dispatch({
+                  type: 'ANSWER_ID',
+                  answerId: null,
+                });
+
                 NavigationService.navigate('home-screen');
               }}
             />

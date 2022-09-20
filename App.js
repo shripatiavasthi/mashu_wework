@@ -46,28 +46,43 @@ import {AuthContext, initialState, loginReducer} from './src/redux/store';
 // components
 import {Loader} from './src/components';
 
+// utils
+import {getData} from './src/utils/helper/localStorage';
 
 const App = () => {
   const [loginState, dispatch] = useReducer(loginReducer, initialState);
 
-  const [auth, setAuth] = useState(false);
+  // const [auth, setAuth] = useState(false);
 
-  
+  // function to check if user has authToken or not.
+  const checkForAuthToken = async () => {
+    try {
+      const data = await getData('@authToken');
+      const user = await getData('@username');
+      if (data != null && user != null) {
+        dispatch({type: 'LOGIN', username: user, authToken: data});
+      }
+    } catch (error) {
+      console.log('Error: ', error);
+    }
+  };
 
+  useEffect(() => {
+    checkForAuthToken();
+  }, []);
 
   return (
     <PaperProvider>
       <React.Fragment>
         <AuthContext.Provider value={{loginState, dispatch}}>
-          {loginState.username != null ? (
-            auth ? (
-              <Loader />
+          {
+            // Check if user has authToken. If not then redirect to rootStack else appStack.
+            loginState.username != null && loginState.authToken != null ? (
+              <AppStack />
             ) : (
-              <AppStack/>
+              <RootStack />
             )
-          ) : (
-            <RootStack/>
-          )}
+          }
         </AuthContext.Provider>
         {/* {isNetConnected ?
           
@@ -75,8 +90,7 @@ const App = () => {
           <NoInternet />} */}
       </React.Fragment>
     </PaperProvider>
-  )
+  );
 };
-
 
 export default App;

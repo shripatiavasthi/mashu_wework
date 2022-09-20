@@ -8,7 +8,7 @@ import {COLORS} from '../../assets/styles/imports/variables';
 const Loader = () => {
   return (
     <View style={[LOADER_STYLE.container, {height: 250}]}>
-      <ActivityIndicator color={COLORS.violetColor} size="large" />
+      <ActivityIndicator color={COLORS.primaryColor} size="large" />
     </View>
   );
 };

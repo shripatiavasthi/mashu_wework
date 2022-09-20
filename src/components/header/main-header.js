@@ -33,6 +33,7 @@ import NavigationService from '../../navigation/navigation-service';
 
 // redux
 import {AuthContext} from '../../redux/store';
+import {removeData} from '../../utils/helper/localStorage';
 
 const MainHeader = props => {
   const navigation = useNavigation();
@@ -53,7 +54,14 @@ const MainHeader = props => {
     dispatch({
       type: 'LOGOUT',
       username: null,
+      authToken: null,
     });
+
+    removeData('@authToken')
+      .then(res =>
+        console.log('AuthToken removed from local-storage. Please re-login'),
+      )
+      .catch(error => console.log(error));
   };
 
   // homeRedirect app

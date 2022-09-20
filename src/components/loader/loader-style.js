@@ -5,7 +5,7 @@ import {COLORS} from '../../assets/styles/imports/variables';
 
 export const LOADER_STYLE = StyleSheet.create({
   container: {
-    backgroundColor: COLORS.tertiaryColor,
+    backgroundColor: COLORS.lightGreyColor,
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
