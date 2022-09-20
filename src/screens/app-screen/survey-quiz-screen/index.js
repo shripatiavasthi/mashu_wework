@@ -120,9 +120,26 @@ const SurveyQuizScreen = props => {
       let surveyId = props.route.params.id;
       fetchQuestions(surveyId);
     } else {
-      console.log('RESUME SURVEY');
       let surveyId = props.route.params.surveyId;
       let quiz = props.route.params.currentQuiz;
+      console.log('RESUME SURVEY');
+      getData('@currentSurveyJSON')
+        .then(res => {
+          if (res != null) {
+            console.log(
+              'SURVEY QUIZ LIST FOUND FROM LOCAL-STORAGE.. LOADING...',
+            );
+            setSurveyQuizList(res);
+            setCurrentQuiz(quiz);
+            setLoading(false);
+          } else {
+            console.log(
+              'SURVEY QUIZ LIST NOT FOUND FROM LOCAL-STORAGE..FETCHING DATA FROM CACHE-DATA',
+            );
+            fetchCachedData();
+          }
+        })
+        .catch(err => console.log('Error:', err));
 
       const fetchCachedData = async () => {
         let data = {
@@ -148,8 +165,6 @@ const SurveyQuizScreen = props => {
           setLoading(false);
         }
       };
-
-      fetchCachedData();
     }
 
     console.log(loginState.answerId, ' <- ANSWER ID');
@@ -227,6 +242,7 @@ const SurveyQuizScreen = props => {
       dispatch({type: 'SURVEY_COMPLETE_STATUS', isCompleted: true});
       postAnswerDB();
       storeSurveyList();
+      removeData('@currentSurveyJSON');
       NavigationService.navigate('survey-complete-screen');
     } else {
       postAnswerDB();
@@ -235,7 +251,9 @@ const SurveyQuizScreen = props => {
       dispatch({type: 'CURRENT_QUIZ', currentQuiz: currentQuiz + 1});
       storeData('@currentQuiz', currentQuiz);
       storeData('@surveyStatus', true);
+      storeData('@currentSurveyJSON', surveyQuizList);
       setCurrentQuiz(currentQuiz + 1);
+      setError(true);
     }
   };
 
@@ -244,7 +262,7 @@ const SurveyQuizScreen = props => {
     if (obj?.question_type === 'text') {
       return;
     } else if (obj?.question_type === 'slider_group') {
-      return obj?.options.every(item => {
+      return obj?.options.some(item => {
         if (item.answer > 1) {
           return false;
         } else {
@@ -506,6 +524,7 @@ const SurveyQuizScreen = props => {
                 <View style={[STYLE.quizOptions]}>
                   {surveyQuizList[currentQuiz]?.question_type == 'calendar' && (
                     <CalendarPicker
+                      initialDate={surveyQuizList[currentQuiz].answer}
                       selectedDate={(val, dateString) => {
                         console.log(val, dateString, 'selected calendar props');
                         let newQuizList = [...surveyQuizList];
@@ -529,14 +548,14 @@ const SurveyQuizScreen = props => {
                           </View>
                           <View style={[STYLE.sliderWrap]}>
                             <RangeSlider
-                              value={item.answer}
-                              min={item.min_value}
-                              max={item.max_value}
+                              value={item?.answer}
+                              min={item?.min_value}
+                              max={item?.max_value}
                               minLabel="Very Low"
                               maxLabel="Very High"
                               onChange={(low, high) => {
-                                // setError(false);
                                 console.log(low);
+
                                 let newQuizList = [...surveyQuizList];
                                 newQuizList[currentQuiz].options[index].answer =
                                   low;
@@ -579,7 +598,8 @@ const SurveyQuizScreen = props => {
 
                         return errors;
                       }}
-                      onSubmit={() => console.log('hi')}>
+                      onSubmit={() => console.log('Pressed')}
+                      validateOnBlur={true}>
                       {({
                         handleChange,
                         handleBlur,
@@ -607,8 +627,10 @@ const SurveyQuizScreen = props => {
                               surveyQuizList[currentQuiz]?.placeholder
                             }
                             name="text"
-                            onBlur={handleBlur('text')}
-                            // value={values.text}
+                            onBlur={val => {
+                              console.log('OnBlur', val);
+                              handleBlur('text');
+                            }}
                             error={errors.text && touched.text && errors.text}
                             onChangeText={value => {
                               handleChange('text');
