@@ -1,12 +1,17 @@
-import React, { memo } from 'react';
-import { View, StyleSheet } from 'react-native';
-import { COLORS } from '../../assets/styles/imports/variables';
+import React, {memo} from 'react';
+import {View, StyleSheet, Image} from 'react-native';
+
+import {STYLE} from './style';
+import {COLORS} from '../../assets/styles/imports/variables';
+
+import {GLOBAL_IMAGES} from '../../assets/images/global-images';
 
 const THUMB_RADIUS = 17;
 
-const Thumb = () => {
+const Thumb = props => {
   return (
-    <View style={styles.root}/>
+    // <View style={styles.root}/>
+    <Image source={GLOBAL_IMAGES.thumb} style={[STYLE.thumbImg]} {...props} />
   );
 };
 
@@ -18,7 +23,7 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderColor: COLORS.whiteColor,
     backgroundColor: COLORS.greyColor,
-    top: -11
+    top: -11,
   },
 });
 

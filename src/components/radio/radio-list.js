@@ -16,7 +16,7 @@ const RadioList = props => {
     // let tempArr = dataArr.map(data => data.value == value);
     let _dataArr = [...props.data];
     _dataArr.some(elems => {
-      if (elems.value === value) {
+      if (elems.option_value === value) {
         elems.isSelected = true;
       } else {
         elems.isSelected = false;
@@ -25,7 +25,7 @@ const RadioList = props => {
 
     // console.log(_dataArr, "tempArr")
     props.onChange(value, _dataArr);
-    console.log(value, _dataArr, "selected radio")
+    // console.log(value, _dataArr, 'selected radio');
   };
 
   return (
@@ -40,7 +40,7 @@ const RadioList = props => {
                   RADIO_STYLE.listTitle,
                   {...(item.isSelected && RADIO_STYLE.listTitleActive)},
                 ]}>
-                {item.label}
+                {item.option_text}
               </Text>
             }
             titleStyle={RADIO_STYLE.listTitle}
@@ -50,7 +50,7 @@ const RadioList = props => {
                   color={COLORS.greenColor}
                   checked={item.isSelected}
                   onChange={() => {
-                    handleChange(item.value);
+                    handleChange(item.option_value);
                   }}
                 />
               </View>
@@ -60,7 +60,7 @@ const RadioList = props => {
               {...(item.isSelected && RADIO_STYLE.listActive)},
             ]}
             onPress={() => {
-              handleChange(item.value);
+              handleChange(item.option_value);
             }}
             rippleColor={COLORS.rippleColor}
           />
@@ -72,7 +72,7 @@ const RadioList = props => {
 
 RadioList.defaultProps = {
   data: [],
-  onChange : ()=>{},
-}
+  onChange: () => {},
+};
 
 export default RadioList;

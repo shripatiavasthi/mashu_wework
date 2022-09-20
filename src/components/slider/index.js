@@ -1,10 +1,13 @@
-import React, { useCallback, useState } from 'react';
-import { View, Text } from 'react-native';
+import React, {useCallback, useState} from 'react';
+import {View, Text} from 'react-native';
 import Slider from 'rn-range-slider';
 
 // assets
-import { COLORS } from '../../assets/styles/imports/variables';
-import { FONT_REGULAR, FONT_SIZE_16 } from '../../assets/styles/imports/typography';
+import {COLORS} from '../../assets/styles/imports/variables';
+import {
+  FONT_REGULAR,
+  FONT_SIZE_16,
+} from '../../assets/styles/imports/typography';
 
 import Thumb from './thumb';
 import Rail from './rail';
@@ -14,11 +17,8 @@ import Label from './label';
 
 import {STYLE} from './style';
 import Btn from '../buttons/btn';
-import { useEffect } from 'react/cjs/react.production.min';
 
-
-const RangeSlider = (props) => {
-
+const RangeSlider = props => {
   const [rangeDisabled, setRangeDisabled] = useState(true);
   const [low, setLow] = useState(1);
   const [high, setHigh] = useState(21);
@@ -26,19 +26,18 @@ const RangeSlider = (props) => {
   const [max, setMax] = useState(props.max);
   const [floatingLabel, setFloatingLabel] = useState(false);
 
-  const renderThumb = useCallback(() => <Thumb/>, []);
-  const renderRail = useCallback(() => <Rail/>, []);
-  const renderRailSelected = useCallback(() => <RailSelected/>, []);
-  const renderLabel = useCallback(value => <Label text={value}/>, []);
-  const renderNotch = useCallback(() => <Notch/>, []);
+  const renderThumb = useCallback(() => <Thumb />, []);
+  const renderRail = useCallback(() => <Rail />, []);
+  const renderRailSelected = useCallback(() => <RailSelected />, []);
+  const renderLabel = useCallback(value => <Label text={value} />, []);
+  const renderNotch = useCallback(() => <Notch />, []);
   const handleValueChange = useCallback((low, high) => {
     setLow(low);
     setHigh(high);
 
-    console.log(low, high, "value")
-    props.onChange(low, high)
+    // console.log(low, high, 'value');
+    props.onChange(low, high);
   }, []);
-
 
   return (
     <View style={STYLE.sliderWrap}>
@@ -47,7 +46,7 @@ const RangeSlider = (props) => {
         min={min}
         max={max}
         step={1}
-        // low={props.value}
+        low={props.value}
         disableRange={rangeDisabled}
         floatingLabel={floatingLabel}
         renderThumb={renderThumb}
@@ -58,13 +57,21 @@ const RangeSlider = (props) => {
         onValueChanged={handleValueChange}
       />
       <View style={STYLE.sliderTextWrap}>
-        <View>
+        <View style={STYLE.sliderTextDetails}>
           <Text style={[STYLE.labelText]}>{min}</Text>
-          <Text style={[STYLE.sliderSubTextText, {color: COLORS.greenColor}]}>{props.minLabel}</Text>
+          <Text
+            style={[STYLE.sliderSubTextText, STYLE.sliderSubTextLeft]}
+            numberOfLines={1}>
+            {props.minLabel}
+          </Text>
         </View>
-        <View>
-          <Text style={[STYLE.labelText, {textAlign: "right"}]}>{max}</Text>
-          <Text style={[STYLE.sliderSubTextText, {color: COLORS.redColor}]}>{props.maxLabel}</Text>
+        <View style={STYLE.sliderTextDetails}>
+          <Text style={[STYLE.labelText, {textAlign: 'right'}]}>{max}</Text>
+          <Text
+            style={[STYLE.sliderSubTextText, STYLE.sliderSubTextRight]}
+            numberOfLines={1}>
+            {props.maxLabel}
+          </Text>
         </View>
       </View>
     </View>
@@ -72,12 +79,12 @@ const RangeSlider = (props) => {
 };
 
 RangeSlider.defaultProps = {
-  min: "",
-  max: "",
-  minLabel: "",
-  maxLabel: "",
+  min: '',
+  max: '',
+  minLabel: '',
+  maxLabel: '',
   onChange: () => {},
-  value: ""
-}
+  value: '',
+};
 
 export default RangeSlider;

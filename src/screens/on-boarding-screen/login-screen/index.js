@@ -51,7 +51,7 @@ import {FONT_SIZE_14} from '../../../assets/styles/imports/typography';
 const LoginScreen = () => {
   const isFocused = useIsFocused();
 
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState(null);
 
   const {dispatch} = useContext(AuthContext);
@@ -62,6 +62,7 @@ const LoginScreen = () => {
 
   const submitHandler = data => {
     setErrorMessage(null);
+    setLoading(true);
 
     // ! Manually adding fcm_token to the user data
     data['fcm_token'] = 'daaduwehf7efuefkusebgkus';
@@ -95,8 +96,10 @@ const LoginScreen = () => {
               username: data.username,
               authToken: data.access_token,
             });
+            setLoading(false);
           } else {
             setErrorMessage(data.message);
+            setLoading(false);
           }
         }
       } catch (err) {
@@ -269,6 +272,8 @@ const LoginScreen = () => {
                   )}
                   <View style={[FORM_STYLE.formRow, FORM_STYLE.btnWrap]}>
                     <Btn
+                      disabled={loading}
+                      loading={loading}
                       label="Login"
                       mode="contained"
                       color={COLORS.primaryColor}

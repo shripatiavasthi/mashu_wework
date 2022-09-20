@@ -18,19 +18,17 @@ const CheckboxList = props => {
 
   // handle on change of check
   const handleChange = value => {
-    
-
     let _dataArr = [...props.data];
-		_dataArr.some((elems) => {
-			if(elems.value === value){
-				elems.isSelected = !elems.isSelected;
-			}
-		});
+    _dataArr.some(elems => {
+      if (elems.option_value === value) {
+        elems.isSelected = !elems.isSelected;
+      }
+    });
 
     // console.log(value, event, _dataArr, "value, event, _dataArr")
 
-    props.onChange(value, _dataArr)
-    console.log(value, _dataArr, "selected checkbox")
+    props.onChange(value, _dataArr);
+    // console.log(value, _dataArr, 'selected checkbox');
     // props.onChange(_dataArr);
   };
 
@@ -46,7 +44,7 @@ const CheckboxList = props => {
                   CHECKBOX_STYLE.listTitle,
                   {...(item.isSelected && CHECKBOX_STYLE.listTitleActive)},
                 ]}>
-                {item.label}
+                {item.option_text}
               </Text>
             }
             titleStyle={CHECKBOX_STYLE.listTitle}
@@ -56,7 +54,7 @@ const CheckboxList = props => {
                   color={COLORS.greenColor}
                   checked={item.isSelected}
                   onChange={() => {
-                    handleChange(item.value);
+                    handleChange(item.option_value);
                   }}
                 />
               </View>
@@ -66,7 +64,7 @@ const CheckboxList = props => {
               {...(item.isSelected && CHECKBOX_STYLE.listActive)},
             ]}
             onPress={() => {
-              handleChange(item.value);
+              handleChange(item.option_value);
             }}
             rippleColor={COLORS.rippleColor}
           />
@@ -76,10 +74,9 @@ const CheckboxList = props => {
   );
 };
 
-
 CheckboxList.defaultProps = {
   data: [],
-  onChange : ()=>{},
-}
+  onChange: () => {},
+};
 
 export default CheckboxList;

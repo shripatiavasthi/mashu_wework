@@ -8,6 +8,7 @@ import {
 } from 'react-native';
 import {Paragraph, IconButton} from 'react-native-paper';
 import RenderHTML from 'react-native-render-html';
+import moment from 'moment';
 
 // splash screen
 // import SplashScreen from 'react-native-splash-screen';
@@ -38,11 +39,12 @@ import {AuthContext} from '../../../redux/store';
 // navigation
 import {useIsFocused} from '@react-navigation/native';
 
-const NotificationDetailsScreen = () => {
+const NotificationDetailsScreen = props => {
   const {width} = useWindowDimensions();
   const {dispatch} = useContext(AuthContext);
   const {loginState} = useContext(AuthContext);
 
+  let data = props.route.params;
   useEffect(() => {}, []);
 
   return (
@@ -77,13 +79,15 @@ const NotificationDetailsScreen = () => {
                 <Text
                   numberOfLines={2}
                   style={[STYLE.notifyTitle, {width: '100%'}]}>
-                  Lorem Ipsum is simply dummy text...Lorem Ipsum is simply dummy
-                  text...Lorem Ipsum is simply dummy text...
+                  {/* Lorem Ipsum is simply dummy text...Lorem Ipsum is simply dummy
+                  text...Lorem Ipsum is simply dummy text... */}
+                  {data.title}
                 </Text>
               }
               subtitle={
                 <Paragraph style={[STYLE.notifySubTitle]}>
-                  July 16, 2022. 10:00am
+                  {/* July 16, 2022. 10:00am */}{' '}
+                  {moment(data.created_at).format('MMM D, YYYY. h:mm a')}
                 </Paragraph>
               }
               description={
@@ -92,7 +96,7 @@ const NotificationDetailsScreen = () => {
                     contentWidth={width}
                     defaultTextProps={{numberOfLines: 3}}
                     source={{
-                      html: "<p style='color: #585858; font-size: 14px; font-weight: 400; font-family: 'Poppins-Regular''>Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>",
+                      html: data.description,
                     }}
                   />
                 </View>
