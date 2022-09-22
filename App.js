@@ -18,6 +18,10 @@ import {
   View,
 } from 'react-native';
 import GoogleFit, {Scopes} from 'react-native-google-fit';
+import AppleHealthKit, {
+  HealthValue,
+  HealthKitPermissions,
+} from 'react-native-health';
 
 import {
   Provider as PaperProvider,
@@ -68,6 +72,100 @@ const App = () => {
       console.log('Authorization status:', authStatus);
     }
   }
+
+  const iOSHealthCheck = () => {
+    const permissions = {
+      permissions: {
+        read: [
+          AppleHealthKit.Constants.Permissions.StepCount,
+          AppleHealthKit.Constants.Permissions.SleepAnalysis,
+        ],
+      },
+    };
+    AppleHealthKit.initHealthKit(permissions, error => {
+      /* Called after we receive a response from the system */
+      console.log('Success!');
+
+      if (error) {
+        console.log('[ERROR] Cannot grant permissions!');
+      }
+
+      var today = new Date();
+      var lastWeekDate = new Date(
+        today.getFullYear(),
+        today.getMonth(),
+        today.getDate() - 1,
+      );
+      const options = {
+        startDate: lastWeekDate.toISOString(),
+        endDate: today.toISOString(),
+        period: 140,
+        limit: 10,
+      };
+
+      AppleHealthKit.getSleepSamples(options, (err, res) => {
+        if (err) {
+          return;
+        }
+        console.log('SLEEP DATA: ', res);
+        var midnight = new Date();
+        midnight.setHours(0, 0, 0, 0);
+        var sleepTotal = 0;
+        for (var i = 0; i < res.length; i++) {
+          let endDateResult = `${res[i].endDate.slice(0, -5)}Z`;
+          // let endDateResultAdd = `${res[i+1].endDate.slice(0, -5)}Z`;
+          let startDateResult = `${res[i].endDate.slice(0, -5)}Z`;
+          let parseEndDateResult = Date.parse(endDateResult);
+          // let parseEndDateResultAdd = Date.parse(endDateResultAdd);
+          let parseStartDateResult = Date.parse(startDateResult);
+          console.log(parseEndDateResult > Date.parse(midnight));
+          if (parseEndDateResult > Date.parse(midnight)) {
+            console.log('in 0');
+            if (parseStartDateResult > Date.parse(midnight)) {
+              sleepTotal += parseEndDateResult - parseStartDateResult;
+              console.log('in 1');
+            } else {
+              sleepTotal += parseEndDateResult - Date.parse(midnight);
+              console.log('in 2');
+            }
+            if (
+              i + 1 < res.length &&
+              parseStartDateResult <
+                Date.parse(`${res[i + 1].endDate.slice(0, -5)}Z`)
+            ) {
+              console.log('in 3');
+              sleepTotal -=
+                Date.parse(`${res[i + 1].endDate.slice(0, -5)}Z`) -
+                parseStartDateResult;
+            }
+          } else {
+            // console.log('======', sleepTotal);
+          }
+        }
+
+        //setSleep(Math.round((sleepTotal / (1000 * 60 * 60)) * 100) / 100);
+        console.log('sleepTotal', sleepTotal);
+        dispatch({type: 'SET_SLEEP_COUNT', sleep: sleepTotal});
+      });
+
+      AppleHealthKit.getDailyStepCountSamples(options, (err, results) => {
+        if (err) {
+          return;
+        }
+
+        console.log(results);
+
+        for (let index = 0; index < results.length; index++) {
+          let data = results[0];
+          console.log('Total yesterdays steps: ', data.value);
+          dispatch({
+            type: 'SET_STEPS_COUNT',
+            steps: data.value,
+          });
+        }
+      });
+    });
+  };
 
   const androidHealthCheck = () => {
     const options = {
