@@ -58,6 +58,8 @@ const HomeScreen = () => {
   const {loginState} = useContext(AuthContext);
 
   const [date, setDate] = useState(null);
+  const [hours, setHours] = useState(0);
+  const [minutes, setMinutes] = useState(0);
 
   // Fetch last submitted survey
   const fetchDate = async () => {
@@ -232,7 +234,23 @@ const HomeScreen = () => {
         dispatch({type: 'CACHE_DATA_DATE', cacheSListDate: res});
       })
       .catch(err => console.log('Error: ', err));
-  }, [loginState.isCompleted]);
+
+    function msToTime(duration) {
+      var milliseconds = Math.floor((duration % 1000) / 100),
+        second = Math.floor((duration / 1000) % 60),
+        minute = Math.floor((duration / (1000 * 60)) % 60),
+        hour = Math.floor((duration / (1000 * 60 * 60)) % 24);
+
+      hour = hour < 10 ? '0' + hour : hour;
+      minute = minute < 10 ? '0' + minute : minute;
+      second = second < 10 ? '0' + second : second;
+
+      setHours(hour);
+      setMinutes(minute);
+    }
+
+    msToTime(loginState.sleep);
+  }, [loginState.isCompleted, loginState.sleep]);
 
   return (
     <SafeAreaView style={[GLOBAL_STYLE.safeAreaView, GLOBAL_STYLE.bgColor]}>
@@ -271,8 +289,8 @@ const HomeScreen = () => {
             </View>
           ) : (
             <View style={[STYLE.healthCheckWrap]}>
-              <HealthCheckStep stepCount={800} />
-              <HealthCheckSleep hour={7} minute={30} sleepHour={24} />
+              <HealthCheckStep stepCount={loginState.steps} />
+              <HealthCheckSleep hour={hours} minute={minutes} sleepHour={24} />
             </View>
           )}
         </View>

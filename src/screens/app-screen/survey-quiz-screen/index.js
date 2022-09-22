@@ -205,6 +205,7 @@ const SurveyQuizScreen = props => {
     }
     if (surveyQuizList.length - 1 == currentQuiz) {
       if (loginState.cacheDataId) {
+        console.log('CACHE DATA ID: ', loginState.cacheDataId);
         const res = await CACHE_DATA_API.DELETE_DATA(
           loginState.cacheDataId,
           loginState.authToken,
@@ -583,7 +584,6 @@ const SurveyQuizScreen = props => {
                           values.text > surveyQuizList[currentQuiz].max_value
                         ) {
                           setError(true);
-
                           errors.text = `Maximum ${surveyQuizList[currentQuiz].max_value} only`;
                         } else if (
                           surveyQuizList[currentQuiz].keyboard_type ===
@@ -598,8 +598,7 @@ const SurveyQuizScreen = props => {
 
                         return errors;
                       }}
-                      onSubmit={() => console.log('Pressed')}
-                      validateOnBlur={true}>
+                      onSubmit={values => console.log('Values:', values)}>
                       {({
                         handleChange,
                         handleBlur,
@@ -627,10 +626,7 @@ const SurveyQuizScreen = props => {
                               surveyQuizList[currentQuiz]?.placeholder
                             }
                             name="text"
-                            onBlur={val => {
-                              console.log('OnBlur', val);
-                              handleBlur('text');
-                            }}
+                            onBlur={handleBlur('text')}
                             error={errors.text && touched.text && errors.text}
                             onChangeText={value => {
                               handleChange('text');

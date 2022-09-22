@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "872341771329",
+    "project_id": "we-work-smart",
+    "storage_bucket": "we-work-smart.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:872341771329:android:9b1f8c0c61a6b4d57ce2c0",
+        "android_client_info": {
+          "package_name": "com.infojini.grittywork"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "872341771329-3d5tsckkah4cv8uhbo94af1rmgupf7k7.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBb9kviqXYTwgoc1kzsUvamm6o1Wn5hNfg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "872341771329-3d5tsckkah4cv8uhbo94af1rmgupf7k7.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

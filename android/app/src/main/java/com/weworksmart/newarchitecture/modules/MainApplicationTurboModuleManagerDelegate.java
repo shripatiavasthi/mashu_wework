@@ -1,4 +1,4 @@
-package com.weworksmart.newarchitecture.modules;
+package com.infojini.grittywork.newarchitecture.modules;
 
 import com.facebook.jni.HybridData;
 import com.facebook.react.ReactPackage;
