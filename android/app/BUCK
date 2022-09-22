@@ -35,12 +35,12 @@ android_library(
 
 android_build_config(
     name = "build_config",
-    package = "com.weworksmart",
+    package = "com.infojini.grittywork",
 )
 
 android_resource(
     name = "res",
-    package = "com.weworksmart",
+    package = "com.infojini.grittywork",
     res = "src/main/res",
 )
 

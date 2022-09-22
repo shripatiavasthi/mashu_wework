@@ -1,4 +1,4 @@
-package com.weworksmart;
+package com.infojini.grittywork;
 
 import com.facebook.react.ReactActivity;
 import com.facebook.react.ReactActivityDelegate;
