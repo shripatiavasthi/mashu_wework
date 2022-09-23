@@ -105,6 +105,7 @@ const App = () => {
       };
 
       AppleHealthKit.getSleepSamples(options, (err, res) => {
+        console.log('RUNNING SLEEP FUNCTION')
         if (err) {
           return;
         }
@@ -113,42 +114,42 @@ const App = () => {
         midnight.setHours(0, 0, 0, 0);
         var sleepTotal = 0;
         for (var i = 0; i < res.length; i++) {
+          
           let endDateResult = `${res[i].endDate.slice(0, -5)}Z`;
-          // let endDateResultAdd = `${res[i+1].endDate.slice(0, -5)}Z`;
-          let startDateResult = `${res[i].endDate.slice(0, -5)}Z`;
+          let startDateResult = `${res[i].startDate.slice(0, -5)}Z`;
           let parseEndDateResult = Date.parse(endDateResult);
-          // let parseEndDateResultAdd = Date.parse(endDateResultAdd);
           let parseStartDateResult = Date.parse(startDateResult);
+
           console.log(parseEndDateResult > Date.parse(midnight));
           if (parseEndDateResult > Date.parse(midnight)) {
             console.log('in 0');
             if (parseStartDateResult > Date.parse(midnight)) {
-              sleepTotal += parseEndDateResult - parseStartDateResult;
-              console.log('in 1');
+              sleepTotal +=
+              parseEndDateResult - parseStartDateResult;
+                console.log('in 1');
             } else {
-              sleepTotal += parseEndDateResult - Date.parse(midnight);
-              console.log('in 2');
+              sleepTotal +=
+              parseEndDateResult - Date.parse(midnight);
+                console.log('in 2');
             }
             if (
               i + 1 < res.length &&
-              parseStartDateResult <
-                Date.parse(`${res[i + 1].endDate.slice(0, -5)}Z`)
+              parseStartDateResult < Date.parse(`${res[i+1].endDate.slice(0, -5)}Z`)
             ) {
               console.log('in 3');
-              sleepTotal -=
-                Date.parse(`${res[i + 1].endDate.slice(0, -5)}Z`) -
-                parseStartDateResult;
+              sleepTotal -= Date.parse(`${res[i+1].endDate.slice(0, -5)}Z`) - parseStartDateResult
             }
-          } else {
+          }
+          else{
             // console.log('======', sleepTotal);
           }
         }
-
+        
         //setSleep(Math.round((sleepTotal / (1000 * 60 * 60)) * 100) / 100);
         console.log('sleepTotal', sleepTotal);
         dispatch({type: 'SET_SLEEP_COUNT', sleep: sleepTotal});
       });
-
+      
       AppleHealthKit.getDailyStepCountSamples(options, (err, results) => {
         if (err) {
           return;
