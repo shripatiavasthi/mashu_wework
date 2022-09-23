@@ -33,7 +33,11 @@ import {
   DefaultTheme as NavigationDefaultTheme,
   DarkTheme as NavigationDarkTheme,
 } from '@react-navigation/native';
+
 import messaging from '@react-native-firebase/messaging';
+
+// splash screen
+import SplashScreen from 'react-native-splash-screen';
 
 import {
   Colors,
@@ -283,6 +287,7 @@ const App = () => {
   };
 
   useEffect(() => {
+    SplashScreen.hide();
     Platform.OS === 'android' && androidHealthCheck();
     Platform.OS === 'android' && requestUserPermission();
     checkForAuthToken();
