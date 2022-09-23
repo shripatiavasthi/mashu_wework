@@ -5,6 +5,9 @@ platform :ios, '11.0'
 install! 'cocoapods', :deterministic_uuids => false
 
 target 'weworksmart' do
+  pod 'Firebase', :modular_headers => true
+  pod 'FirebaseCore', :modular_headers => true
+  pod 'GoogleUtilities', :modular_headers => true
   config = use_native_modules!
 
   # Flags change depending on the env values.
@@ -19,6 +22,8 @@ target 'weworksmart' do
     :app_path => "#{Pod::Config.instance.installation_root}/.."
   )
 
+
+  pod 'RNAppleHealthKit', :path => '../node_modules/react-native-health'
 
   target 'weworksmartTests' do
     inherit! :complete

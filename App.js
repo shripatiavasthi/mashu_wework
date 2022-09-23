@@ -87,6 +87,7 @@ const App = () => {
       console.log('Success!');
 
       if (error) {
+        console.log(error);
         console.log('[ERROR] Cannot grant permissions!');
       }
 
@@ -283,7 +284,7 @@ const App = () => {
   };
 
   useEffect(() => {
-    Platform.OS === 'android' && androidHealthCheck();
+    Platform.OS === 'android' ? androidHealthCheck(): iOSHealthCheck();
     Platform.OS === 'android' && requestUserPermission();
     checkForAuthToken();
   }, []);
