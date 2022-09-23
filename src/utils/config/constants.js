@@ -1,4 +1,4 @@
 export default URL = {
   // * STAGING URL (testing)
-  BASE_URL_STAGING: 'https://cc1b-103-205-124-130.ngrok.io/api/v1',
+  BASE_URL_STAGING: 'http://3.232.132.91/api/v1',
 };

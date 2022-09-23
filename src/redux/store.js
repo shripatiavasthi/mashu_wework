@@ -14,6 +14,8 @@ export const initialState = {
   surveyLength: null,
   cacheDataId: null,
   cacheSListDate: null,
+  steps: 0,
+  sleep: 0,
 };
 
 // * The reducer function that uses switch to check the type of action and returns data according to the state.
@@ -100,6 +102,21 @@ export const loginReducer = (prevState, action) => {
         ...prevState,
         cacheSListDate: action.cacheSListDate,
       };
+      break;
+
+    case 'SET_STEPS_COUNT':
+      return {
+        ...prevState,
+        steps: action.steps,
+      };
+      break;
+
+    case 'SET_SLEEP_COUNT':
+      return {
+        ...prevState,
+        sleep: action.sleep,
+      };
+      break;
   }
 };
 

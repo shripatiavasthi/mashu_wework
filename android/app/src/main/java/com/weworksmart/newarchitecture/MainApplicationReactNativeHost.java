@@ -1,4 +1,4 @@
-package com.weworksmart.newarchitecture;
+package com.infojini.grittywork.newarchitecture;
 
 import android.app.Application;
 import androidx.annotation.NonNull;
@@ -19,9 +19,9 @@ import com.facebook.react.fabric.CoreComponentsRegistry;
 import com.facebook.react.fabric.EmptyReactNativeConfig;
 import com.facebook.react.fabric.FabricJSIModuleProvider;
 import com.facebook.react.uimanager.ViewManagerRegistry;
-import com.weworksmart.BuildConfig;
-import com.weworksmart.newarchitecture.components.MainComponentsRegistry;
-import com.weworksmart.newarchitecture.modules.MainApplicationTurboModuleManagerDelegate;
+import com.infojini.grittywork.BuildConfig;
+import com.infojini.grittywork.newarchitecture.components.MainComponentsRegistry;
+import com.infojini.grittywork.newarchitecture.modules.MainApplicationTurboModuleManagerDelegate;
 import java.util.ArrayList;
 import java.util.List;
 
