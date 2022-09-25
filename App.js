@@ -58,16 +58,63 @@ import {AuthContext, initialState, loginReducer} from './src/redux/store';
 import {Loader} from './src/components';
 
 // utils
-import {getData} from './src/utils/helper/localStorage';
+import {getData, storeData} from './src/utils/helper/localStorage';
+
+// navigation
+// import navigation from './src/navigation/navigation-service';
 
 const App = () => {
   const [loginState, dispatch] = useReducer(loginReducer, initialState);
 
   // const [auth, setAuth] = useState(false);
+
+  const msgHandler = async () => {
+    // handles notification received in background.
+    const saveStatusToStorage = async (key, value) => {
+      try {
+        await storeData(key, value);
+        dispatch({type: 'UPDATE_BADGE_STATUS', badgeStatus: value});
+        console.log(
+          'Data set in local-storage & redux action has been dispatched!',
+        );
+      } catch (err) {
+        console.log(err);
+      }
+    };
+
+    messaging().setBackgroundMessageHandler(async msg => {
+      console.log('****SET_BACKGROUND_MESSAGE_HANDLER INVOKED****');
+
+      dispatch({
+        type: 'NOTIFICATION_UPDATE',
+        notificationUpdate: new Date(Date.now()),
+      });
+
+      saveStatusToStorage('@badgeStatus', true).then(res =>
+        console.log('SUCCESS'),
+      );
+    });
+
+    // handles notification received in foreground.
+    messaging().onMessage(async msg => {
+      console.log('SET_BACKGROUND_MESSAGE_HANDLER INVOKED');
+
+      dispatch({
+        type: 'NOTIFICATION_UPDATE',
+        notificationUpdate: new Date(Date.now()),
+      });
+
+      saveStatusToStorage('@badgeStatus', true).then(res =>
+        console.log('SUCCESS'),
+      );
+    });
+  };
+
   async function requestUserPermission() {
     const authStatus = await messaging().requestPermission();
     const token = await messaging().getToken();
-    console.log(token);
+    dispatch({type: 'FCM_TOKEN', fcmToken: token});
+    console.log('FCM TOKEN ===>', token);
     const enabled =
       authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
       authStatus === messaging.AuthorizationStatus.PROVISIONAL;
@@ -143,6 +190,11 @@ const App = () => {
                 parseStartDateResult;
             }
           } else {
+            dispatch({
+              type: 'HEALTH_CHECK_PERMISSIONS',
+              permissions: false,
+            });
+
             // console.log('======', sleepTotal);
           }
         }
@@ -154,6 +206,11 @@ const App = () => {
 
       AppleHealthKit.getDailyStepCountSamples(options, (err, results) => {
         if (err) {
+          dispatch({
+            type: 'HEALTH_CHECK_PERMISSIONS',
+            permissions: false,
+          });
+
           return;
         }
 
@@ -269,6 +326,11 @@ const App = () => {
       })
       .catch(() => {
         // dispatch('AUTH_ERROR');
+        dispatch({
+          type: 'HEALTH_CHECK_PERMISSIONS',
+          permissions: false,
+        });
+
         console.log('AUTH ERROR');
       });
   };
@@ -288,7 +350,8 @@ const App = () => {
 
   useEffect(() => {
     SplashScreen.hide();
-    Platform.OS === 'android' && androidHealthCheck();
+    msgHandler();
+    Platform.OS === 'android' ? androidHealthCheck() : iOSHealthCheck();
     Platform.OS === 'android' && requestUserPermission();
     checkForAuthToken();
   }, []);
