@@ -39,13 +39,59 @@ import {AuthContext} from '../../../redux/store';
 // navigation
 import {useIsFocused} from '@react-navigation/native';
 
+// utils
+import NOTIFICATION_API from '../../../utils/helper/API/NOTIFICATION_API';
+
 const NotificationDetailsScreen = props => {
   const {width} = useWindowDimensions();
   const {dispatch} = useContext(AuthContext);
   const {loginState} = useContext(AuthContext);
 
-  let data = props.route.params;
-  useEffect(() => {}, []);
+  const [isLoading, setIsLoading] = useState(true);
+
+  const [notification, setNotification] = useState({});
+
+  const fetchData = async (notificationId, userId) => {
+    console.log(
+      'notificationId',
+      notificationId,
+      'userId',
+      userId,
+      'from fetchdata function',
+    );
+    try {
+      const res = await NOTIFICATION_API.NOTIFICATIONS_DETAILS(
+        notificationId,
+        userId,
+        loginState.authToken,
+      );
+
+      let data = res.data;
+      if (data.status === 'success') {
+        console.log('FROM NDS', res.data);
+        setNotification(data.notification);
+        setIsLoading(false);
+      }
+    } catch (error) {
+      console.log('Error while fetching notification', error);
+    }
+  };
+
+  useEffect(() => {
+    console.log(props.route.params, 'props.route.params test');
+    if (props.route.params.isRedirectFrom == 'notification-invoked') {
+      let notifId = props.route.params.data.data.notificationId;
+      let userId = props.route.params.data.data.id;
+      console.log('api call for details');
+      setIsLoading(true);
+      fetchData(notifId, userId);
+    } else {
+      console.log('no api call for details');
+      const _data = props.route.params;
+      console.log(_data);
+      setNotification(_data);
+    }
+  }, []);
 
   return (
     <SafeAreaView style={[GLOBAL_STYLE.safeAreaView, GLOBAL_STYLE.bgColor]}>
@@ -54,58 +100,65 @@ const NotificationDetailsScreen = props => {
         barStyle={'dark-content'}
         homeAction={true}
       />
-      <ScrollView
-        style={[GLOBAL_STYLE.safeAreaView]}
-        contentInsetAdjustmentBehavior="automatic"
-        showsVerticalScrollIndicator={false}>
-        <View style={[GLOBAL_STYLE.container]}>
-          <View style={[STYLE.titleWrap]}>
-            <IconButton
-              icon={({color, size}) => (
-                <ArrowLeftSvg width={size} height={size} color={color} />
-              )}
-              color={COLORS.blackColor}
-              size={24}
-              onPress={() => {
-                NavigationService.goBack();
-              }}
-            />
-            <Text style={[STYLE.title]}>Notification</Text>
-          </View>
-          <View style={[STYLE.notifyListWrap]}>
-            <Card
-              contentStyle={STYLE.flatCardWrap}
-              title={
-                <Text
-                  numberOfLines={2}
-                  style={[STYLE.notifyTitle, {width: '100%'}]}>
-                  {/* Lorem Ipsum is simply dummy text...Lorem Ipsum is simply dummy
+
+      {isLoading ? (
+        <Loader />
+      ) : (
+        <ScrollView
+          style={[GLOBAL_STYLE.safeAreaView]}
+          contentInsetAdjustmentBehavior="automatic"
+          showsVerticalScrollIndicator={false}>
+          <View style={[GLOBAL_STYLE.container]}>
+            <View style={[STYLE.titleWrap]}>
+              <IconButton
+                icon={({color, size}) => (
+                  <ArrowLeftSvg width={size} height={size} color={color} />
+                )}
+                color={COLORS.blackColor}
+                size={24}
+                onPress={() => {
+                  NavigationService.goBack();
+                }}
+              />
+              <Text style={[STYLE.title]}>Notification</Text>
+            </View>
+            <View style={[STYLE.notifyListWrap]}>
+              <Card
+                contentStyle={STYLE.flatCardWrap}
+                title={
+                  <Text
+                    numberOfLines={2}
+                    style={[STYLE.notifyTitle, {width: '100%'}]}>
+                    {/* Lorem Ipsum is simply dummy text...Lorem Ipsum is simply dummy
                   text...Lorem Ipsum is simply dummy text... */}
-                  {data.title}
-                </Text>
-              }
-              subtitle={
-                <Paragraph style={[STYLE.notifySubTitle]}>
-                  {/* July 16, 2022. 10:00am */}{' '}
-                  {moment(data.created_at).format('MMM D, YYYY. h:mm a')}
-                </Paragraph>
-              }
-              description={
-                <View style={{marginTop: -8}}>
-                  <RenderHTML
-                    contentWidth={width}
-                    defaultTextProps={{numberOfLines: 3}}
-                    source={{
-                      html: data.description,
-                    }}
-                  />
-                </View>
-              }
-            />
+                    {notification.title}
+                  </Text>
+                }
+                subtitle={
+                  <Paragraph style={[STYLE.notifySubTitle]}>
+                    {/* July 16, 2022. 10:00am */}{' '}
+                    {moment(notification.created_at).format(
+                      'MMM D, YYYY. h:mm a',
+                    )}
+                  </Paragraph>
+                }
+                description={
+                  <View style={{marginTop: -8}}>
+                    <RenderHTML
+                      contentWidth={width}
+                      defaultTextProps={{numberOfLines: 3}}
+                      source={{
+                        html: notification.description,
+                      }}
+                    />
+                  </View>
+                }
+              />
+            </View>
           </View>
-        </View>
-        <View style={{height: 100}}></View>
-      </ScrollView>
+          <View style={{height: 100}}></View>
+        </ScrollView>
+      )}
     </SafeAreaView>
   );
 };

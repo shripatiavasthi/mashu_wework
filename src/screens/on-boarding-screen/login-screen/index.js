@@ -65,7 +65,7 @@ const LoginScreen = () => {
     setLoading(true);
 
     // ! Manually adding fcm_token to the user data
-    data['fcm_token'] = 'daaduwehf7efuefkusebgkus';
+    data['fcm_token'] = loginState.fcmToken;
 
     console.log(data);
 
