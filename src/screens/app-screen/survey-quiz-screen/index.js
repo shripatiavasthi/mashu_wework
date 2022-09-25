@@ -144,24 +144,25 @@ const SurveyQuizScreen = props => {
         let data = {
           username: loginState.username,
           surveyId: surveyId,
-          date: 1663596627873,
         };
 
         console.log(data);
         const res = await CACHE_DATA_API.GET_DATA(
           data.username,
           data.surveyId,
-          // data.date,
           loginState.authToken,
         );
 
         let _data = res.data;
-        console.log(_data);
+        console.log('CACHED DATA FOUND ✅', _data);
 
         if (_data.status === 'success') {
           setSurveyQuizList(_data.list);
           setCurrentQuiz(quiz);
           setLoading(false);
+          dispatch({type: 'CACHE_DATA_ID', cacheDataId: _data.dataId});
+          storeData('@cacheDataId', _data.dataId);
+          storeData('@currentSurveyJSON', _data.list);
         }
       };
     }
@@ -170,12 +171,25 @@ const SurveyQuizScreen = props => {
   }, []);
 
   useEffect(() => {
+
+    // check scroll indicator on sliderGroup
     if(surveyQuizList[currentQuiz]?.question_type == 'slider_group') {
       setScrollDownIndicatorStatus(true)
     } else {
       setScrollDownIndicatorStatus(false)
     }
-  }, [surveyQuizList[currentQuiz]?.question_type])
+
+    
+    if (
+      surveyQuizList[currentQuiz]?.question_type === 'text' &&
+      surveyQuizList[currentQuiz]?.answer.length > 1
+    ) {
+      console.log('Inside latest condition 🎉');
+      setError(false);
+    } else {
+      setError(true);
+    }
+  }, [currentQuiz]);
 
   let setFieldValueFunction = null;
 
@@ -191,7 +205,7 @@ const SurveyQuizScreen = props => {
         list: surveyQuizList,
         date: Date.now(),
       };
-
+      console.log(data);
       const res = await CACHE_DATA_API.UPDATE_DATA(data, loginState.authToken);
       let _data = res.data;
       console.log(_data);
@@ -205,6 +219,7 @@ const SurveyQuizScreen = props => {
       const res = await CACHE_DATA_API.POST_DATA(data, loginState.authToken);
 
       let _data = res.data;
+      console.log('NEW CACHE CREATED', _data);
       if (_data.status === 'success') {
         storeData('@cacheDataId', _data.dataId);
         dispatch({type: 'CACHE_DATA_ID', cacheDataId: _data.dataId});
@@ -238,6 +253,7 @@ const SurveyQuizScreen = props => {
       storeData('@surveyStatus', true);
       dispatch({type: 'SURVEY_STATUS', inProgress: true});
       dispatch({type: 'CURRENT_QUIZ', currentQuiz: currentQuiz - 1});
+      setError(false);
     }
   };
 
@@ -251,6 +267,9 @@ const SurveyQuizScreen = props => {
       postAnswerDB();
       storeSurveyList();
       removeData('@currentSurveyJSON');
+      removeData('@cacheDataId');
+      removeData('@cacheSurveyListDate');
+      removeData('@currentSurveyId');
       NavigationService.navigate('survey-complete-screen');
     } else {
       postAnswerDB();
@@ -642,7 +661,7 @@ const SurveyQuizScreen = props => {
                               let newQuizList = [...surveyQuizList];
                               newQuizList[currentQuiz].answer = value;
                               setSurveyQuizList(newQuizList);
-                              console.log('val', value);
+                              console.log('Text Input', value);
                               setFieldValueFunction('text', value);
                               setAnswer(value);
                             }}

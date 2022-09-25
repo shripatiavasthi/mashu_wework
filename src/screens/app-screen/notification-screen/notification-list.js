@@ -77,7 +77,7 @@ const NotificationListScreen = () => {
 
   useEffect(() => {
     fetchNotifications();
-  }, []);
+  }, [loginState.notificationUpdate]);
 
   return (
     <SafeAreaView style={[GLOBAL_STYLE.safeAreaView, GLOBAL_STYLE.bgColor]}>
