@@ -20,11 +20,6 @@ import RenderHTML from 'react-native-render-html';
 import moment from 'moment/moment';
 import {Formik} from 'formik';
 
-// import Slider from 'rn-range-slider';
-
-// splash screen
-// import SplashScreen from 'react-native-splash-screen';
-
 // styles
 import {COLORS} from '../../../assets/styles/imports/variables';
 import {GLOBAL_STYLE} from '../../../assets/styles/global-style';
@@ -45,6 +40,7 @@ import {
   CheckboxList,
   Tabs,
   RangeSlider,
+  ScrollDownIndicator
 } from '../../../components/index';
 
 // navigation
@@ -85,6 +81,9 @@ const SurveyQuizScreen = props => {
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(true);
+
+  const [scrollDownIndicatorStatus, setScrollDownIndicatorStatus] = useState(false);
+  const [showScrollDownBtn, setShowScrollDownBtn] = useState(false);
 
   const [sliderValue, setSliderValue] = useState(null);
 
@@ -172,6 +171,15 @@ const SurveyQuizScreen = props => {
   }, []);
 
   useEffect(() => {
+
+    // check scroll indicator on sliderGroup
+    if(surveyQuizList[currentQuiz]?.question_type == 'slider_group') {
+      setScrollDownIndicatorStatus(true)
+    } else {
+      setScrollDownIndicatorStatus(false)
+    }
+
+    
     if (
       surveyQuizList[currentQuiz]?.question_type === 'text' &&
       surveyQuizList[currentQuiz]?.answer.length > 1
@@ -473,21 +481,16 @@ const SurveyQuizScreen = props => {
     }
   };
 
-  // const renderThumb = useCallback(() => <Image source={GLOBAL_ICON.fillCircle} style={{width: 20, height: 20, resizeMode: 'cover'}}/>, []);
-  // const renderThumb = useCallback(() => <Image source={GLOBAL_ICON.fillCircleWhite} style={{width: 32, height: 32, resizeMode: 'cover', top: -11}}/>, []);
-  // const renderRail = useCallback(() => <Image source={GLOBAL_IMAGES.rangeRail} style={{width: width - 24, height: 70, marginLeft: -24, resizeMode:"stretch"}}/>, []);
-  // const renderRailSelected = useCallback(() => {}, []);
-  // const renderLabel = useCallback(value => <View style={{ alignItems: 'center',
-  // padding: 8,
-  // backgroundColor: COLORS.whiteColor,
-  // borderRadius: 4}}>
-  //   <Text style={{fontSize: 16,
-  //   color: COLORS.textColor,}}>{value}</Text>
-  // </View>, []);
-  // const renderNotch = useCallback(() => <Image source={GLOBAL_ICON.fillCircle} style={{width: 20, height: 20, resizeMode: 'cover'}}/>, []);
-  // const handleValueChange = useCallback((low, high) => {
-  //   console.log(low, high)
-  // }, []);
+  // check scrollView reach bottom
+  const isCloseToBottom = ({layoutMeasurement, contentOffset, contentSize}) => {
+    const paddingToBottom = 150;
+    return layoutMeasurement.height + contentOffset.y >=
+      contentSize.height - paddingToBottom;
+  };
+  const enableScrollDownButton = (val) => {
+    setShowScrollDownBtn(val)
+  }
+
 
   return (
     <SafeAreaView style={[GLOBAL_STYLE.safeAreaView, GLOBAL_STYLE.bgColor]}>
@@ -537,7 +540,16 @@ const SurveyQuizScreen = props => {
           <ScrollView
             style={[GLOBAL_STYLE.safeAreaView]}
             contentInsetAdjustmentBehavior="automatic"
-            showsVerticalScrollIndicator={false}>
+            showsVerticalScrollIndicator={false}
+            onScroll={({nativeEvent}) => {
+              if (isCloseToBottom(nativeEvent)) {
+                enableScrollDownButton(true);
+              } else {
+                enableScrollDownButton(false);
+              }
+            }}
+            scrollEventThrottle={400}
+          >
             <View style={[GLOBAL_STYLE.container]}>
               <View style={[STYLE.quizOptionWrap]}>
                 <View style={[STYLE.quizOptions]}>
@@ -573,8 +585,6 @@ const SurveyQuizScreen = props => {
                               minLabel="Very Low"
                               maxLabel="Very High"
                               onChange={(low, high) => {
-                                console.log(low);
-
                                 let newQuizList = [...surveyQuizList];
                                 newQuizList[currentQuiz].options[index].answer =
                                   low;
@@ -747,6 +757,11 @@ const SurveyQuizScreen = props => {
               </View>
             </View>
           </ScrollView>
+
+          <View style={[GLOBAL_STYLE.scrollDownBtnWrap, {opacity: (scrollDownIndicatorStatus && !showScrollDownBtn) ? 1 : 0}]}>
+            <ScrollDownIndicator trigger={scrollDownIndicatorStatus}/>
+          </View>
+
           <View style={[STYLE.btnWrap]}>
             <View style={[STYLE.btnContain]}>
               <Btn

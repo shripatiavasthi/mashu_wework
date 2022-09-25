@@ -90,6 +90,7 @@ const NotificationDetailsScreen = props => {
       const _data = props.route.params;
       console.log(_data);
       setNotification(_data);
+      setIsLoading(false);
     }
   }, []);
 

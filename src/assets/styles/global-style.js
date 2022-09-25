@@ -45,6 +45,11 @@ export const GLOBAL_STYLE = StyleSheet.create({
   },
   overline1: {
     fontSize: FONT_SIZE_12
+  },
+
+  scrollDownBtnWrap: {
+    position: "absolute",
+    bottom: 100
   }
 
 })
