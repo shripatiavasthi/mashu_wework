@@ -7,6 +7,7 @@ import {
   SafeAreaView,
 } from 'react-native';
 import {SvgUri} from 'react-native-svg';
+import moment from 'moment/moment';
 
 import {IconButton, Text, Caption} from 'react-native-paper';
 
@@ -32,7 +33,9 @@ const HealthCheckStep = props => {
       <View style={[STYLE.listContentWrap]}>
         <View style={[STYLE.listDescriptionWrap]}>
           <Text style={[STYLE.title]}>STEPS</Text>
-          <Text style={[STYLE.overline]}>Jul 13, 2022 | 4:10 pm</Text>
+          <Text style={[STYLE.overline]}>
+            {moment(new Date()).format('MMM D, YYYY | h:mm a')}
+          </Text>
         </View>
         <View style={[STYLE.listDescriptionWrap]}>
           <View style={[STYLE.titleWrap]}>
@@ -59,7 +62,9 @@ const HealthCheckSleep = props => {
       <View style={[STYLE.listContentWrap]}>
         <View style={[STYLE.listDescriptionWrap]}>
           <Text style={[STYLE.title]}>SLEEP</Text>
-          <Text style={[STYLE.overline]}>Jul 13, 2022 | 4:10 pm</Text>
+          <Text style={[STYLE.overline]}>
+            {moment(new Date()).format('MMM D, YYYY | h:mm a')}
+          </Text>
         </View>
         <View style={[STYLE.listDescriptionWrap]}>
           <View style={[STYLE.titleWrap]}>

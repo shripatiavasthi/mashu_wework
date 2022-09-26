@@ -8,6 +8,7 @@ import {
   FONT_SIZE_24,
   FONT_SIZE_14,
   FONT_SIZE_18,
+  FONT_SIZE_20,
 } from '../../../assets/styles/imports/typography';
 
 export const STYLE = StyleSheet.create({
@@ -77,9 +78,24 @@ export const STYLE = StyleSheet.create({
     marginVertical: 24,
   },
   rangeSliderWrap: {
-    marginBottom: 32
+    marginBottom: 32,
   },
   sliderWrap: {
     // marginTop: 16
-  }
+  },
+  modalText: {
+    fontSize: FONT_SIZE_20,
+    color: COLORS.blackColor,
+    fontWeight: '800',
+    textAlign: 'center',
+  },
+  modalDescription: {
+    fontSize: FONT_SIZE_14,
+    color: COLORS.textColor,
+    fontWeight: '800',
+    textAlign: 'left',
+  },
+  modalDescriptionWrap: {
+    marginVertical: 16,
+  },
 });
