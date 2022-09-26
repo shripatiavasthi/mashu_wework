@@ -19,6 +19,7 @@ import CloseSvg from '../../assets/images/imports/icons/close.svg';
 import {Btn} from '../index';
 
 const SessionModal = props => {
+  console.log(props.title, 'Inside Session Modal');
   return (
     <Modal animationType="fade" transparent={true} visible={props.isModalOpen}>
       <TouchableOpacity
@@ -40,6 +41,7 @@ const SessionModal = props => {
             <View style={[STYLE.modalContentWrap]}>
               <View style={[STYLE.titleWrap]}>
                 <Text style={[STYLE.text]}>{props.title}</Text>
+                {props.description}
               </View>
             </View>
             <View style={[STYLE.modalFooterWrap]}>

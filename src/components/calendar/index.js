@@ -23,7 +23,8 @@ const CalendarPicker = props => {
 
   useEffect(() => {
     if (props.initialDate === '') {
-      setCurrentDate(moment(new Date()).format('YYYY-MM-DD'));
+      // setCurrentDate(moment(new Date()).format('YYYY-MM-DD'));
+      return;
     } else {
       setCurrentDate(props.initialDate);
     }

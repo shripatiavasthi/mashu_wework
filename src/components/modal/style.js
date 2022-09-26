@@ -3,6 +3,7 @@ import {StyleSheet, Dimensions, PixelRatio} from 'react-native';
 // styles
 import {COLORS} from '../../assets/styles/imports/variables';
 import {
+  FONT_SIZE_14,
   FONT_SIZE_20,
 } from '../../assets/styles/imports/typography';
 
@@ -13,7 +14,7 @@ export const STYLE = StyleSheet.create({
     flex: 1,
     backgroundColor: 'rgba(0,0,0,0.4)',
     justifyContent: 'flex-start',
-    paddingTop: 100
+    paddingTop: 100,
   },
   modalView: {
     backgroundColor: COLORS.whiteColor,
@@ -21,40 +22,49 @@ export const STYLE = StyleSheet.create({
     borderRadius: 21,
     marginLeft: 'auto',
     marginRight: 'auto',
-    padding: 20
+    padding: 20,
   },
   modalCloseWrap: {
-    alignItems: "flex-end",
+    alignItems: 'flex-end',
     marginTop: -16,
-    marginRight: -12
+    marginRight: -12,
   },
   modalContentWrap: {
     alignItems: 'center',
     paddingHorizontal: 30,
   },
   titleWrap: {
-    width: "100%",
+    width: '100%',
   },
   text: {
     fontSize: FONT_SIZE_20,
     color: COLORS.blackColor,
-    fontWeight: "800",
-    textAlign: "center"
+    fontWeight: '800',
+    textAlign: 'center',
+  },
+  description: {
+    fontSize: FONT_SIZE_14,
+    color: COLORS.blackColor,
+    fontWeight: '800',
+    textAlign: 'left',
+  },
+  descriptionWrap: {
+    marginHorizontal: 16,
   },
   modalFooterWrap: {
-    marginTop: 16
+    marginTop: 16,
   },
   btnWrap: {
-    flexDirection: "row",
-    width: "100%",
-    alignItems: "center",
-    justifyContent: "space-between",
-    marginTop: 24
+    flexDirection: 'row',
+    width: '100%',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginTop: 24,
   },
   btnFullWidth: {
-    width: "100%"
+    width: '100%',
   },
   btnHalfWidth: {
-    width: "48%"
-  }
+    width: '48%',
+  },
 });
