@@ -371,7 +371,7 @@ const App = () => {
     SplashScreen.hide();
     msgHandler();
     Platform.OS === 'android' ? androidHealthCheck() : iOSHealthCheck();
-    Platform.OS === 'android' && requestUserPermission();
+    Platform.OS === 'android' ? requestUserPermission() : '';
     checkForAuthToken();
   }, []);
 
