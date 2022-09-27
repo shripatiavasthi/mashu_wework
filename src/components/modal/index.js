@@ -19,7 +19,6 @@ import CloseSvg from '../../assets/images/imports/icons/close.svg';
 import {Btn} from '../index';
 
 const SessionModal = props => {
-  console.log(props.title, 'Inside Session Modal');
   return (
     <Modal animationType="fade" transparent={true} visible={props.isModalOpen}>
       <TouchableOpacity

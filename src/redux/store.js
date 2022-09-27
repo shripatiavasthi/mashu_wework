@@ -19,6 +19,7 @@ export const initialState = {
   sleep: 0,
   notificationUpdate: null,
   badgeStatus: false,
+  userHealthId: null,
 };
 
 // * The reducer function that uses switch to check the type of action and returns data according to the state.
@@ -138,6 +139,13 @@ export const loginReducer = (prevState, action) => {
       return {
         ...prevState,
         badgeStatus: action.badgeStatus,
+      };
+      break;
+
+    case 'USER_HEALTH_ID':
+      return {
+        ...prevState,
+        userHealthId: action.userHealthId,
       };
       break;
   }

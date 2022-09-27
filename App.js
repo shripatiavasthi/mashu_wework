@@ -59,6 +59,7 @@ import {Loader} from './src/components';
 
 // utils
 import {getData, storeData} from './src/utils/helper/localStorage';
+import USER_HEALTH_API from './src/utils/helper/API/USER_HEALTH_API';
 
 // navigation
 // import navigation from './src/navigation/navigation-service';
@@ -262,7 +263,8 @@ const App = () => {
                   let data = res[i].steps.reverse();
 
                   console.log('Daily Steps: ', data[0].value);
-                  dispatch({type: 'SET_STEPS_COUNT', steps: data[0].value});
+                  dispatch({type: 'SET_STEPS_COUNT', steps: data[0]?.value});
+                  console.log('Done setting steps in redux');
                   // setdailySteps(data[0].value);
                 }
               }
@@ -342,6 +344,22 @@ const App = () => {
       const user = await getData('@username');
       if (data != null && user != null) {
         dispatch({type: 'LOGIN', username: user, authToken: data});
+        checkForUserHealthData(user, data);
+      }
+    } catch (error) {
+      console.log('Error: ', error);
+    }
+  };
+
+  const checkForUserHealthData = async (username, token) => {
+    try {
+      const res = await USER_HEALTH_API.GET_HEALTH_DATA(username, token);
+      let _data = res.data;
+
+      console.log(_data);
+      if (_data.status === 'success') {
+        storeData('@userHealthId', _data.id);
+        dispatch({type: 'USER_HEALTH_ID', userHealthId: _data.id});
       }
     } catch (error) {
       console.log('Error: ', error);

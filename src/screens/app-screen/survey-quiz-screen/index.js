@@ -178,6 +178,7 @@ const SurveyQuizScreen = props => {
   }, []);
 
   useEffect(() => {
+    console.log('⚠️SETERROR STATUS: ', error);
     // check scroll indicator on sliderGroup
     if (surveyQuizList[currentQuiz]?.question_type == 'slider_group') {
       setScrollDownIndicatorStatus(true);
