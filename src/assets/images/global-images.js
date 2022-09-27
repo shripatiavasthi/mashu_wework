@@ -6,9 +6,9 @@ const GLOBAL_IMAGES = {
 
 const GLOBAL_ILLUSTRATION = {
   survey: '../images/imports/illustration/survey.svg',
-  happy: require('../images/imports/illustration/happy.png'),
-  normal: require('../images/imports/illustration/normal.png'),
-  sad: require('../images/imports/illustration/sad.png'),
+  Happy: require('../images/imports/illustration/happy.png'),
+  Neutral: require('../images/imports/illustration/normal.png'),
+  Sad: require('../images/imports/illustration/sad.png'),
 };
 
 const GLOBAL_ICON = {

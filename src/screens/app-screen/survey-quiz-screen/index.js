@@ -15,21 +15,22 @@ import {
   useWindowDimensions,
 } from 'react-native';
 import {Svg, Image as ImageSvg, SvgUri} from 'react-native-svg';
-import {HelperText, ProgressBar, TextInput} from 'react-native-paper';
+import {
+  HelperText,
+  Paragraph,
+  ProgressBar,
+  TextInput,
+} from 'react-native-paper';
 import RenderHTML from 'react-native-render-html';
 import moment from 'moment/moment';
 import {Formik} from 'formik';
-
-// import Slider from 'rn-range-slider';
-
-// splash screen
-// import SplashScreen from 'react-native-splash-screen';
 
 // styles
 import {COLORS} from '../../../assets/styles/imports/variables';
 import {GLOBAL_STYLE} from '../../../assets/styles/global-style';
 import {FORM_STYLE} from '../../../assets/styles/imports/form-style';
 import THEMES from '../../../assets/styles/themes';
+import {STYLE} from './style';
 
 // images
 import ArrowRightSvg from '../../../assets/images/imports/icons/arrow-right.svg';
@@ -45,6 +46,8 @@ import {
   CheckboxList,
   Tabs,
   RangeSlider,
+  ScrollDownIndicator,
+  SessionModal,
 } from '../../../components/index';
 
 // navigation
@@ -55,7 +58,6 @@ import {AuthContext} from '../../../redux/store';
 
 // navigation
 import {useIsFocused} from '@react-navigation/native';
-import {STYLE} from './style';
 
 // services
 import {SURVEY_QUIZ} from '../../../services/service';
@@ -86,7 +88,11 @@ const SurveyQuizScreen = props => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(true);
 
-  const [sliderValue, setSliderValue] = useState(null);
+  const [quizModal, setQuizModal] = useState(false);
+
+  const [scrollDownIndicatorStatus, setScrollDownIndicatorStatus] =
+    useState(false);
+  const [showScrollDownBtn, setShowScrollDownBtn] = useState(false);
 
   const fetchQuestions = async surveyId => {
     const res = await SURVEY_QUESTION_API.SURVEY_QUESTION(surveyId);
@@ -145,30 +151,51 @@ const SurveyQuizScreen = props => {
         let data = {
           username: loginState.username,
           surveyId: surveyId,
-          date: 1663596627873,
         };
 
         console.log(data);
         const res = await CACHE_DATA_API.GET_DATA(
           data.username,
           data.surveyId,
-          // data.date,
           loginState.authToken,
         );
 
         let _data = res.data;
-        console.log(_data);
+        console.log('CACHED DATA FOUND ✅', _data);
 
         if (_data.status === 'success') {
           setSurveyQuizList(_data.list);
           setCurrentQuiz(quiz);
           setLoading(false);
+          dispatch({type: 'CACHE_DATA_ID', cacheDataId: _data.dataId});
+          storeData('@cacheDataId', _data.dataId);
+          storeData('@currentSurveyJSON', _data.list);
         }
       };
     }
 
     console.log(loginState.answerId, ' <- ANSWER ID');
   }, []);
+
+  useEffect(() => {
+    console.log('⚠️SETERROR STATUS: ', error);
+    // check scroll indicator on sliderGroup
+    if (surveyQuizList[currentQuiz]?.question_type == 'slider_group') {
+      setScrollDownIndicatorStatus(true);
+    } else {
+      setScrollDownIndicatorStatus(false);
+    }
+
+    if (
+      surveyQuizList[currentQuiz]?.question_type === 'text' &&
+      surveyQuizList[currentQuiz]?.answer.length > 1
+    ) {
+      console.log('Inside latest condition 🎉');
+      setError(false);
+    } else {
+      setError(true);
+    }
+  }, [currentQuiz]);
 
   let setFieldValueFunction = null;
 
@@ -184,7 +211,7 @@ const SurveyQuizScreen = props => {
         list: surveyQuizList,
         date: Date.now(),
       };
-
+      console.log(data);
       const res = await CACHE_DATA_API.UPDATE_DATA(data, loginState.authToken);
       let _data = res.data;
       console.log(_data);
@@ -198,6 +225,7 @@ const SurveyQuizScreen = props => {
       const res = await CACHE_DATA_API.POST_DATA(data, loginState.authToken);
 
       let _data = res.data;
+      console.log('NEW CACHE CREATED', _data);
       if (_data.status === 'success') {
         storeData('@cacheDataId', _data.dataId);
         dispatch({type: 'CACHE_DATA_ID', cacheDataId: _data.dataId});
@@ -231,6 +259,7 @@ const SurveyQuizScreen = props => {
       storeData('@surveyStatus', true);
       dispatch({type: 'SURVEY_STATUS', inProgress: true});
       dispatch({type: 'CURRENT_QUIZ', currentQuiz: currentQuiz - 1});
+      setError(false);
     }
   };
 
@@ -239,11 +268,17 @@ const SurveyQuizScreen = props => {
     if (currentQuiz == 0) {
       dispatch({type: 'SURVEY_COMPLETE_STATUS', isCompleted: false});
     }
+    if (surveyQuizList[currentQuiz].question_type === 'slider_group') {
+      setQuizModal(true);
+    }
     if (surveyQuizList.length - 1 == currentQuiz) {
       dispatch({type: 'SURVEY_COMPLETE_STATUS', isCompleted: true});
       postAnswerDB();
       storeSurveyList();
       removeData('@currentSurveyJSON');
+      removeData('@cacheDataId');
+      removeData('@cacheSurveyListDate');
+      removeData('@currentSurveyId');
       NavigationService.navigate('survey-complete-screen');
     } else {
       postAnswerDB();
@@ -253,20 +288,27 @@ const SurveyQuizScreen = props => {
       storeData('@currentQuiz', currentQuiz);
       storeData('@surveyStatus', true);
       storeData('@currentSurveyJSON', surveyQuizList);
-      setCurrentQuiz(currentQuiz + 1);
+      if (surveyQuizList[currentQuiz].question_type !== 'slider_group') {
+        setCurrentQuiz(currentQuiz + 1);
+      }
       setError(true);
     }
   };
 
+  let tempArr = [];
   // check for selected options and mandatory questions.
   const checkForSelectedOptions = obj => {
     if (obj?.question_type === 'text') {
       return;
     } else if (obj?.question_type === 'slider_group') {
-      return obj?.options.some(item => {
+      return obj?.options.forEach(item => {
         if (item.answer > 1) {
           return false;
         } else {
+          console.log(item.question_title);
+          tempArr.push(item.question_title);
+          [...new Set(tempArr)];
+          // setModalArray(current => [...current, item.question_title]);
           return true;
         }
       });
@@ -455,21 +497,17 @@ const SurveyQuizScreen = props => {
     }
   };
 
-  // const renderThumb = useCallback(() => <Image source={GLOBAL_ICON.fillCircle} style={{width: 20, height: 20, resizeMode: 'cover'}}/>, []);
-  // const renderThumb = useCallback(() => <Image source={GLOBAL_ICON.fillCircleWhite} style={{width: 32, height: 32, resizeMode: 'cover', top: -11}}/>, []);
-  // const renderRail = useCallback(() => <Image source={GLOBAL_IMAGES.rangeRail} style={{width: width - 24, height: 70, marginLeft: -24, resizeMode:"stretch"}}/>, []);
-  // const renderRailSelected = useCallback(() => {}, []);
-  // const renderLabel = useCallback(value => <View style={{ alignItems: 'center',
-  // padding: 8,
-  // backgroundColor: COLORS.whiteColor,
-  // borderRadius: 4}}>
-  //   <Text style={{fontSize: 16,
-  //   color: COLORS.textColor,}}>{value}</Text>
-  // </View>, []);
-  // const renderNotch = useCallback(() => <Image source={GLOBAL_ICON.fillCircle} style={{width: 20, height: 20, resizeMode: 'cover'}}/>, []);
-  // const handleValueChange = useCallback((low, high) => {
-  //   console.log(low, high)
-  // }, []);
+  // check scrollView reach bottom
+  const isCloseToBottom = ({layoutMeasurement, contentOffset, contentSize}) => {
+    const paddingToBottom = 150;
+    return (
+      layoutMeasurement.height + contentOffset.y >=
+      contentSize.height - paddingToBottom
+    );
+  };
+  const enableScrollDownButton = val => {
+    setShowScrollDownBtn(val);
+  };
 
   return (
     <SafeAreaView style={[GLOBAL_STYLE.safeAreaView, GLOBAL_STYLE.bgColor]}>
@@ -504,7 +542,7 @@ const SurveyQuizScreen = props => {
                 {currentQuiz != 0 && currentQuiz + '. '}{' '}
                 {surveyQuizList[currentQuiz]?.question_title}
               </Text>
-              {surveyQuizList[currentQuiz]?.caption != undefined && (
+              {surveyQuizList[currentQuiz]?.caption != '' && (
                 <View style={[STYLE.subTitleHTMLWrap]}>
                   <RenderHTML
                     contentWidth={width}
@@ -519,7 +557,15 @@ const SurveyQuizScreen = props => {
           <ScrollView
             style={[GLOBAL_STYLE.safeAreaView]}
             contentInsetAdjustmentBehavior="automatic"
-            showsVerticalScrollIndicator={false}>
+            showsVerticalScrollIndicator={false}
+            onScroll={({nativeEvent}) => {
+              if (isCloseToBottom(nativeEvent)) {
+                enableScrollDownButton(true);
+              } else {
+                enableScrollDownButton(false);
+              }
+            }}
+            scrollEventThrottle={400}>
             <View style={[GLOBAL_STYLE.container]}>
               <View style={[STYLE.quizOptionWrap]}>
                 <View style={[STYLE.quizOptions]}>
@@ -555,8 +601,6 @@ const SurveyQuizScreen = props => {
                               minLabel="Very Low"
                               maxLabel="Very High"
                               onChange={(low, high) => {
-                                console.log(low);
-
                                 let newQuizList = [...surveyQuizList];
                                 newQuizList[currentQuiz].options[index].answer =
                                   low;
@@ -633,7 +677,7 @@ const SurveyQuizScreen = props => {
                               let newQuizList = [...surveyQuizList];
                               newQuizList[currentQuiz].answer = value;
                               setSurveyQuizList(newQuizList);
-                              console.log('val', value);
+                              console.log('Text Input', value);
                               setFieldValueFunction('text', value);
                               setAnswer(value);
                             }}
@@ -729,6 +773,18 @@ const SurveyQuizScreen = props => {
               </View>
             </View>
           </ScrollView>
+
+          <View
+            style={[
+              GLOBAL_STYLE.scrollDownBtnWrap,
+              {
+                opacity:
+                  scrollDownIndicatorStatus && !showScrollDownBtn ? 1 : 0,
+              },
+            ]}>
+            <ScrollDownIndicator trigger={scrollDownIndicatorStatus} />
+          </View>
+
           <View style={[STYLE.btnWrap]}>
             <View style={[STYLE.btnContain]}>
               <Btn
@@ -765,6 +821,42 @@ const SurveyQuizScreen = props => {
           </View>
         </React.Fragment>
       )}
+      <SessionModal
+        isModalOpen={quizModal}
+        isModalClose={val => {
+          setQuizModal(val);
+        }}
+        title={'Following value is still low.'}
+        description={
+          <React.Fragment>
+            <View style={[STYLE.modalDescriptionWrap]}>
+              {tempArr.map((item, index) => (
+                <Text style={[STYLE.modalDescription]}>
+                  {index + 1}: {'' + item} {'\n'}
+                </Text>
+              ))}
+            </View>
+            <Text style={[STYLE.modalText]}>
+              Are you sure you want to proceed?
+            </Text>
+          </React.Fragment>
+        }
+        btnLeftLabel="No"
+        btnRightLabel="Yes"
+        isSingleBtn={false}
+        btnLeftOnPress={() => {
+          setQuizModal(false);
+        }}
+        btnRightOnPress={() => {
+          setQuizModal(false);
+          if (tempArr.length > 0) {
+            setCurrentQuiz(currentQuiz + 1);
+          } else {
+            setQuizModal(false);
+          }
+          // NavigationService.navigate('home-screen');
+        }}
+      />
     </SafeAreaView>
   );
 };

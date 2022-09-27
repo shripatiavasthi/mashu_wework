@@ -12,6 +12,7 @@ import {Svg, Image as ImageSvg, SvgUri} from 'react-native-svg';
 import {TextInput, Button, IconButton} from 'react-native-paper';
 import moment from 'moment/moment';
 import RenderHTML from 'react-native-render-html';
+import messaging from '@react-native-firebase/messaging';
 
 // splash screen
 // import SplashScreen from 'react-native-splash-screen';
@@ -41,15 +42,18 @@ import NavigationService from '../../../navigation/navigation-service';
 import {AuthContext} from '../../../redux/store';
 
 // navigation
-import {useIsFocused} from '@react-navigation/native';
+import {useIsFocused, useNavigation} from '@react-navigation/native';
 
 // utils
 import {getData, storeData} from '../../../utils/helper/localStorage';
 import {SURVEY_QUIZ} from '../../../services/service';
 import ANSWER_API from '../../../utils/helper/API/ANSWER_API';
 import SURVEY_API from '../../../utils/helper/API/SURVEY_API';
+import SURVEY_QUESTION_API from '../../../utils/helper/API/SURVEY_QUESTION_API';
+import USER_HEALTH_API from '../../../utils/helper/API/USER_HEALTH_API';
 
 const HomeScreen = () => {
+  const navigation = useNavigation();
   const {width} = useWindowDimensions();
 
   const isFocused = useIsFocused();
@@ -85,6 +89,46 @@ const HomeScreen = () => {
     }
   };
 
+  // Post health data to db
+  const postHealthData = async () => {
+    try {
+      if (loginState.userHealthId == null) {
+        console.log('NO ID GOT FROM DATABASE FOR HEALTH', _data);
+        let obj = {
+          noOfSteps: loginState.steps,
+          hoursOfSleep: `${hours}h ${minutes}m`,
+          username: loginState.username,
+        };
+        const res = await USER_HEALTH_API.POST_HEALTH_DATA(
+          obj,
+          loginState.authToken,
+        );
+
+        let _data = res.data;
+        console.log(_data);
+        if (_data.status === 'success') {
+          storeData('@userHealthId', _data.id);
+          dispatch({type: 'USER_HEALTH_ID', userHealthId: _data.id});
+        }
+      } else {
+        let obj = {
+          dataId: loginState.userHealthId,
+          noOfSteps: loginState.steps,
+          hoursOfSleep: `${hours}h ${minutes}m`,
+        };
+        const res = await USER_HEALTH_API.UPDATE_HEALTH_DATA(
+          obj,
+          loginState.authToken,
+        );
+        let _data = res.data;
+
+        console.log('====================================');
+        console.log(_data);
+        console.log('====================================');
+      }
+    } catch (error) {}
+  };
+
   // Fetch pending survey's from database
   const fetchPendingSurveys = async () => {
     try {
@@ -94,17 +138,15 @@ const HomeScreen = () => {
       );
 
       let data = res.data;
-
+      console.log('data', data);
       if (data.status === 'success') {
         if (data.list?.length > 0) {
           console.log('Pending survey found. Resuming survey....');
-
+          console.log(
+            'DATE TAKEN FROM PENDING SURVEY FOR CACHE DATE',
+            data.list[0].created_at,
+          );
           setDate(data.list[0].created_at);
-          dispatch({
-            type: 'CACHE_DATA_DATE',
-            cacheSListDate: data.list[0].created_at,
-          });
-          storeData('@cacheSurveyListDate', data.list[0].created_at);
 
           // Setting survey status to pending
           dispatch({type: 'SURVEY_STATUS', inProgress: true});
@@ -124,6 +166,8 @@ const HomeScreen = () => {
 
           const keyList = Object.keys(obj);
 
+          console.log('*** KEYLIST ***', keyList);
+
           let count = 0;
           for (let index = 0; index < keyList.length; index++) {
             if (keyList.includes(`ans_code_${index}`)) {
@@ -131,9 +175,12 @@ const HomeScreen = () => {
             }
           }
 
+          console.log('COUNT', count);
           dispatch({type: 'CURRENT_QUIZ', currentQuiz: count});
           const response = await SURVEY_QUESTION_API.SURVEY_QUESTION(surveyId);
           const _data = response.data;
+
+          console.log(_data);
 
           if (_data.status === 'success') {
             dispatch({type: 'SURVEY_LENGTH', surveyLength: _data.list.length});
@@ -235,6 +282,47 @@ const HomeScreen = () => {
       })
       .catch(err => console.log('Error: ', err));
 
+    getData('@badgeStatus')
+      .then(res => {
+        if (res == null) {
+          res = false;
+        }
+        dispatch({type: 'UPDATE_BADGE_STATUS', badgeStatus: res});
+      })
+      .catch(err => console.log('Error: ', err));
+
+    getData('@userHealthId')
+      .then(res => {
+        if (res == null) {
+          res = null;
+        }
+        dispatch({type: 'USER_HEALTH_ID', userHealthId: res});
+      })
+      .catch(err => console.log('Error: ', err));
+  }, [loginState.isCompleted]);
+
+  useEffect(() => {
+    messaging().onNotificationOpenedApp(msg => {
+      if (msg) {
+        navigation.navigate('notify-details-screen', {
+          data: msg,
+          isRedirectFrom: 'notification-invoked',
+        });
+      }
+    });
+
+    messaging()
+      .getInitialNotification()
+      .then(res => {
+        if (res) {
+          navigation.navigate('notify-details-screen', {
+            data: res,
+            isRedirectFrom: 'notification-invoked',
+          });
+        }
+      })
+      .catch(err => console.error('getInitialNotifiation() failed', err));
+
     function msToTime(duration) {
       var milliseconds = Math.floor((duration % 1000) / 100),
         second = Math.floor((duration / 1000) % 60),
@@ -250,7 +338,11 @@ const HomeScreen = () => {
     }
 
     msToTime(loginState.sleep);
-  }, [loginState.isCompleted, loginState.sleep]);
+
+    // Function to update data in db
+
+    loginState.permissions && postHealthData();
+  }, [loginState.sleep, loginState.steps]);
 
   return (
     <SafeAreaView style={[GLOBAL_STYLE.safeAreaView, GLOBAL_STYLE.bgColor]}>

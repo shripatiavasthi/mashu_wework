@@ -33,7 +33,11 @@ import {
   DefaultTheme as NavigationDefaultTheme,
   DarkTheme as NavigationDarkTheme,
 } from '@react-navigation/native';
+
 import messaging from '@react-native-firebase/messaging';
+
+// splash screen
+import SplashScreen from 'react-native-splash-screen';
 
 import {
   Colors,
@@ -54,16 +58,64 @@ import {AuthContext, initialState, loginReducer} from './src/redux/store';
 import {Loader} from './src/components';
 
 // utils
-import {getData} from './src/utils/helper/localStorage';
+import {getData, storeData} from './src/utils/helper/localStorage';
+import USER_HEALTH_API from './src/utils/helper/API/USER_HEALTH_API';
+
+// navigation
+// import navigation from './src/navigation/navigation-service';
 
 const App = () => {
   const [loginState, dispatch] = useReducer(loginReducer, initialState);
 
   // const [auth, setAuth] = useState(false);
+
+  const msgHandler = async () => {
+    // handles notification received in background.
+    const saveStatusToStorage = async (key, value) => {
+      try {
+        await storeData(key, value);
+        dispatch({type: 'UPDATE_BADGE_STATUS', badgeStatus: value});
+        console.log(
+          'Data set in local-storage & redux action has been dispatched!',
+        );
+      } catch (err) {
+        console.log(err);
+      }
+    };
+
+    messaging().setBackgroundMessageHandler(async msg => {
+      console.log('****SET_BACKGROUND_MESSAGE_HANDLER INVOKED****');
+
+      dispatch({
+        type: 'NOTIFICATION_UPDATE',
+        notificationUpdate: new Date(Date.now()),
+      });
+
+      saveStatusToStorage('@badgeStatus', true).then(res =>
+        console.log('SUCCESS'),
+      );
+    });
+
+    // handles notification received in foreground.
+    messaging().onMessage(async msg => {
+      console.log('SET_BACKGROUND_MESSAGE_HANDLER INVOKED');
+
+      dispatch({
+        type: 'NOTIFICATION_UPDATE',
+        notificationUpdate: new Date(Date.now()),
+      });
+
+      saveStatusToStorage('@badgeStatus', true).then(res =>
+        console.log('SUCCESS'),
+      );
+    });
+  };
+
   async function requestUserPermission() {
     const authStatus = await messaging().requestPermission();
     const token = await messaging().getToken();
-    console.log(token);
+    dispatch({type: 'FCM_TOKEN', fcmToken: token});
+    console.log('FCM TOKEN ===>', token);
     const enabled =
       authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
       authStatus === messaging.AuthorizationStatus.PROVISIONAL;
@@ -139,8 +191,12 @@ const App = () => {
               console.log('in 3');
               sleepTotal -= Date.parse(`${res[i+1].endDate.slice(0, -5)}Z`) - parseStartDateResult
             }
-          }
-          else{
+          } else {
+            dispatch({
+              type: 'HEALTH_CHECK_PERMISSIONS',
+              permissions: false,
+            });
+
             // console.log('======', sleepTotal);
           }
         }
@@ -152,6 +208,11 @@ const App = () => {
       
       AppleHealthKit.getDailyStepCountSamples(options, (err, results) => {
         if (err) {
+          dispatch({
+            type: 'HEALTH_CHECK_PERMISSIONS',
+            permissions: false,
+          });
+
           return;
         }
 
@@ -203,7 +264,8 @@ const App = () => {
                   let data = res[i].steps.reverse();
 
                   console.log('Daily Steps: ', data[0].value);
-                  dispatch({type: 'SET_STEPS_COUNT', steps: data[0].value});
+                  dispatch({type: 'SET_STEPS_COUNT', steps: data[0]?.value});
+                  console.log('Done setting steps in redux');
                   // setdailySteps(data[0].value);
                 }
               }
@@ -267,6 +329,11 @@ const App = () => {
       })
       .catch(() => {
         // dispatch('AUTH_ERROR');
+        dispatch({
+          type: 'HEALTH_CHECK_PERMISSIONS',
+          permissions: false,
+        });
+
         console.log('AUTH ERROR');
       });
   };
@@ -278,6 +345,22 @@ const App = () => {
       const user = await getData('@username');
       if (data != null && user != null) {
         dispatch({type: 'LOGIN', username: user, authToken: data});
+        checkForUserHealthData(user, data);
+      }
+    } catch (error) {
+      console.log('Error: ', error);
+    }
+  };
+
+  const checkForUserHealthData = async (username, token) => {
+    try {
+      const res = await USER_HEALTH_API.GET_HEALTH_DATA(username, token);
+      let _data = res.data;
+
+      console.log(_data);
+      if (_data.status === 'success') {
+        storeData('@userHealthId', _data.id);
+        dispatch({type: 'USER_HEALTH_ID', userHealthId: _data.id});
       }
     } catch (error) {
       console.log('Error: ', error);
@@ -285,7 +368,9 @@ const App = () => {
   };
 
   useEffect(() => {
-    Platform.OS === 'android' ? androidHealthCheck(): iOSHealthCheck();
+    SplashScreen.hide();
+    msgHandler();
+    Platform.OS === 'android' ? androidHealthCheck() : iOSHealthCheck();
     Platform.OS === 'android' && requestUserPermission();
     checkForAuthToken();
   }, []);

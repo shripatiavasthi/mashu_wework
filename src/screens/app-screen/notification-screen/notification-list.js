@@ -5,7 +5,7 @@ import {
   Text,
   Image,
   ScrollView,
-  StatusBar,
+  RefreshControl,
   useWindowDimensions,
   TouchableOpacity,
 } from 'react-native';
@@ -46,29 +46,39 @@ const NotificationListScreen = () => {
   const [notificationList, setNotificationList] = useState([]);
 
   const [isLoading, setIsLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
 
-  useEffect(() => {
-    const fetchNotifications = async () => {
-      try {
-        const res = await NOTIFICATION_API.NOTIFICATIONS(
-          loginState.username,
-          loginState.authToken,
-        );
-
-        let data = res.data;
-        console.log(data);
-        if (data.status === 'success') {
-          console.log(data?.list);
-          setNotificationList(data?.list);
-          setIsLoading(false);
-        }
-      } catch (error) {
-        console.log(error);
-      }
-    };
-
+  const onRefresh = React.useCallback(() => {
+    console.log('refresh start');
+    setRefreshing(true);
     fetchNotifications();
   }, []);
+
+  const fetchNotifications = async () => {
+    // setIsLoading(true);
+    try {
+      const res = await NOTIFICATION_API.NOTIFICATIONS(
+        loginState.username,
+        loginState.authToken,
+      );
+
+      let data = res.data;
+      console.log(data);
+      if (data.status === 'success') {
+        console.log(data?.list);
+        setNotificationList(data?.list);
+        setIsLoading(false);
+        console.log('refresh end');
+        setRefreshing(false);
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  useEffect(() => {
+    fetchNotifications();
+  }, [loginState.notificationUpdate]);
 
   return (
     <SafeAreaView style={[GLOBAL_STYLE.safeAreaView, GLOBAL_STYLE.bgColor]}>
@@ -83,7 +93,15 @@ const NotificationListScreen = () => {
         <ScrollView
           style={[GLOBAL_STYLE.safeAreaView]}
           contentInsetAdjustmentBehavior="automatic"
-          showsVerticalScrollIndicator={false}>
+          showsVerticalScrollIndicator={false}
+          refreshControl={
+            <RefreshControl
+              refreshing={refreshing}
+              onRefresh={() => {
+                onRefresh();
+              }}
+            />
+          }>
           <View style={[GLOBAL_STYLE.container]}>
             <View style={[STYLE.titleWrap]}>
               <IconButton
@@ -96,64 +114,73 @@ const NotificationListScreen = () => {
                   NavigationService.goBack();
                 }}
               />
-              <Text style={[STYLE.title]}>Notification</Text>
+              <Text style={[STYLE.title]}>Notifications</Text>
             </View>
           </View>
           <View style={[STYLE.notifyListWrap]}>
-            {notificationList.map((item, index) => {
-              return (
-                <TouchableOpacity
-                  activeOpacity={0.5}
-                  key={index}
-                  onPress={() => {
-                    NavigationService.navigate('notify-details-screen', item);
-                  }}>
-                  <FlatCard
-                    // contentStyle={[
-                    //   // (item == 0 || item == 1) && STYLE.notifiyActive,
-                    // ]}
-                    iconBtn={
-                      <IconButton
-                        icon={({color, size}) => (
-                          <ArrowRightSvg width={size} height={size} />
-                        )}
-                        size={16}
-                        onPress={() => {
-                          NavigationService.navigate(
-                            'notify-details-screen',
-                            item,
-                          );
-                        }}
-                      />
-                    }
-                    title={
-                      <Text numberOfLines={2} style={[STYLE.notifyTitle]}>
-                        {/* Lorem Ipsum is simply dummy text...Lorem Ipsum is simply
-                      dummy text...Lorem Ipsum is simply dummy text... */}
-                        {item.title}
-                      </Text>
-                    }
-                    subtitle={
-                      <Paragraph style={[STYLE.notifySubTitle]}>
-                        {/* July 16, 2022. 10:00am */}
-                        {moment(item.created_at).format('MMM D, YYYY. h:mm a')}
-                      </Paragraph>
-                    }
-                    description={
-                      <View style={{marginTop: -26}}>
-                        <RenderHTML
-                          contentWidth={width}
-                          defaultTextProps={{numberOfLines: 3}}
-                          source={{
-                            html: item.description,
+            {notificationList.length > 0 ? (
+              notificationList != undefined &&
+              notificationList.map((item, index) => {
+                return (
+                  <TouchableOpacity
+                    activeOpacity={0.5}
+                    key={index}
+                    onPress={() => {
+                      NavigationService.navigate('notify-details-screen', item);
+                    }}>
+                    <FlatCard
+                      // contentStyle={[
+                      //   // (item == 0 || item == 1) && STYLE.notifiyActive,
+                      // ]}
+                      iconBtn={
+                        <IconButton
+                          icon={({color, size}) => (
+                            <ArrowRightSvg width={size} height={size} />
+                          )}
+                          size={16}
+                          onPress={() => {
+                            NavigationService.navigate(
+                              'notify-details-screen',
+                              item,
+                            );
                           }}
                         />
-                      </View>
-                    }
-                  />
-                </TouchableOpacity>
-              );
-            })}
+                      }
+                      title={
+                        <Text numberOfLines={2} style={[STYLE.notifyTitle]}>
+                          {/* Lorem Ipsum is simply dummy text...Lorem Ipsum is simply
+                          dummy text...Lorem Ipsum is simply dummy text... */}
+                          {item.title}
+                        </Text>
+                      }
+                      subtitle={
+                        <Paragraph style={[STYLE.notifySubTitle]}>
+                          {/* July 16, 2022. 10:00am */}
+                          {moment(item.created_at).format(
+                            'MMM D, YYYY. h:mm a',
+                          )}
+                        </Paragraph>
+                      }
+                      description={
+                        <View style={{marginTop: -26}}>
+                          <RenderHTML
+                            contentWidth={width}
+                            defaultTextProps={{numberOfLines: 3}}
+                            source={{
+                              html: item.description,
+                            }}
+                          />
+                        </View>
+                      }
+                    />
+                  </TouchableOpacity>
+                );
+              })
+            ) : (
+              <View style={[STYLE.noNotificationContainer]}>
+                <Text style={[STYLE.title]}>No Notifications.</Text>
+              </View>
+            )}
           </View>
           <View style={{height: 100}}></View>
         </ScrollView>

@@ -40,6 +40,7 @@ const SessionModal = props => {
             <View style={[STYLE.modalContentWrap]}>
               <View style={[STYLE.titleWrap]}>
                 <Text style={[STYLE.text]}>{props.title}</Text>
+                {props.description}
               </View>
             </View>
             <View style={[STYLE.modalFooterWrap]}>

@@ -33,12 +33,12 @@ import NavigationService from '../../navigation/navigation-service';
 
 // redux
 import {AuthContext} from '../../redux/store';
-import {removeData} from '../../utils/helper/localStorage';
+import {removeData, storeData} from '../../utils/helper/localStorage';
 
 const MainHeader = props => {
   const navigation = useNavigation();
   const isFocused = useIsFocused();
-
+  const {loginState} = useContext(AuthContext);
   const {dispatch} = useContext(AuthContext);
 
   const [homeModal, setHomeModal] = useState(false);
@@ -47,6 +47,18 @@ const MainHeader = props => {
   const [isSurveyActive, setIsSurevyActive] = useState(props.inSurvey);
 
   useEffect(() => {}, []);
+
+  const saveStatusToStorage = async (key, value) => {
+    try {
+      await storeData(key, value);
+      dispatch({type: 'UPDATE_BADGE_STATUS', badgeStatus: value});
+      console.log(
+        'Data set in local-storage & redux action has been dispatched!',
+      );
+    } catch (err) {
+      console.log(err);
+    }
+  };
 
   // logout app
   const handleLogout = () => {
@@ -78,6 +90,9 @@ const MainHeader = props => {
     if (isSurveyActive) {
       setNotificationModal(true);
     } else {
+      saveStatusToStorage('@badgeStatus', false).then(res =>
+        console.log('SUCCESS'),
+      );
       NavigationService.navigate('notify-list-screen');
     }
   };
@@ -131,9 +146,11 @@ const MainHeader = props => {
                   }}
                 />
                 <Text style={[STYLE.notifyBtnText]}>Notifications</Text>
-                <View style={[STYLE.notifyCountWrap]}>
-                  {/* <Caption style={[STYLE.notifyCount]}>2</Caption> */}
-                </View>
+                {loginState.badgeStatus && (
+                  <View style={[STYLE.notifyCountWrap]}>
+                    {/* <Caption style={[STYLE.notifyCount]}>2</Caption> */}
+                  </View>
+                )}
               </View>
             </View>
           )}

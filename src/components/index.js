@@ -26,6 +26,8 @@ import CalendarPicker from './calendar'
 
 import RangeSlider from './slider'
 
+import ScrollDownIndicator from './scroll-down-indicator'
+
 export {
   Btn,
   CheckBox,
@@ -44,5 +46,6 @@ export {
   SurveyPendingCard,
   SurveyStatusCard,
   SessionModal,
-  RangeSlider
+  RangeSlider,
+  ScrollDownIndicator
 };

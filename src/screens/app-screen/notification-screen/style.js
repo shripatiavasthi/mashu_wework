@@ -42,4 +42,9 @@ export const STYLE = StyleSheet.create({
     fontWeight: '600',
     color: COLORS.blackColor,
   },
+  noNotificationContainer: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginTop: 32,
+  },
 });

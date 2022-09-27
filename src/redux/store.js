@@ -4,6 +4,7 @@ import React from 'react';
 export const initialState = {
   username: null,
   authToken: null,
+  fcmToken: null,
   permissions: true,
   inProgress: false,
   isCompleted: false,
@@ -16,6 +17,9 @@ export const initialState = {
   cacheSListDate: null,
   steps: 0,
   sleep: 0,
+  notificationUpdate: null,
+  badgeStatus: false,
+  userHealthId: null,
 };
 
 // * The reducer function that uses switch to check the type of action and returns data according to the state.
@@ -26,6 +30,12 @@ export const loginReducer = (prevState, action) => {
         ...prevState,
         username: action.username,
         authToken: action.authToken,
+      };
+      break;
+    case 'FCM_TOKEN':
+      return {
+        ...prevState,
+        fcmToken: action.fcmToken,
       };
       break;
 
@@ -115,6 +125,27 @@ export const loginReducer = (prevState, action) => {
       return {
         ...prevState,
         sleep: action.sleep,
+      };
+      break;
+
+    case 'NOTIFICATION_UPDATE':
+      return {
+        ...prevState,
+        notificationUpdate: action.notificationUpdate,
+      };
+      break;
+
+    case 'UPDATE_BADGE_STATUS':
+      return {
+        ...prevState,
+        badgeStatus: action.badgeStatus,
+      };
+      break;
+
+    case 'USER_HEALTH_ID':
+      return {
+        ...prevState,
+        userHealthId: action.userHealthId,
       };
       break;
   }
