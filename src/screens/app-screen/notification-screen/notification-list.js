@@ -94,14 +94,15 @@ const NotificationListScreen = () => {
           style={[GLOBAL_STYLE.safeAreaView]}
           contentInsetAdjustmentBehavior="automatic"
           showsVerticalScrollIndicator={false}
-          refreshControl={
-            <RefreshControl
-              refreshing={refreshing}
-              onRefresh={() => {
-                onRefresh();
-              }}
-            />
-          }>
+          // refreshControl={
+          //   <RefreshControl
+          //     refreshing={refreshing}
+          //     onRefresh={() => {
+          //       onRefresh();
+          //     }}
+          //   />
+          // }
+        >
           <View style={[GLOBAL_STYLE.container]}>
             <View style={[STYLE.titleWrap]}>
               <IconButton
@@ -154,7 +155,7 @@ const NotificationListScreen = () => {
                         </Text>
                       }
                       subtitle={
-                        <Paragraph style={[STYLE.notifySubTitle]}>
+                        <Paragraph style={[STYLE.notifySubTitle, {marginTop: -12}]}>
                           {/* July 16, 2022. 10:00am */}
                           {moment(item.created_at).format(
                             'MMM D, YYYY. h:mm a',

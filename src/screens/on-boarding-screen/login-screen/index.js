@@ -6,6 +6,7 @@ import {
   Image,
   ScrollView,
   StatusBar,
+  KeyboardAvoidingView,
 } from 'react-native';
 import {Svg, Image as ImageSvg, SvgUri} from 'react-native-svg';
 import {TextInput, Button, IconButton, HelperText} from 'react-native-paper';
@@ -127,6 +128,7 @@ const LoginScreen = () => {
           </SafeAreaView>
         </View>
       )}
+      <KeyboardAvoidingView behavior="padding" style={[GLOBAL_STYLE.safeAreaView]}>
       <ScrollView
         style={[GLOBAL_STYLE.safeAreaView]}
         contentInsetAdjustmentBehavior="automatic"
@@ -289,6 +291,7 @@ const LoginScreen = () => {
           </View>
         </View>
       </ScrollView>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 };

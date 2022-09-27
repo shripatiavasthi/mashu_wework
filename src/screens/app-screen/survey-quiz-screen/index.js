@@ -153,7 +153,7 @@ const SurveyQuizScreen = props => {
           surveyId: surveyId,
         };
 
-        console.log(data);
+        // console.log(data);
         const res = await CACHE_DATA_API.GET_DATA(
           data.username,
           data.surveyId,
@@ -598,8 +598,8 @@ const SurveyQuizScreen = props => {
                               value={item?.answer}
                               min={item?.min_value}
                               max={item?.max_value}
-                              minLabel="Very Low"
-                              maxLabel="Very High"
+                              minLabel={item?.min_text}
+                              maxLabel={item?.max_text}
                               onChange={(low, high) => {
                                 let newQuizList = [...surveyQuizList];
                                 newQuizList[currentQuiz].options[index].answer =

@@ -7,6 +7,7 @@ import {
   ScrollView,
   StatusBar,
   useWindowDimensions,
+  Platform
 } from 'react-native';
 import {Svg, Image as ImageSvg, SvgUri} from 'react-native-svg';
 import {TextInput, Button, IconButton} from 'react-native-paper';
@@ -301,7 +302,7 @@ const HomeScreen = () => {
       .catch(err => console.log('Error: ', err));
   }, [loginState.isCompleted]);
 
-  useEffect(() => {
+  const FBnotifyAndroid = () => {
     messaging().onNotificationOpenedApp(msg => {
       if (msg) {
         navigation.navigate('notify-details-screen', {
@@ -322,6 +323,11 @@ const HomeScreen = () => {
         }
       })
       .catch(err => console.error('getInitialNotifiation() failed', err));
+  }
+
+  useEffect(() => {
+    
+    Platform.OS === 'android' && ( FBnotifyAndroid() )
 
     function msToTime(duration) {
       var milliseconds = Math.floor((duration % 1000) / 100),

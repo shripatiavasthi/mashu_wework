@@ -30,6 +30,7 @@ export const STYLE = StyleSheet.create({
     fontSize: FONT_SIZE_20,
     color: COLORS.blackColor,
     fontWeight: '800',
+    textTransform: "capitalize"
   },
   titleLight: {
     fontSize: FONT_SIZE_20,

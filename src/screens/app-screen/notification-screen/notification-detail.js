@@ -121,7 +121,7 @@ const NotificationDetailsScreen = props => {
                   NavigationService.goBack();
                 }}
               />
-              <Text style={[STYLE.title]}>Notification</Text>
+              <Text style={[STYLE.title]}>Notification Detail</Text>
             </View>
             <View style={[STYLE.notifyListWrap]}>
               <Card
@@ -137,7 +137,7 @@ const NotificationDetailsScreen = props => {
                 }
                 subtitle={
                   <Paragraph style={[STYLE.notifySubTitle]}>
-                    {/* July 16, 2022. 10:00am */}{' '}
+                    {/* July 16, 2022. 10:00am */}
                     {moment(notification.created_at).format(
                       'MMM D, YYYY. h:mm a',
                     )}
