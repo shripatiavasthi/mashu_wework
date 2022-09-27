@@ -186,22 +186,17 @@ const SurveyQuizScreen = props => {
       setScrollDownIndicatorStatus(false);
     }
 
-    if (
-      surveyQuizList[currentQuiz]?.question_type === 'text' &&
-      surveyQuizList[currentQuiz]?.answer.length > 1
-    ) {
-      console.log('Inside latest condition 🎉');
-      setError(false);
-    } else {
-      setError(true);
-    }
+    // if (
+    //   surveyQuizList[currentQuiz]?.question_type === 'text' &&
+    //   surveyQuizList[currentQuiz]?.answer.length > 1
+    // ) {
+    //   console.log('Inside latest condition 🎉');
+    //   setError(false);
+    // } else {
+    //   setError(true);
+    // }
   }, [currentQuiz]);
 
-  let setFieldValueFunction = null;
-
-  const handleSelectFieldObject = setFieldValue => {
-    setFieldValueFunction = setFieldValue;
-  };
 
   // Store surveyList in db surveyId, username, date
   const storeSurveyList = async () => {
@@ -265,11 +260,13 @@ const SurveyQuizScreen = props => {
 
   // next quiz action
   const nextQuiz = () => {
-    if (currentQuiz == 0) {
-      dispatch({type: 'SURVEY_COMPLETE_STATUS', isCompleted: false});
-    }
     if (surveyQuizList[currentQuiz].question_type === 'slider_group') {
-      setQuizModal(true);
+      if(tempArr == 0) {
+        setQuizModal(false);
+        setCurrentQuiz(currentQuiz + 1)
+      } else (
+        setQuizModal(true)
+      )
     }
     if (surveyQuizList.length - 1 == currentQuiz) {
       dispatch({type: 'SURVEY_COMPLETE_STATUS', isCompleted: true});
@@ -332,6 +329,13 @@ const SurveyQuizScreen = props => {
       }
     }
   };
+
+  // useEffect(() => {
+  //   if(tempArr.length == 0) {
+  //     console.log("tempArr modalfalse")
+  //     setQuizModal(false)
+  //   }
+  // }, [tempArr])
 
   const postAnswerDB = async () => {
     try {
@@ -587,7 +591,7 @@ const SurveyQuizScreen = props => {
                     'slider_group' &&
                     surveyQuizList[currentQuiz]?.options.map((item, index) => {
                       return (
-                        <View style={[STYLE.rangeSliderWrap]} key={item._id}>
+                        <View style={[STYLE.rangeSliderWrap]} key={index}>
                           <View style={[STYLE.subTitleWrap]}>
                             <Text style={[STYLE.subTitle]}>
                               {item.question_title}
@@ -615,11 +619,12 @@ const SurveyQuizScreen = props => {
                 <View style={[STYLE.quizOptions]}>
                   {surveyQuizList[currentQuiz]?.question_type == 'text' && (
                     <Formik
+                      enableReinitialize
+                      validateOnMount
                       initialValues={{
-                        text: '',
+                        text: surveyQuizList[currentQuiz].answer,
                       }}
                       validate={values => {
-                        console.log('VALUES', values);
                         const errors = {};
                         if (!values.text) {
                           setError(true);
@@ -630,13 +635,12 @@ const SurveyQuizScreen = props => {
                           setError(true);
                           errors.text = `Maximum ${surveyQuizList[currentQuiz].max_value} only`;
                         } else if (
-                          surveyQuizList[currentQuiz].keyboard_type ===
-                            'number-pad' &&
-                          !ONLY_NUMBER_REGEX.test(values.text)
+                          surveyQuizList[currentQuiz].keyboard_type === 'number-pad' && !ONLY_NUMBER_REGEX.test(values.text)
                         ) {
                           setError(true);
                           errors.text = 'Only digit required';
-                        } else {
+                        } 
+                        else {
                           setError(false);
                         }
 
@@ -653,7 +657,6 @@ const SurveyQuizScreen = props => {
                         touched,
                       }) => (
                         <React.Fragment>
-                          {handleSelectFieldObject(setFieldValue)}
                           <TextInput
                             maxLength={surveyQuizList[currentQuiz].max_length}
                             value={surveyQuizList[currentQuiz]?.answer}
@@ -674,12 +677,12 @@ const SurveyQuizScreen = props => {
                             error={errors.text && touched.text && errors.text}
                             onChangeText={value => {
                               handleChange('text');
+                              setFieldValue('text', value);
                               let newQuizList = [...surveyQuizList];
                               newQuizList[currentQuiz].answer = value;
                               setSurveyQuizList(newQuizList);
                               console.log('Text Input', value);
-                              setFieldValueFunction('text', value);
-                              setAnswer(value);
+                              console.log('setFieldValueFunction')
                             }}
                           />
                           {errors.text && touched.text && errors.text && (
@@ -774,16 +777,21 @@ const SurveyQuizScreen = props => {
             </View>
           </ScrollView>
 
-          <View
-            style={[
-              GLOBAL_STYLE.scrollDownBtnWrap,
-              {
-                opacity:
-                  scrollDownIndicatorStatus && !showScrollDownBtn ? 1 : 0,
-              },
-            ]}>
-            <ScrollDownIndicator trigger={scrollDownIndicatorStatus} />
-          </View>
+          {
+            surveyQuizList[currentQuiz]?.question_type == "slider_group" && (
+              <View
+                style={[
+                  GLOBAL_STYLE.scrollDownBtnWrap,
+                  {
+                    opacity:
+                      scrollDownIndicatorStatus && !showScrollDownBtn ? 1 : 0,
+                  },
+                ]}>
+                <ScrollDownIndicator trigger={scrollDownIndicatorStatus} />
+              </View>
+            )
+          }
+          
 
           <View style={[STYLE.btnWrap]}>
             <View style={[STYLE.btnContain]}>
@@ -831,7 +839,7 @@ const SurveyQuizScreen = props => {
           <React.Fragment>
             <View style={[STYLE.modalDescriptionWrap]}>
               {tempArr.map((item, index) => (
-                <Text style={[STYLE.modalDescription]}>
+                <Text style={[STYLE.modalDescription]} key={index}>
                   {index + 1}: {'' + item} {'\n'}
                 </Text>
               ))}
