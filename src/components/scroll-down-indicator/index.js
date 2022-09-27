@@ -50,12 +50,12 @@ const ScrollDownIndicator = (props) => {
   }
 
   const _stop = () => {
-    animated.stopAnimation(({ value }) =>
-      console.log("Final Value: ")
-    )
-    animated1.stopAnimation(({ value }) =>
-      console.log("Final Value: ")
-    )
+    animated.stopAnimation(({ value }) =>{
+      console.log("--")
+    })
+    animated1.stopAnimation(({ value }) =>{
+      console.log("--")
+    })
   }
 
   useEffect(() => {

@@ -22,6 +22,14 @@ const CalendarPicker = props => {
   const [endDate, setEndDate] = useState(null);
 
   useEffect(() => {
+    const now = new Date();
+    const tomorrow = new Date();
+    tomorrow.setDate(now.getDate() + 1);
+
+    setStartDate(tomorrow.getTime());
+    const lastDay = new Date(now.getFullYear() + 1, 0);
+    setEndDate(lastDay.getTime());
+
     if (props.initialDate === '') {
       // setCurrentDate(moment(new Date()).format('YYYY-MM-DD'));
       return;
@@ -29,12 +37,7 @@ const CalendarPicker = props => {
       setCurrentDate(props.initialDate);
     }
 
-    const now = new Date();
-    const tomorrow = new Date();
-    tomorrow.setDate(now.getDate() + 1);
-    setStartDate(tomorrow.getTime());
-    const lastDay = new Date(now.getFullYear() + 1, 0);
-    setEndDate(lastDay.getTime());
+    
   }, []);
 
   const setCurrentDateCalendar = (val, dateString) => {
