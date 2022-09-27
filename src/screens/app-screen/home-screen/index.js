@@ -50,6 +50,7 @@ import {SURVEY_QUIZ} from '../../../services/service';
 import ANSWER_API from '../../../utils/helper/API/ANSWER_API';
 import SURVEY_API from '../../../utils/helper/API/SURVEY_API';
 import SURVEY_QUESTION_API from '../../../utils/helper/API/SURVEY_QUESTION_API';
+import USER_HEALTH_API from '../../../utils/helper/API/USER_HEALTH_API';
 
 const HomeScreen = () => {
   const navigation = useNavigation();
@@ -86,6 +87,46 @@ const HomeScreen = () => {
     } catch (error) {
       console.log(error);
     }
+  };
+
+  // Post health data to db
+  const postHealthData = async () => {
+    try {
+      if (loginState.userHealthId == null) {
+        console.log('NO ID GOT FROM DATABASE FOR HEALTH', _data);
+        let obj = {
+          noOfSteps: loginState.steps,
+          hoursOfSleep: `${hours}h ${minutes}m`,
+          username: loginState.username,
+        };
+        const res = await USER_HEALTH_API.POST_HEALTH_DATA(
+          obj,
+          loginState.authToken,
+        );
+
+        let _data = res.data;
+        console.log(_data);
+        if (_data.status === 'success') {
+          storeData('@userHealthId', _data.id);
+          dispatch({type: 'USER_HEALTH_ID', userHealthId: _data.id});
+        }
+      } else {
+        let obj = {
+          dataId: loginState.userHealthId,
+          noOfSteps: loginState.steps,
+          hoursOfSleep: `${hours}h ${minutes}m`,
+        };
+        const res = await USER_HEALTH_API.UPDATE_HEALTH_DATA(
+          obj,
+          loginState.authToken,
+        );
+        let _data = res.data;
+
+        console.log('====================================');
+        console.log(_data);
+        console.log('====================================');
+      }
+    } catch (error) {}
   };
 
   // Fetch pending survey's from database
@@ -249,6 +290,15 @@ const HomeScreen = () => {
         dispatch({type: 'UPDATE_BADGE_STATUS', badgeStatus: res});
       })
       .catch(err => console.log('Error: ', err));
+
+    getData('@userHealthId')
+      .then(res => {
+        if (res == null) {
+          res = null;
+        }
+        dispatch({type: 'USER_HEALTH_ID', userHealthId: res});
+      })
+      .catch(err => console.log('Error: ', err));
   }, [loginState.isCompleted]);
 
   useEffect(() => {
@@ -288,7 +338,11 @@ const HomeScreen = () => {
     }
 
     msToTime(loginState.sleep);
-  }, [loginState.sleep]);
+
+    // Function to update data in db
+
+    loginState.permissions && postHealthData();
+  }, [loginState.sleep, loginState.steps]);
 
   return (
     <SafeAreaView style={[GLOBAL_STYLE.safeAreaView, GLOBAL_STYLE.bgColor]}>

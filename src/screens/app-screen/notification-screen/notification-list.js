@@ -118,7 +118,8 @@ const NotificationListScreen = () => {
             </View>
           </View>
           <View style={[STYLE.notifyListWrap]}>
-            {notificationList != undefined &&
+            {notificationList.length > 0 ? (
+              notificationList != undefined &&
               notificationList.map((item, index) => {
                 return (
                   <TouchableOpacity
@@ -174,7 +175,12 @@ const NotificationListScreen = () => {
                     />
                   </TouchableOpacity>
                 );
-              })}
+              })
+            ) : (
+              <View style={[STYLE.noNotificationContainer]}>
+                <Text style={[STYLE.title]}>No Notifications.</Text>
+              </View>
+            )}
           </View>
           <View style={{height: 100}}></View>
         </ScrollView>
