@@ -140,6 +140,10 @@ const App = () => {
 
       if (error) {
         console.log(error);
+        dispatch({
+          type: 'HEALTH_CHECK_PERMISSIONS',
+          permissions: false,
+        });
         console.log('[ERROR] Cannot grant permissions!');
       }
 
@@ -171,7 +175,7 @@ const App = () => {
           let parseEndDateResult = Date.parse(endDateResult);
           let parseStartDateResult = Date.parse(startDateResult);
 
-          console.log(parseEndDateResult > Date.parse(midnight));
+          console.log('Hie',parseEndDateResult > Date.parse(midnight));
           if (parseEndDateResult > Date.parse(midnight)) {
             console.log('in 0');
             if (parseStartDateResult > Date.parse(midnight)) {
@@ -191,13 +195,8 @@ const App = () => {
                 Date.parse(`${res[i + 1].endDate.slice(0, -5)}Z`) -
                 parseStartDateResult;
             }
-          } else {
-            dispatch({
-              type: 'HEALTH_CHECK_PERMISSIONS',
-              permissions: false,
-            });
-
-            // console.log('======', sleepTotal);
+          } else{
+            console.log('no data found.')
           }
         }
 
@@ -355,7 +354,7 @@ const App = () => {
 
   useEffect(() => {
     SplashScreen.hide();
-    msgHandler();
+    Platform.OS === 'android' ? msgHandler() : '';
     checkForAuthToken();
     Platform.OS === 'android' ? androidHealthCheck() : iOSHealthCheck();
     Platform.OS === 'android' ? requestUserPermission() : '';

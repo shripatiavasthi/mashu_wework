@@ -99,7 +99,7 @@ const HomeScreen = () => {
       );
       let _data = res.data;
 
-      console.log(_data);
+      console.log('GET DATA FROM USERHEALTH DB RESPONSE: ',_data);
       let _id = null;
       if (_data.status === 'success') {
         _id = _data.id;
@@ -122,7 +122,7 @@ const HomeScreen = () => {
         );
 
         let _data = res.data;
-        console.log(_data);
+        console.log('NEW ENTRY CREATED: ',_data);
         if (_data.status === 'success') {
           storeData('@userHealthId', _data.id);
           dispatch({type: 'USER_HEALTH_ID', userHealthId: _data.id});
@@ -139,9 +139,7 @@ const HomeScreen = () => {
         );
         let _data = res.data;
 
-        console.log('====================================');
-        console.log(_data);
-        console.log('====================================');
+        console.log(_data.status);
       }
     } catch (error) {}
   };
