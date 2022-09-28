@@ -157,7 +157,7 @@ const App = () => {
       };
 
       AppleHealthKit.getSleepSamples(options, (err, res) => {
-        console.log('RUNNING SLEEP FUNCTION')
+        console.log('RUNNING SLEEP FUNCTION');
         if (err) {
           return;
         }
@@ -166,7 +166,6 @@ const App = () => {
         midnight.setHours(0, 0, 0, 0);
         var sleepTotal = 0;
         for (var i = 0; i < res.length; i++) {
-          
           let endDateResult = `${res[i].endDate.slice(0, -5)}Z`;
           let startDateResult = `${res[i].startDate.slice(0, -5)}Z`;
           let parseEndDateResult = Date.parse(endDateResult);
@@ -176,20 +175,21 @@ const App = () => {
           if (parseEndDateResult > Date.parse(midnight)) {
             console.log('in 0');
             if (parseStartDateResult > Date.parse(midnight)) {
-              sleepTotal +=
-              parseEndDateResult - parseStartDateResult;
-                console.log('in 1');
+              sleepTotal += parseEndDateResult - parseStartDateResult;
+              console.log('in 1');
             } else {
-              sleepTotal +=
-              parseEndDateResult - Date.parse(midnight);
-                console.log('in 2');
+              sleepTotal += parseEndDateResult - Date.parse(midnight);
+              console.log('in 2');
             }
             if (
               i + 1 < res.length &&
-              parseStartDateResult < Date.parse(`${res[i+1].endDate.slice(0, -5)}Z`)
+              parseStartDateResult <
+                Date.parse(`${res[i + 1].endDate.slice(0, -5)}Z`)
             ) {
               console.log('in 3');
-              sleepTotal -= Date.parse(`${res[i+1].endDate.slice(0, -5)}Z`) - parseStartDateResult
+              sleepTotal -=
+                Date.parse(`${res[i + 1].endDate.slice(0, -5)}Z`) -
+                parseStartDateResult;
             }
           } else {
             dispatch({
@@ -200,12 +200,12 @@ const App = () => {
             // console.log('======', sleepTotal);
           }
         }
-        
+
         //setSleep(Math.round((sleepTotal / (1000 * 60 * 60)) * 100) / 100);
         console.log('sleepTotal', sleepTotal);
         dispatch({type: 'SET_SLEEP_COUNT', sleep: sleepTotal});
       });
-      
+
       AppleHealthKit.getDailyStepCountSamples(options, (err, results) => {
         if (err) {
           dispatch({
@@ -344,23 +344,9 @@ const App = () => {
       const data = await getData('@authToken');
       const user = await getData('@username');
       if (data != null && user != null) {
+        console.log('AUTH & USERNAME', user, data);
+
         dispatch({type: 'LOGIN', username: user, authToken: data});
-        checkForUserHealthData(user, data);
-      }
-    } catch (error) {
-      console.log('Error: ', error);
-    }
-  };
-
-  const checkForUserHealthData = async (username, token) => {
-    try {
-      const res = await USER_HEALTH_API.GET_HEALTH_DATA(username, token);
-      let _data = res.data;
-
-      console.log(_data);
-      if (_data.status === 'success') {
-        storeData('@userHealthId', _data.id);
-        dispatch({type: 'USER_HEALTH_ID', userHealthId: _data.id});
       }
     } catch (error) {
       console.log('Error: ', error);
@@ -370,9 +356,9 @@ const App = () => {
   useEffect(() => {
     SplashScreen.hide();
     msgHandler();
+    checkForAuthToken();
     Platform.OS === 'android' ? androidHealthCheck() : iOSHealthCheck();
     Platform.OS === 'android' ? requestUserPermission() : '';
-    checkForAuthToken();
   }, []);
 
   return (
