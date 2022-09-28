@@ -17,6 +17,7 @@
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
 		9E237E0A28DD76B10032B01C /* HealthKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9E237E0928DD76B10032B01C /* HealthKit.framework */; };
 		9E393E4628D9DE3600E4AC63 /* libRangeSlider in Frameworks */ = {isa = PBXBuildFile; fileRef = 238C23E6B06F46FB86C06907 /* libRangeSlider */; };
+		9EC9372128E456E200D96421 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9EC9372028E456E200D96421 /* GoogleService-Info.plist */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -48,8 +49,9 @@
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = weworksmart/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		89C6BE57DB24E9ADA2F236DE /* Pods-weworksmart-weworksmartTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-weworksmart-weworksmartTests.release.xcconfig"; path = "Target Support Files/Pods-weworksmart-weworksmartTests/Pods-weworksmart-weworksmartTests.release.xcconfig"; sourceTree = "<group>"; };
 		8B13EB398979438AA0D962C0 /* RangeSlider.xcodeproj */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = "wrapper.pb-project"; name = RangeSlider.xcodeproj; path = "../node_modules/react-native-range-slider/ios/RangeSlider.xcodeproj"; sourceTree = "<group>"; };
-		9E237E0828DD76B10032B01C /* weworksmart.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = weworksmart.entitlements; path = weworksmart/weworksmart.entitlements; sourceTree = "<group>"; };
 		9E237E0928DD76B10032B01C /* HealthKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = HealthKit.framework; path = System/Library/Frameworks/HealthKit.framework; sourceTree = SDKROOT; };
+		9EC9372028E456E200D96421 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		9EC9372228E47E4100D96421 /* weworksmartRelease.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = weworksmartRelease.entitlements; path = weworksmart/weworksmartRelease.entitlements; sourceTree = "<group>"; };
 		B035375E8AA2433CAB575C98 /* Poppins-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Regular.ttf"; path = "../src/assets/fonts/Poppins-Regular.ttf"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
@@ -96,7 +98,7 @@
 		13B07FAE1A68108700A75B9A /* weworksmart */ = {
 			isa = PBXGroup;
 			children = (
-				9E237E0828DD76B10032B01C /* weworksmart.entitlements */,
+				9EC9372228E47E4100D96421 /* weworksmartRelease.entitlements */,
 				13B07FAF1A68108700A75B9A /* AppDelegate.h */,
 				13B07FB01A68108700A75B9A /* AppDelegate.mm */,
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
@@ -129,6 +131,7 @@
 		83CBB9F61A601CBA00E9B192 = {
 			isa = PBXGroup;
 			children = (
+				9EC9372028E456E200D96421 /* GoogleService-Info.plist */,
 				13B07FAE1A68108700A75B9A /* weworksmart */,
 				832341AE1AAA6A7D00B99B32 /* Libraries */,
 				00E356EF1AD99517003FC87E /* weworksmartTests */,
@@ -275,6 +278,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
+				9EC9372128E456E200D96421 /* GoogleService-Info.plist in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				6E9C8671DD034744B70FEF4C /* Poppins-Regular.ttf in Resources */,
 			);
@@ -546,8 +550,10 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = weworksmart/weworksmart.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Manual;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = AUCG6WD27W;
+				DEVELOPMENT_TEAM = 96LZ4VQ529;
 				ENABLE_BITCODE = NO;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
@@ -563,8 +569,9 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.infojini.grittywork;
 				PRODUCT_NAME = weworksmart;
+				PROVISIONING_PROFILE_SPECIFIER = grittyWorkDevProfile;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
@@ -577,9 +584,11 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
-				CODE_SIGN_ENTITLEMENTS = weworksmart/weworksmart.entitlements;
+				CODE_SIGN_ENTITLEMENTS = weworksmart/weworksmartRelease.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Distribution";
+				CODE_SIGN_STYLE = Manual;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = AUCG6WD27W;
+				DEVELOPMENT_TEAM = 96LZ4VQ529;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(SRCROOT)/..",
@@ -594,8 +603,9 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.infojini.grittywork;
 				PRODUCT_NAME = weworksmart;
+				PROVISIONING_PROFILE_SPECIFIER = grittyWorkDistributionProfile;
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
 			};
