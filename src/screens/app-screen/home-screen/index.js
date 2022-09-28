@@ -7,7 +7,7 @@ import {
   ScrollView,
   StatusBar,
   useWindowDimensions,
-  Platform
+  Platform,
 } from 'react-native';
 import {Svg, Image as ImageSvg, SvgUri} from 'react-native-svg';
 import {TextInput, Button, IconButton} from 'react-native-paper';
@@ -93,7 +93,23 @@ const HomeScreen = () => {
   // Post health data to db
   const postHealthData = async () => {
     try {
-      if (loginState.userHealthId == null) {
+      const res = await USER_HEALTH_API.GET_HEALTH_DATA(
+        loginState.username,
+        loginState.authToken,
+      );
+      let _data = res.data;
+
+      console.log(_data);
+      let _id = null;
+      if (_data.status === 'success') {
+        _id = _data.id;
+        storeData('@userHealthId', _data.id);
+        dispatch({type: 'USER_HEALTH_ID', userHealthId: _data.id});
+      } else {
+        _id = null;
+      }
+
+      if (_id == null) {
         console.log('NO ID GOT FROM DATABASE FOR HEALTH', _data);
         let obj = {
           noOfSteps: loginState.steps,
@@ -194,8 +210,6 @@ const HomeScreen = () => {
   };
 
   useEffect(() => {
-    fetchPendingSurveys();
-
     fetchDate();
 
     // storeData('@surveyJSON', SURVEY_QUIZ).then(res => console.log('DATA SET'));
@@ -300,6 +314,19 @@ const HomeScreen = () => {
         dispatch({type: 'USER_HEALTH_ID', userHealthId: res});
       })
       .catch(err => console.log('Error: ', err));
+
+    getData('@currentSurveyJSON')
+      .then(res => {
+        if (res == null) {
+          console.log(
+            'NO SURVEY JSON FOUND FROM LOCAL STORAGE...NOW RUNNING FUNCTION TO FETCH PENDING SURVEYS FROM CACHE DB',
+          );
+          fetchPendingSurveys();
+        } else {
+          console.log('SURVEY QUIZ LIST FOUND FROM LOCAL-STORAGE');
+        }
+      })
+      .catch(err => console.log('Error:', err));
   }, [loginState.isCompleted]);
 
   const FBnotifyAndroid = () => {
@@ -323,11 +350,10 @@ const HomeScreen = () => {
         }
       })
       .catch(err => console.error('getInitialNotifiation() failed', err));
-  }
+  };
 
   useEffect(() => {
-    
-    Platform.OS === 'android' && ( FBnotifyAndroid() )
+    Platform.OS === 'android' && FBnotifyAndroid();
 
     function msToTime(duration) {
       var milliseconds = Math.floor((duration % 1000) / 100),
