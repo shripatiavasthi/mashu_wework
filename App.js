@@ -29,23 +29,12 @@ import {
   DarkTheme as PaperDarkTheme,
   DefaultTheme as PaperDefaultTheme,
 } from 'react-native-paper';
-import {
-  DefaultTheme as NavigationDefaultTheme,
-  DarkTheme as NavigationDarkTheme,
-} from '@react-navigation/native';
 
 import messaging from '@react-native-firebase/messaging';
 
 // splash screen
 import SplashScreen from 'react-native-splash-screen';
 
-import {
-  Colors,
-  DebugInstructions,
-  Header,
-  LearnMoreLinks,
-  ReloadInstructions,
-} from 'react-native/Libraries/NewAppScreen';
 
 // import AppNavigator from './src/navigation/index';
 import AppStack from './src/navigation/app-navigation';
@@ -60,14 +49,22 @@ import {Loader} from './src/components';
 // utils
 import {getData, storeData} from './src/utils/helper/localStorage';
 import USER_HEALTH_API from './src/utils/helper/API/USER_HEALTH_API';
+import { COLORS } from './src/assets/styles/imports/variables';
 
 // navigation
-// import navigation from './src/navigation/navigation-service';
+
+//no internet
+import NoInternet from './src/components/no-internet';
+import {useNetInfo} from '@react-native-community/netinfo';
 
 const App = () => {
+  const netInfo = useNetInfo();
+  let isNetConnected = true;
+  isNetConnected = netInfo.isConnected;
+
   const [loginState, dispatch] = useReducer(loginReducer, initialState);
 
-  // const [auth, setAuth] = useState(false);
+  const [auth, setAuth] = useState(true);
 
   const msgHandler = async () => {
     // handles notification received in background.
@@ -343,9 +340,13 @@ const App = () => {
       const data = await getData('@authToken');
       const user = await getData('@username');
       if (data != null && user != null) {
+
+        setAuth(false)
         console.log('AUTH & USERNAME', user, data);
 
         dispatch({type: 'LOGIN', username: user, authToken: data});
+      } else {
+        setAuth(false)
       }
     } catch (error) {
       console.log('Error: ', error);
@@ -354,6 +355,7 @@ const App = () => {
 
   useEffect(() => {
     SplashScreen.hide();
+    setAuth(true)
     Platform.OS === 'android' ? msgHandler() : '';
     checkForAuthToken();
     Platform.OS === 'android' ? androidHealthCheck() : iOSHealthCheck();
@@ -366,17 +368,19 @@ const App = () => {
         <AuthContext.Provider value={{loginState, dispatch}}>
           {
             // Check if user has authToken. If not then redirect to rootStack else appStack.
-            loginState.username != null && loginState.authToken != null ? (
-              <AppStack />
+
+            auth ? (
+              <Loader bgColor={COLORS.primaryColor} />
             ) : (
-              <RootStack />
+              loginState.username != null && loginState.authToken != null ? (
+                <AppStack />
+              ) : (
+                <RootStack />
+              )
             )
           }
+          {!isNetConnected && <NoInternet />}
         </AuthContext.Provider>
-        {/* {isNetConnected ?
-          
-          :
-          <NoInternet />} */}
       </React.Fragment>
     </PaperProvider>
   );

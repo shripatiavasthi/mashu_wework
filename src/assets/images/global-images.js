@@ -15,6 +15,7 @@ const GLOBAL_ICON = {
   tick: require('../images/imports/icons/tick.png'),
   fillCircle: require('../images/imports/icons/fill-circle.png'),
   fillCircleWhite: require('../images/imports/icons/fill-circle-white.png'),
+  noInternet: require('../images/imports/icons/no-internet.png'),
 };
 
 export {GLOBAL_IMAGES, GLOBAL_ICON, GLOBAL_ILLUSTRATION};
