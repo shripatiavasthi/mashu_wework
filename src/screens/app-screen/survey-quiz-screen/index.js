@@ -90,9 +90,6 @@ const SurveyQuizScreen = props => {
 
   const [quizModal, setQuizModal] = useState(false);
 
-  const [scrollDownIndicatorStatus, setScrollDownIndicatorStatus] =
-    useState(false);
-  const [showScrollDownBtn, setShowScrollDownBtn] = useState(false);
 
   const fetchQuestions = async surveyId => {
     const res = await SURVEY_QUESTION_API.SURVEY_QUESTION(surveyId);
@@ -180,11 +177,11 @@ const SurveyQuizScreen = props => {
   useEffect(() => {
     console.log('⚠️SETERROR STATUS: ', error);
     // check scroll indicator on sliderGroup
-    if (surveyQuizList[currentQuiz]?.question_type == 'slider_group') {
+    /* if (surveyQuizList[currentQuiz]?.question_type == 'slider_group') {
       setScrollDownIndicatorStatus(true);
     } else {
       setScrollDownIndicatorStatus(false);
-    }
+    } */
 
     // if (
     //   surveyQuizList[currentQuiz]?.question_type === 'text' &&
@@ -504,14 +501,50 @@ const SurveyQuizScreen = props => {
   // check scrollView reach bottom
   const isCloseToBottom = ({layoutMeasurement, contentOffset, contentSize}) => {
     const paddingToBottom = 150;
-    return (
-      layoutMeasurement.height + contentOffset.y >=
-      contentSize.height - paddingToBottom
-    );
+    // console.log(layoutMeasurement.height , contentOffset.y , contentSize.height , paddingToBottom, "scrolltest calc")
+    // console.log(layoutMeasurement.height + contentOffset.y >= contentSize.height - paddingToBottom, "scrolltest")
+    // console.log(Math.ceil(contentSize.height) , Math.ceil(layoutMeasurement.height), Math.ceil(contentOffset.y), "calc")
+    // console.log((Math.ceil(contentSize.height) - Math.ceil(layoutMeasurement.height)) == Math.ceil(contentOffset.y), "calc")
+    // setShowScrollDownBtn(!(layoutMeasurement.height + contentOffset.y >= contentSize.height - paddingToBottom))
+    if((Math.ceil(contentSize.height) - Math.ceil(layoutMeasurement.height)) == Math.ceil(contentOffset.y)) {
+      console.log("reached bottom calc")
+      setShowScrollDownBtn(false)
+    } else {
+      console.log("not reached bottom calc")
+      setShowScrollDownBtn(true)
+    }
+
+    // if(layoutMeasurement.height + contentOffset.y >= contentSize.height - paddingToBottom) {
+    //   console.log("reached bottom")
+    // } else {
+    //   console.log("not reached bottom")
+    // }
+    // return (layoutMeasurement.height + contentOffset.y >= contentSize.height - paddingToBottom);
   };
-  const enableScrollDownButton = val => {
-    setShowScrollDownBtn(val);
-  };
+
+  const scrollElementHeightPercent = 45;
+
+  const [contentOffset, setContentOffset] = React.useState({ x: 0, y: 0 });
+  const [contentSize, setContentSize] = React.useState(0);
+  const [scrollViewHeight, setScrollViewHeight] = React.useState(0);
+  const [showScrollIndicator, setShowScrollIndicator] = React.useState(false);
+  const [scrollDownIndicatorStatus, setScrollDownIndicatorStatus] = React.useState(false);
+  const [showScrollDownBtn, setShowScrollDownBtn] = React.useState(false);
+  
+  const scrollPerc = (contentOffset.y / (contentSize - scrollViewHeight))
+    * (100 - scrollElementHeightPercent);
+
+  useEffect(() => {
+    if(contentSize > scrollViewHeight) {
+      console.log("scrolltest showIndicator")
+      setShowScrollDownBtn(true)
+      setShowScrollIndicator(true)
+    } else {
+      console.log("scrolltest hideIndicator")
+      setShowScrollDownBtn(false)
+      setShowScrollIndicator(false)
+    }
+  }, [contentSize, scrollViewHeight])
 
   return (
     <SafeAreaView style={[GLOBAL_STYLE.safeAreaView, GLOBAL_STYLE.bgColor]}>
@@ -558,226 +591,274 @@ const SurveyQuizScreen = props => {
               )}
             </View>
           </View>
-          <ScrollView
-            style={[GLOBAL_STYLE.safeAreaView]}
-            contentInsetAdjustmentBehavior="automatic"
-            showsVerticalScrollIndicator={false}
-            onScroll={({nativeEvent}) => {
-              if (isCloseToBottom(nativeEvent)) {
-                enableScrollDownButton(true);
-              } else {
-                enableScrollDownButton(false);
-              }
-            }}
-            scrollEventThrottle={400}>
-            <View style={[GLOBAL_STYLE.container]}>
-              <View style={[STYLE.quizOptionWrap]}>
-                <View style={[STYLE.quizOptions]}>
-                  {surveyQuizList[currentQuiz]?.question_type == 'calendar' && (
-                    <CalendarPicker
-                      initialDate={surveyQuizList[currentQuiz].answer}
-                      selectedDate={(val, dateString) => {
-                        console.log(val, dateString, 'selected calendar props');
-                        let newQuizList = [...surveyQuizList];
-                        newQuizList[currentQuiz].answer = val;
-                        setSurveyQuizList(newQuizList);
-                        setAnswer(dateString.timestamp);
-                      }}
-                    />
-                  )}
-                </View>
-                <View style={[STYLE.quizOptions]}>
-                  {surveyQuizList[currentQuiz]?.question_type ==
-                    'slider_group' &&
-                    surveyQuizList[currentQuiz]?.options.map((item, index) => {
-                      return (
-                        <View style={[STYLE.rangeSliderWrap]} key={index}>
-                          <View style={[STYLE.subTitleWrap]}>
-                            <Text style={[STYLE.subTitle]}>
-                              {item.question_title}
-                            </Text>
+          <View style={{position: 'relative', flex: 1}}>
+            <ScrollView
+              style={[GLOBAL_STYLE.safeAreaView]}
+              contentInsetAdjustmentBehavior="automatic"
+              showsVerticalScrollIndicator={false}
+              onScroll={({nativeEvent}) => {
+                console.log(nativeEvent.contentOffset, "height 1")
+                isCloseToBottom(nativeEvent)
+                setContentOffset(nativeEvent.contentOffset);
+              }}
+              onContentSizeChange={(_, height) => {
+                console.log(height, "height2")
+                setContentSize(height);
+              }}
+              onLayout={e => {
+                console.log(e.nativeEvent.layout.height, "height3")
+                setScrollViewHeight(e.nativeEvent.layout.height);
+              }}
+              
+              scrollEventThrottle={400}>
+              <View style={[GLOBAL_STYLE.container]}>
+                <View style={[STYLE.quizOptionWrap]}>
+                  <View style={[STYLE.quizOptions]}>
+                    {surveyQuizList[currentQuiz]?.question_type == 'calendar' && (
+                      <CalendarPicker
+                        initialDate={surveyQuizList[currentQuiz].answer}
+                        selectedDate={(val, dateString) => {
+                          console.log(val, dateString, 'selected calendar props');
+                          let newQuizList = [...surveyQuizList];
+                          newQuizList[currentQuiz].answer = val;
+                          setSurveyQuizList(newQuizList);
+                          setAnswer(dateString.timestamp);
+                        }}
+                      />
+                    )}
+                  </View>
+                  <View style={[STYLE.quizOptions]}>
+                    {surveyQuizList[currentQuiz]?.question_type ==
+                      'slider_group' &&
+                      surveyQuizList[currentQuiz]?.options.map((item, index) => {
+                        return (
+                          <View style={[STYLE.rangeSliderWrap]} key={index}>
+                            <View style={[STYLE.subTitleWrap]}>
+                              <Text style={[STYLE.subTitle]}>
+                                {item.question_title}
+                              </Text>
+                            </View>
+                            <View style={[STYLE.sliderWrap]}>
+                              <RangeSlider
+                                value={item?.answer}
+                                min={item?.min_value}
+                                max={item?.max_value}
+                                minLabel={item?.min_text}
+                                maxLabel={item?.max_text}
+                                onChange={(low, high) => {
+                                  let newQuizList = [...surveyQuizList];
+                                  newQuizList[currentQuiz].options[index].answer =
+                                    low;
+                                  setSurveyQuizList(newQuizList);
+                                }}
+                              />
+                            </View>
                           </View>
-                          <View style={[STYLE.sliderWrap]}>
-                            <RangeSlider
-                              value={item?.answer}
-                              min={item?.min_value}
-                              max={item?.max_value}
-                              minLabel={item?.min_text}
-                              maxLabel={item?.max_text}
-                              onChange={(low, high) => {
+                        );
+                      })}
+                  </View>
+                  <View style={[STYLE.quizOptions]}>
+                    {surveyQuizList[currentQuiz]?.question_type == 'text' && (
+                      <Formik
+                        enableReinitialize
+                        validateOnMount
+                        initialValues={{
+                          text: surveyQuizList[currentQuiz].answer,
+                        }}
+                        validate={values => {
+                          const errors = {};
+                          if (!values.text) {
+                            setError(true);
+                            errors.text = 'Required';
+                          } else if (
+                            values.text > surveyQuizList[currentQuiz].max_value
+                          ) {
+                            setError(true);
+                            errors.text = `Maximum ${surveyQuizList[currentQuiz].max_value} only`;
+                          } else if (
+                            surveyQuizList[currentQuiz].keyboard_type === 'number-pad' && !ONLY_NUMBER_REGEX.test(values.text)
+                          ) {
+                            setError(true);
+                            errors.text = 'Only digit required';
+                          } 
+                          else {
+                            setError(false);
+                          }
+
+                          return errors;
+                        }}
+                        onSubmit={values => console.log('Values:', values)}>
+                        {({
+                          handleChange,
+                          handleBlur,
+                          handleSubmit,
+                          setFieldValue,
+                          values,
+                          errors,
+                          touched,
+                        }) => (
+                          <React.Fragment>
+                            <TextInput
+                              maxLength={surveyQuizList[currentQuiz].max_length}
+                              value={surveyQuizList[currentQuiz]?.answer}
+                              mode="outlined"
+                              selectionColor={COLORS.primaryColor}
+                              label={surveyQuizList[currentQuiz]?.placeholder}
+                              keyboardType={
+                                surveyQuizList[currentQuiz]?.keyboard_type
+                              }
+                              style={[FORM_STYLE.inputText]}
+                              theme={THEMES.inputTheme}
+                              outlineColor={COLORS.textBorderColor}
+                              placeholder={
+                                surveyQuizList[currentQuiz]?.placeholder
+                              }
+                              name="text"
+                              onBlur={handleBlur('text')}
+                              error={errors.text && touched.text && errors.text}
+                              onChangeText={value => {
+                                handleChange('text');
+                                setFieldValue('text', value);
                                 let newQuizList = [...surveyQuizList];
-                                newQuizList[currentQuiz].options[index].answer =
-                                  low;
+                                newQuizList[currentQuiz].answer = value;
                                 setSurveyQuizList(newQuizList);
+                                console.log('Text Input', value);
+                                console.log('setFieldValueFunction')
                               }}
                             />
-                          </View>
+                            {errors.text && touched.text && errors.text && (
+                              <HelperText type="error" visible={errors.text}>
+                                {errors.text}
+                              </HelperText>
+                            )}
+                          </React.Fragment>
+                        )}
+                      </Formik>
+                    )}
+                  </View>
+                  <View style={[STYLE.quizOptions]}>
+                    {surveyQuizList[currentQuiz]?.question_type == 'textarea' && (
+                      <React.Fragment>
+                        <TextInput
+                          value={surveyQuizList[currentQuiz]?.answer}
+                          onChangeText={value => {
+                            console.log(value);
+                            let newQuizList = [...surveyQuizList];
+                            newQuizList[currentQuiz].answer = value;
+                            setSurveyQuizList(newQuizList);
+                            setAnswer(value);
+                          }}
+                          multiline={true}
+                          mode="outlined"
+                          selectionColor={COLORS.primaryColor}
+                          label={surveyQuizList[currentQuiz]?.placeholder}
+                          keyboardType={surveyQuizList[currentQuiz].keyboard_type}
+                          style={[FORM_STYLE.inputText]}
+                          theme={THEMES.inputTheme}
+                          outlineColor={COLORS.textBorderColor}
+                          placeholder={surveyQuizList[currentQuiz]?.placeholder}
+                          name="username"
+                        />
+                      </React.Fragment>
+                    )}
+                  </View>
+                  <View style={[STYLE.quizOptions]}>
+                    {surveyQuizList[currentQuiz]?.question_type == 'checkbox' && (
+                      <React.Fragment>
+                        <View style={[STYLE.subTitleWrap]}>
+                          <Text style={[STYLE.subTitle]}>
+                            Select all that apply
+                          </Text>
                         </View>
-                      );
-                    })}
-                </View>
-                <View style={[STYLE.quizOptions]}>
-                  {surveyQuizList[currentQuiz]?.question_type == 'text' && (
-                    <Formik
-                      enableReinitialize
-                      validateOnMount
-                      initialValues={{
-                        text: surveyQuizList[currentQuiz].answer,
-                      }}
-                      validate={values => {
-                        const errors = {};
-                        if (!values.text) {
-                          setError(true);
-                          errors.text = 'Required';
-                        } else if (
-                          values.text > surveyQuizList[currentQuiz].max_value
-                        ) {
-                          setError(true);
-                          errors.text = `Maximum ${surveyQuizList[currentQuiz].max_value} only`;
-                        } else if (
-                          surveyQuizList[currentQuiz].keyboard_type === 'number-pad' && !ONLY_NUMBER_REGEX.test(values.text)
-                        ) {
-                          setError(true);
-                          errors.text = 'Only digit required';
-                        } 
-                        else {
-                          setError(false);
-                        }
-
-                        return errors;
-                      }}
-                      onSubmit={values => console.log('Values:', values)}>
-                      {({
-                        handleChange,
-                        handleBlur,
-                        handleSubmit,
-                        setFieldValue,
-                        values,
-                        errors,
-                        touched,
-                      }) => (
-                        <React.Fragment>
-                          <TextInput
-                            maxLength={surveyQuizList[currentQuiz].max_length}
-                            value={surveyQuizList[currentQuiz]?.answer}
-                            mode="outlined"
-                            selectionColor={COLORS.primaryColor}
-                            label={surveyQuizList[currentQuiz]?.placeholder}
-                            keyboardType={
-                              surveyQuizList[currentQuiz]?.keyboard_type
-                            }
-                            style={[FORM_STYLE.inputText]}
-                            theme={THEMES.inputTheme}
-                            outlineColor={COLORS.textBorderColor}
-                            placeholder={
-                              surveyQuizList[currentQuiz]?.placeholder
-                            }
-                            name="text"
-                            onBlur={handleBlur('text')}
-                            error={errors.text && touched.text && errors.text}
-                            onChangeText={value => {
-                              handleChange('text');
-                              setFieldValue('text', value);
-                              let newQuizList = [...surveyQuizList];
-                              newQuizList[currentQuiz].answer = value;
-                              setSurveyQuizList(newQuizList);
-                              console.log('Text Input', value);
-                              console.log('setFieldValueFunction')
-                            }}
-                          />
-                          {errors.text && touched.text && errors.text && (
-                            <HelperText type="error" visible={errors.text}>
-                              {errors.text}
-                            </HelperText>
-                          )}
-                        </React.Fragment>
-                      )}
-                    </Formik>
-                  )}
-                </View>
-                <View style={[STYLE.quizOptions]}>
-                  {surveyQuizList[currentQuiz]?.question_type == 'textarea' && (
-                    <React.Fragment>
-                      <TextInput
-                        value={surveyQuizList[currentQuiz]?.answer}
-                        onChangeText={value => {
-                          console.log(value);
-                          let newQuizList = [...surveyQuizList];
-                          newQuizList[currentQuiz].answer = value;
-                          setSurveyQuizList(newQuizList);
-                          setAnswer(value);
-                        }}
-                        multiline={true}
-                        mode="outlined"
-                        selectionColor={COLORS.primaryColor}
-                        label={surveyQuizList[currentQuiz]?.placeholder}
-                        keyboardType={surveyQuizList[currentQuiz].keyboard_type}
-                        style={[FORM_STYLE.inputText]}
-                        theme={THEMES.inputTheme}
-                        outlineColor={COLORS.textBorderColor}
-                        placeholder={surveyQuizList[currentQuiz]?.placeholder}
-                        name="username"
-                      />
-                    </React.Fragment>
-                  )}
-                </View>
-                <View style={[STYLE.quizOptions]}>
-                  {surveyQuizList[currentQuiz]?.question_type == 'checkbox' && (
-                    <React.Fragment>
-                      <View style={[STYLE.subTitleWrap]}>
-                        <Text style={[STYLE.subTitle]}>
-                          Select all that apply
-                        </Text>
-                      </View>
-                      <CheckboxList
+                        <CheckboxList
+                          data={surveyQuizList[currentQuiz]?.options}
+                          onChange={(value, _dataArr) => {
+                            let newQuizList = [...surveyQuizList];
+                            newQuizList[currentQuiz].options = _dataArr;
+                            setSurveyQuizList(newQuizList);
+                            setCheckboxAnswer(current => [...current, value]);
+                            console.log(_dataArr);
+                          }}
+                        />
+                      </React.Fragment>
+                    )}
+                  </View>
+                  <View style={[STYLE.quizOptions]}>
+                    {surveyQuizList[currentQuiz]?.question_type == 'tab' && (
+                      <React.Fragment>
+                        <Tabs
+                          showLabel={false}
+                          data={surveyQuizList[currentQuiz]?.options}
+                          onChange={(value, _dataArr) => {
+                            let newQuizList = [...surveyQuizList];
+                            newQuizList[currentQuiz].answer = value;
+                            setSurveyQuizList(newQuizList);
+                            // setAnswer(value);
+                          }}
+                        />
+                      </React.Fragment>
+                    )}
+                  </View>
+                  <View style={[STYLE.quizOptions]}>
+                    {surveyQuizList[currentQuiz]?.question_type == 'radio' && (
+                      <RadioList
                         data={surveyQuizList[currentQuiz]?.options}
                         onChange={(value, _dataArr) => {
+                          console.log(_dataArr);
                           let newQuizList = [...surveyQuizList];
                           newQuizList[currentQuiz].options = _dataArr;
-                          setSurveyQuizList(newQuizList);
-                          setCheckboxAnswer(current => [...current, value]);
-                          console.log(_dataArr);
-                        }}
-                      />
-                    </React.Fragment>
-                  )}
-                </View>
-                <View style={[STYLE.quizOptions]}>
-                  {surveyQuizList[currentQuiz]?.question_type == 'tab' && (
-                    <React.Fragment>
-                      <Tabs
-                        showLabel={false}
-                        data={surveyQuizList[currentQuiz]?.options}
-                        onChange={(value, _dataArr) => {
-                          let newQuizList = [...surveyQuizList];
                           newQuizList[currentQuiz].answer = value;
                           setSurveyQuizList(newQuizList);
                           // setAnswer(value);
                         }}
                       />
-                    </React.Fragment>
-                  )}
-                </View>
-                <View style={[STYLE.quizOptions]}>
-                  {surveyQuizList[currentQuiz]?.question_type == 'radio' && (
-                    <RadioList
-                      data={surveyQuizList[currentQuiz]?.options}
-                      onChange={(value, _dataArr) => {
-                        console.log(_dataArr);
-                        let newQuizList = [...surveyQuizList];
-                        newQuizList[currentQuiz].options = _dataArr;
-                        newQuizList[currentQuiz].answer = value;
-                        setSurveyQuizList(newQuizList);
-                        // setAnswer(value);
-                      }}
-                    />
-                  )}
+                    )}
+                  </View>
                 </View>
               </View>
-            </View>
-          </ScrollView>
-
+            </ScrollView>
+            {
+              showScrollIndicator && (
+                <View
+                  style={{
+                    height: "100%",
+                    backgroundColor: COLORS.lightGreyColor,
+                    width: 6,
+                    position: "absolute",
+                    top: 0,
+                    right: 0,
+                  }}
+                >
+                  <View
+                    style={{
+                      backgroundColor: COLORS.primaryColor,
+                      // position: "absolute",
+                      top: `${Number(scrollPerc || 0).toFixed(0)}%`,
+                      height: `${scrollElementHeightPercent}%`,
+                      borderRadius: 8
+                    }}
+                  />
+                </View>
+              )
+            }
+            
+          </View>
+            {
+              console.log(showScrollIndicator, showScrollDownBtn, "scrolltest console")
+            }
           {
+            showScrollIndicator && (
+              showScrollDownBtn && (
+                <View
+                  style={[
+                    GLOBAL_STYLE.scrollDownBtnWrap,
+                  ]}>
+                  <ScrollDownIndicator trigger={scrollDownIndicatorStatus} />
+                </View>
+              )
+            )
+          }
+          {/* {
             surveyQuizList[currentQuiz]?.question_type == "slider_group" && (
               <View
                 style={[
@@ -790,7 +871,7 @@ const SurveyQuizScreen = props => {
                 <ScrollDownIndicator trigger={scrollDownIndicatorStatus} />
               </View>
             )
-          }
+          } */}
           
 
           <View style={[STYLE.btnWrap]}>
