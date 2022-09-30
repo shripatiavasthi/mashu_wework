@@ -1,5 +1,6 @@
 require_relative '../node_modules/react-native/scripts/react_native_pods'
 require_relative '../node_modules/@react-native-community/cli-platform-ios/native_modules'
+$RNFirebaseAsStaticFramework = true
 
 platform :ios, '11.0'
 install! 'cocoapods', :deterministic_uuids => false
@@ -8,6 +9,10 @@ target 'weworksmart' do
   pod 'Firebase', :modular_headers => true
   pod 'FirebaseCore', :modular_headers => true
   pod 'GoogleUtilities', :modular_headers => true
+
+
+  use_frameworks!
+
   config = use_native_modules!
 
   # Flags change depending on the env values.
@@ -23,7 +28,7 @@ target 'weworksmart' do
   )
 
 
-  pod 'RNAppleHealthKit', :path => '../node_modules/react-native-health'
+  #pod 'RNAppleHealthKit', :path => '../node_modules/react-native-health'
 
   pod 'react-native-splash-screen', :path => '../node_modules/react-native-splash-screen'
 
@@ -36,7 +41,7 @@ target 'weworksmart' do
   #
   # Note that if you have use_frameworks! enabled, Flipper will not work and
   # you should disable the next line.
-  use_flipper!()
+  # use_flipper!()
 
   post_install do |installer|
     react_native_post_install(installer)

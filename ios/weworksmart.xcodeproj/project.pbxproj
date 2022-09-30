@@ -8,16 +8,15 @@
 
 /* Begin PBXBuildFile section */
 		00E356F31AD99517003FC87E /* weworksmartTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 00E356F21AD99517003FC87E /* weworksmartTests.m */; };
-		0C80B921A6F3F58F76C31292 /* libPods-weworksmart.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 5DCACB8F33CDC322A6C60F78 /* libPods-weworksmart.a */; };
 		13B07FBC1A68108700A75B9A /* AppDelegate.mm in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.mm */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
 		6E9C8671DD034744B70FEF4C /* Poppins-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B035375E8AA2433CAB575C98 /* Poppins-Regular.ttf */; };
-		7699B88040F8A987B510C191 /* libPods-weworksmart-weworksmartTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 19F6CBCC0A4E27FBF8BF4A61 /* libPods-weworksmart-weworksmartTests.a */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
-		9E237E0A28DD76B10032B01C /* HealthKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9E237E0928DD76B10032B01C /* HealthKit.framework */; };
 		9E393E4628D9DE3600E4AC63 /* libRangeSlider in Frameworks */ = {isa = PBXBuildFile; fileRef = 238C23E6B06F46FB86C06907 /* libRangeSlider */; };
-		9EC9372128E456E200D96421 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9EC9372028E456E200D96421 /* GoogleService-Info.plist */; };
+		9E80A36C28E6AE46000CDCD0 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9E80A36B28E6AE45000CDCD0 /* GoogleService-Info.plist */; };
+		D9C4594E8E6472A684304510 /* Pods_weworksmart.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 100FA3AD1F894188A8447F76 /* Pods_weworksmart.framework */; };
+		FA9DB0ECA3CF35067FEABD65 /* Pods_weworksmart_weworksmartTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C14C01E56325D463E4420458 /* Pods_weworksmart_weworksmartTests.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -34,25 +33,26 @@
 		00E356EE1AD99517003FC87E /* weworksmartTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = weworksmartTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		00E356F11AD99517003FC87E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		00E356F21AD99517003FC87E /* weworksmartTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = weworksmartTests.m; sourceTree = "<group>"; };
+		100FA3AD1F894188A8447F76 /* Pods_weworksmart.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_weworksmart.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07F961A680F5B00A75B9A /* weworksmart.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = weworksmart.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07FAF1A68108700A75B9A /* AppDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AppDelegate.h; path = weworksmart/AppDelegate.h; sourceTree = "<group>"; };
 		13B07FB01A68108700A75B9A /* AppDelegate.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AppDelegate.mm; path = weworksmart/AppDelegate.mm; sourceTree = "<group>"; };
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = weworksmart/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = weworksmart/Info.plist; sourceTree = "<group>"; };
 		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = weworksmart/main.m; sourceTree = "<group>"; };
-		19F6CBCC0A4E27FBF8BF4A61 /* libPods-weworksmart-weworksmartTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-weworksmart-weworksmartTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		238C23E6B06F46FB86C06907 /* libRangeSlider */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = text; path = libRangeSlider; sourceTree = "<group>"; };
 		3B4392A12AC88292D35C810B /* Pods-weworksmart.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-weworksmart.debug.xcconfig"; path = "Target Support Files/Pods-weworksmart/Pods-weworksmart.debug.xcconfig"; sourceTree = "<group>"; };
 		5709B34CF0A7D63546082F79 /* Pods-weworksmart.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-weworksmart.release.xcconfig"; path = "Target Support Files/Pods-weworksmart/Pods-weworksmart.release.xcconfig"; sourceTree = "<group>"; };
 		5B7EB9410499542E8C5724F5 /* Pods-weworksmart-weworksmartTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-weworksmart-weworksmartTests.debug.xcconfig"; path = "Target Support Files/Pods-weworksmart-weworksmartTests/Pods-weworksmart-weworksmartTests.debug.xcconfig"; sourceTree = "<group>"; };
-		5DCACB8F33CDC322A6C60F78 /* libPods-weworksmart.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-weworksmart.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = weworksmart/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		89C6BE57DB24E9ADA2F236DE /* Pods-weworksmart-weworksmartTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-weworksmart-weworksmartTests.release.xcconfig"; path = "Target Support Files/Pods-weworksmart-weworksmartTests/Pods-weworksmart-weworksmartTests.release.xcconfig"; sourceTree = "<group>"; };
 		8B13EB398979438AA0D962C0 /* RangeSlider.xcodeproj */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = "wrapper.pb-project"; name = RangeSlider.xcodeproj; path = "../node_modules/react-native-range-slider/ios/RangeSlider.xcodeproj"; sourceTree = "<group>"; };
 		9E237E0928DD76B10032B01C /* HealthKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = HealthKit.framework; path = System/Library/Frameworks/HealthKit.framework; sourceTree = SDKROOT; };
-		9EC9372028E456E200D96421 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		9E80A36928E577F2000CDCD0 /* RNAppleHealthKit.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = RNAppleHealthKit.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		9E80A36B28E6AE45000CDCD0 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "../../../../Downloads/GoogleService-Info.plist"; sourceTree = "<group>"; };
 		9EC9372228E47E4100D96421 /* weworksmartRelease.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = weworksmartRelease.entitlements; path = weworksmart/weworksmartRelease.entitlements; sourceTree = "<group>"; };
 		B035375E8AA2433CAB575C98 /* Poppins-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Regular.ttf"; path = "../src/assets/fonts/Poppins-Regular.ttf"; sourceTree = "<group>"; };
+		C14C01E56325D463E4420458 /* Pods_weworksmart_weworksmartTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_weworksmart_weworksmartTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
@@ -61,7 +61,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				7699B88040F8A987B510C191 /* libPods-weworksmart-weworksmartTests.a in Frameworks */,
+				FA9DB0ECA3CF35067FEABD65 /* Pods_weworksmart_weworksmartTests.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -69,9 +69,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				9E237E0A28DD76B10032B01C /* HealthKit.framework in Frameworks */,
-				0C80B921A6F3F58F76C31292 /* libPods-weworksmart.a in Frameworks */,
 				9E393E4628D9DE3600E4AC63 /* libRangeSlider in Frameworks */,
+				D9C4594E8E6472A684304510 /* Pods_weworksmart.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -98,6 +97,7 @@
 		13B07FAE1A68108700A75B9A /* weworksmart */ = {
 			isa = PBXGroup;
 			children = (
+				9E80A36B28E6AE45000CDCD0 /* GoogleService-Info.plist */,
 				9EC9372228E47E4100D96421 /* weworksmartRelease.entitlements */,
 				13B07FAF1A68108700A75B9A /* AppDelegate.h */,
 				13B07FB01A68108700A75B9A /* AppDelegate.mm */,
@@ -112,10 +112,11 @@
 		2D16E6871FA4F8E400B85C8A /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				9E80A36928E577F2000CDCD0 /* RNAppleHealthKit.framework */,
 				9E237E0928DD76B10032B01C /* HealthKit.framework */,
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
-				5DCACB8F33CDC322A6C60F78 /* libPods-weworksmart.a */,
-				19F6CBCC0A4E27FBF8BF4A61 /* libPods-weworksmart-weworksmartTests.a */,
+				100FA3AD1F894188A8447F76 /* Pods_weworksmart.framework */,
+				C14C01E56325D463E4420458 /* Pods_weworksmart_weworksmartTests.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -131,7 +132,6 @@
 		83CBB9F61A601CBA00E9B192 = {
 			isa = PBXGroup;
 			children = (
-				9EC9372028E456E200D96421 /* GoogleService-Info.plist */,
 				13B07FAE1A68108700A75B9A /* weworksmart */,
 				832341AE1AAA6A7D00B99B32 /* Libraries */,
 				00E356EF1AD99517003FC87E /* weworksmartTests */,
@@ -194,7 +194,6 @@
 				00E356EB1AD99517003FC87E /* Frameworks */,
 				00E356EC1AD99517003FC87E /* Resources */,
 				C59DA0FBD6956966B86A3779 /* [CP] Embed Pods Frameworks */,
-				F6A41C54EA430FDDC6A6ED99 /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -217,7 +216,6 @@
 				13B07F8E1A680F5B00A75B9A /* Resources */,
 				00DD1BFF1BD5951E006B06BC /* Bundle React Native code and images */,
 				00EEFC60759A1932668264C0 /* [CP] Embed Pods Frameworks */,
-				E235C05ADACE081382539298 /* [CP] Copy Pods Resources */,
 				49FBB15A942F2BEFD27915E1 /* [CP-User] [RNFB] Core Configuration */,
 			);
 			buildRules = (
@@ -278,7 +276,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
-				9EC9372128E456E200D96421 /* GoogleService-Info.plist in Resources */,
+				9E80A36C28E6AE46000CDCD0 /* GoogleService-Info.plist in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				6E9C8671DD034744B70FEF4C /* Poppins-Regular.ttf in Resources */,
 			);
@@ -390,40 +388,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-weworksmart-weworksmartTests/Pods-weworksmart-weworksmartTests-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		E235C05ADACE081382539298 /* [CP] Copy Pods Resources */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-weworksmart/Pods-weworksmart-resources-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			name = "[CP] Copy Pods Resources";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-weworksmart/Pods-weworksmart-resources-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-weworksmart/Pods-weworksmart-resources.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		F6A41C54EA430FDDC6A6ED99 /* [CP] Copy Pods Resources */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-weworksmart-weworksmartTests/Pods-weworksmart-weworksmartTests-resources-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			name = "[CP] Copy Pods Resources";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-weworksmart-weworksmartTests/Pods-weworksmart-weworksmartTests-resources-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-weworksmart-weworksmartTests/Pods-weworksmart-weworksmartTests-resources.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 		FD10A7F022414F080027D42C /* Start Packager */ = {
