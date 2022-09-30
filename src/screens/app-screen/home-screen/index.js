@@ -313,6 +313,15 @@ const HomeScreen = () => {
       })
       .catch(err => console.log('Error: ', err));
 
+    getData('@resumeSurveyDate')
+      .then(res => {
+        if (res == null) {
+          res = null;
+        }
+        dispatch({type: 'RESUME_SURVEY_DATE', resumeSurveyDate: res});
+      })
+      .catch(err => console.log('Error: ', err));
+
     getData('@currentSurveyJSON')
       .then(res => {
         if (res == null) {
@@ -427,7 +436,12 @@ const HomeScreen = () => {
             </React.Fragment>
           ) : (
             <View style={[STYLE.surveyWrap]}>
-              <SurveyPendingCard date={date} length={loginState.surveyLength} />
+              {(date || loginState.resumeSurveyDate) && (
+                <SurveyPendingCard
+                  date={date != null ? date : loginState.resumeSurveyDate}
+                  length={loginState.surveyLength}
+                />
+              )}
             </View>
           )}
         </View>

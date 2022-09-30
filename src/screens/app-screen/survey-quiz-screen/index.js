@@ -194,7 +194,6 @@ const SurveyQuizScreen = props => {
     // }
   }, [currentQuiz]);
 
-
   // Store surveyList in db surveyId, username, date
   const storeSurveyList = async () => {
     if (loginState.cacheDataId != null) {
@@ -251,6 +250,11 @@ const SurveyQuizScreen = props => {
       storeData('@surveyStatus', true);
       dispatch({type: 'SURVEY_STATUS', inProgress: true});
       dispatch({type: 'CURRENT_QUIZ', currentQuiz: currentQuiz - 1});
+      dispatch({
+        type: 'RESUME_SURVEY_DATE',
+        resumeSurveyDate: Date.now(),
+      });
+      storeData('@resumeSurveyDate', Date.now());
       setError(false);
     }
   };
@@ -258,12 +262,10 @@ const SurveyQuizScreen = props => {
   // next quiz action
   const nextQuiz = () => {
     if (surveyQuizList[currentQuiz].question_type === 'slider_group') {
-      if(tempArr == 0) {
+      if (tempArr == 0) {
         setQuizModal(false);
-        setCurrentQuiz(currentQuiz + 1)
-      } else (
-        setQuizModal(true)
-      )
+        setCurrentQuiz(currentQuiz + 1);
+      } else setQuizModal(true);
     }
     if (surveyQuizList.length - 1 == currentQuiz) {
       dispatch({type: 'SURVEY_COMPLETE_STATUS', isCompleted: true});
@@ -285,6 +287,9 @@ const SurveyQuizScreen = props => {
       if (surveyQuizList[currentQuiz].question_type !== 'slider_group') {
         setCurrentQuiz(currentQuiz + 1);
       }
+      dispatch({type: 'RESUME_SURVEY_DATE', resumeSurveyDate: Date.now()});
+      storeData('@resumeSurveyDate', Date.now());
+
       setError(true);
     }
   };
