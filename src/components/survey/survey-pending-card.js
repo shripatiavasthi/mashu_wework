@@ -50,7 +50,9 @@ const SurveyPendingCard = props => {
         <View style={[STYLE.progressWrap]}>
           <View style={[STYLE.progressCountWrap]}>
             <Text style={[STYLE.progressCountBold]}>
-              {Math.round((loginState.currentQuiz / props.length) * 100)} %
+              {props.length != null &&
+                Math.round((loginState.currentQuiz / props.length) * 100)}{' '}
+              %
             </Text>
             <Text style={[STYLE.progressCount]}> of survey completed</Text>
           </View>

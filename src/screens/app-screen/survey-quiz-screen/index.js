@@ -197,7 +197,6 @@ const SurveyQuizScreen = props => {
     // }
   }, [currentQuiz]);
 
-
   // Store surveyList in db surveyId, username, date
   const storeSurveyList = async () => {
     if (loginState.cacheDataId != null) {
@@ -254,6 +253,11 @@ const SurveyQuizScreen = props => {
       storeData('@surveyStatus', true);
       dispatch({type: 'SURVEY_STATUS', inProgress: true});
       dispatch({type: 'CURRENT_QUIZ', currentQuiz: currentQuiz - 1});
+      dispatch({
+        type: 'RESUME_SURVEY_DATE',
+        resumeSurveyDate: Date.now(),
+      });
+      storeData('@resumeSurveyDate', Date.now());
       setError(false);
     }
   };
@@ -261,12 +265,10 @@ const SurveyQuizScreen = props => {
   // next quiz action
   const nextQuiz = () => {
     if (surveyQuizList[currentQuiz].question_type === 'slider_group') {
-      if(tempArr == 0) {
+      if (tempArr == 0) {
         setQuizModal(false);
-        setCurrentQuiz(currentQuiz + 1)
-      } else (
-        setQuizModal(true)
-      )
+        setCurrentQuiz(currentQuiz + 1);
+      } else setQuizModal(true);
     }
     if (surveyQuizList.length - 1 == currentQuiz) {
       dispatch({type: 'SURVEY_COMPLETE_STATUS', isCompleted: true});
@@ -288,6 +290,9 @@ const SurveyQuizScreen = props => {
       if (surveyQuizList[currentQuiz].question_type !== 'slider_group') {
         setCurrentQuiz(currentQuiz + 1);
       }
+      dispatch({type: 'RESUME_SURVEY_DATE', resumeSurveyDate: Date.now()});
+      storeData('@resumeSurveyDate', Date.now());
+
       setError(true);
     }
   };
@@ -635,12 +640,13 @@ const SurveyQuizScreen = props => {
                           setError(true);
                           errors.text = `Maximum ${surveyQuizList[currentQuiz].max_value} only`;
                         } else if (
-                          surveyQuizList[currentQuiz].keyboard_type === 'number-pad' && !ONLY_NUMBER_REGEX.test(values.text)
+                          surveyQuizList[currentQuiz].keyboard_type ===
+                            'number-pad' &&
+                          !ONLY_NUMBER_REGEX.test(values.text)
                         ) {
                           setError(true);
                           errors.text = 'Only digit required';
-                        } 
-                        else {
+                        } else {
                           setError(false);
                         }
 
@@ -682,7 +688,7 @@ const SurveyQuizScreen = props => {
                               newQuizList[currentQuiz].answer = value;
                               setSurveyQuizList(newQuizList);
                               console.log('Text Input', value);
-                              console.log('setFieldValueFunction')
+                              console.log('setFieldValueFunction');
                             }}
                           />
                           {errors.text && touched.text && errors.text && (
@@ -777,21 +783,18 @@ const SurveyQuizScreen = props => {
             </View>
           </ScrollView>
 
-          {
-            surveyQuizList[currentQuiz]?.question_type == "slider_group" && (
-              <View
-                style={[
-                  GLOBAL_STYLE.scrollDownBtnWrap,
-                  {
-                    opacity:
-                      scrollDownIndicatorStatus && !showScrollDownBtn ? 1 : 0,
-                  },
-                ]}>
-                <ScrollDownIndicator trigger={scrollDownIndicatorStatus} />
-              </View>
-            )
-          }
-          
+          {surveyQuizList[currentQuiz]?.question_type == 'slider_group' && (
+            <View
+              style={[
+                GLOBAL_STYLE.scrollDownBtnWrap,
+                {
+                  opacity:
+                    scrollDownIndicatorStatus && !showScrollDownBtn ? 1 : 0,
+                },
+              ]}>
+              <ScrollDownIndicator trigger={scrollDownIndicatorStatus} />
+            </View>
+          )}
 
           <View style={[STYLE.btnWrap]}>
             <View style={[STYLE.btnContain]}>
