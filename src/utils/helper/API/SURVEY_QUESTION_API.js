@@ -13,14 +13,15 @@ console.log(
 );
 
 // * User Login.
-const surveyQuestionAPI = payload =>
+const surveyQuestionAPI = (id, authToken) =>
   axios({
     method: 'get',
     url: `${
       URL['BASE_URL_' + ENVIRONMENT]
-    }/survey/question?surveyId=${payload}`,
+    }/survey/question?surveyId=${id}`,
     headers: {
       'Content-Type': 'application/json',
+      Authorization : `Bearer ${authToken}`
     },
     validateStatus: false,
   });

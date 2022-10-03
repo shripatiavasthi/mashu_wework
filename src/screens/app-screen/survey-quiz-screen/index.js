@@ -91,7 +91,7 @@ const SurveyQuizScreen = props => {
   const [quizModal, setQuizModal] = useState(false);
 
   const fetchQuestions = async surveyId => {
-    const res = await SURVEY_QUESTION_API.SURVEY_QUESTION(surveyId);
+    const res = await SURVEY_QUESTION_API.SURVEY_QUESTION(surveyId, loginState.authToken);
 
     if (res != null) {
       // console.log(res.data);
