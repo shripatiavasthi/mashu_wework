@@ -11,7 +11,7 @@ target 'weworksmart' do
   pod 'GoogleUtilities', :modular_headers => true
 
 
-  use_frameworks!
+  use_frameworks! :linkage => :static
 
   config = use_native_modules!
 
