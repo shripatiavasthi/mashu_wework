@@ -74,12 +74,13 @@ const ScrollDownIndicator = (props) => {
 
   return (
     <View style={[STYLE.btnWrap]}>
-      <Animated.View style={[{transform: [{translateY: animated}]}]}>
+      {/* <Animated.View style={[{transform: [{translateY: animated}]}]}> */}
         <ArrowDownSvg style={[STYLE.thumbImg]}/>
-      </Animated.View>
-      <Animated.View style={[{transform: [{translateY: animated1}]}]}>
+        <ArrowDownSvg style={[STYLE.thumbImg , {marginTop: -12}]}/>
+      {/* </Animated.View> */}
+      {/* <Animated.View style={[{transform: [{translateY: animated1}]}]}>
         <ArrowDownSvg style={[STYLE.thumbImg]}/>
-      </Animated.View>
+      </Animated.View> */}
     </View>
   );
 };

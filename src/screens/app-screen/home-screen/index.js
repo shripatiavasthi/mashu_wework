@@ -99,7 +99,7 @@ const HomeScreen = () => {
       );
       let _data = res.data;
 
-      console.log('GET DATA FROM USERHEALTH DB RESPONSE: ',_data);
+      console.log('GET DATA FROM USERHEALTH DB RESPONSE: ', _data);
       let _id = null;
       if (_data.status === 'success') {
         _id = _data.id;
@@ -122,7 +122,7 @@ const HomeScreen = () => {
         );
 
         let _data = res.data;
-        console.log('NEW ENTRY CREATED: ',_data);
+        console.log('NEW ENTRY CREATED: ', _data);
         if (_data.status === 'success') {
           storeData('@userHealthId', _data.id);
           dispatch({type: 'USER_HEALTH_ID', userHealthId: _data.id});
@@ -270,8 +270,9 @@ const HomeScreen = () => {
 
     getData('@surveyLength')
       .then(res => {
+        console.log('SURVEY LENGTH: ', res, loginState.currentQuiz);
         if (res == null) {
-          res = null;
+          res = 20;
         }
         dispatch({type: 'SURVEY_LENGTH', surveyLength: res});
       })
@@ -310,6 +311,15 @@ const HomeScreen = () => {
           res = null;
         }
         dispatch({type: 'USER_HEALTH_ID', userHealthId: res});
+      })
+      .catch(err => console.log('Error: ', err));
+
+    getData('@resumeSurveyDate')
+      .then(res => {
+        if (res == null) {
+          res = null;
+        }
+        dispatch({type: 'RESUME_SURVEY_DATE', resumeSurveyDate: res});
       })
       .catch(err => console.log('Error: ', err));
 
@@ -427,7 +437,12 @@ const HomeScreen = () => {
             </React.Fragment>
           ) : (
             <View style={[STYLE.surveyWrap]}>
-              <SurveyPendingCard date={date} length={loginState.surveyLength} />
+              {(date || loginState.resumeSurveyDate) && (
+                <SurveyPendingCard
+                  date={date != null ? date : loginState.resumeSurveyDate}
+                  length={loginState.surveyLength}
+                />
+              )}
             </View>
           )}
         </View>

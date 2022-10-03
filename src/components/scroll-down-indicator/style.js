@@ -24,7 +24,8 @@ export const STYLE = StyleSheet.create({
     shadowOpacity: 0.1,
     shadowRadius: 3.84,
     elevation: 5,
-    left: (windowWidth / 2) - 22
+    left: (windowWidth / 2) - 22,
+    justifyContent: "center",
   },
   arrowWrap : {
     height:30,
