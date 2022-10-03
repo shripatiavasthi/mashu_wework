@@ -75,7 +75,7 @@ const SessionModal = props => {
                       label={props.btnRightLabel}
                       mode="contained"
                       color={COLORS.primaryColor}
-                      labelColor={COLORS.primaryDarkColor}
+                      labelColor={COLORS.whiteColor}
                       size="medium"
                       onPress={() => {
                         props.btnRightOnPress();

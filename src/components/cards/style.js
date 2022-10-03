@@ -43,6 +43,9 @@ export const STYLE = StyleSheet.create({
     borderRadius: 8,
     marginBottom: 15,
   },
+  cardImgWrap: {
+    width: "100%"
+  },
   shadowColor: {
     backgroundColor: COLORS.whiteColor,
     shadowColor: COLORS.shadowColor,

@@ -1,5 +1,5 @@
 export const COLORS = {
-    primaryColor: "#CFB87C",
+    primaryColor: "#414241",
     primaryDarkColor: "#423104",
     secondaryColor: "#75580B",
     tertiaryColor: "#E3F5FA",
@@ -15,7 +15,7 @@ export const COLORS = {
     blueColor: "#225FC0",
     orangeColor: "#F29339",
     darkBlueColor: "#124597",
-    redColor: "#E7400B",
+    redColor: "#931a1f",
     lightSkyBlueColor: "#EEF4FE",
     musturdColor: "#FDF7E9",
 

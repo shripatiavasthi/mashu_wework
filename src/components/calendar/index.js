@@ -93,7 +93,7 @@ const CalendarPicker = props => {
         markedDates={{
           [currentDate]: {
             selected: true,
-            selectedColor: COLORS.greenColor,
+            selectedColor: COLORS.blackColor,
             marked: true,
             dotColor: '#50cebb',
           },

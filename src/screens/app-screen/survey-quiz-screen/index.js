@@ -577,7 +577,7 @@ const SurveyQuizScreen = props => {
                 </View>
                 <ProgressBar
                   progress={currentQuiz / surveyQuizList.length}
-                  color={COLORS.greenColor}
+                  color={COLORS.redColor}
                   style={[STYLE.progressBar]}
                 />
               </View>
@@ -743,7 +743,7 @@ const SurveyQuizScreen = props => {
                               }}
                             />
                             {errors.text && touched.text && errors.text && (
-                              <HelperText type="error" visible={errors.text}>
+                              <HelperText type="error" visible={errors.text} style={{color: COLORS.redColor}}>
                                 {errors.text}
                               </HelperText>
                             )}
@@ -890,7 +890,7 @@ const SurveyQuizScreen = props => {
                 label={'Previous'}
                 mode="outlined"
                 color={COLORS.primaryColor}
-                labelColor={COLORS.primaryDarkColor}
+                labelColor={COLORS.primaryColor}
                 size="medium"
                 icon={<ArrowLeftSvg />}
                 onPress={() => {
@@ -908,7 +908,7 @@ const SurveyQuizScreen = props => {
                 label={'Next'}
                 mode="contained"
                 color={COLORS.primaryColor}
-                labelColor={COLORS.primaryDarkColor}
+                labelColor={COLORS.whiteColor}
                 size="medium"
                 contentStyle={{flexDirection: 'row-reverse'}}
                 icon={<ArrowRightSvg />}

@@ -58,7 +58,7 @@ const SurveyPendingCard = props => {
           </View>
           <ProgressBar
             progress={loginState.currentQuiz / props.length}
-            color={COLORS.greenColor}
+            color={COLORS.redColor}
             style={{
               backgroundColor: COLORS.whiteColor,
               height: 8,

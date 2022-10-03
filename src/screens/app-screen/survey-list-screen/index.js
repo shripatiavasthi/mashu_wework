@@ -97,7 +97,8 @@ const SurveyListScreen = () => {
                 return (
                   <View key={index} style={[STYLE.cardBlankWrap]}>
                     <InfoCard
-                      image={<SurveySvg />}
+                      // image={<SurveySvg />}
+                      image={<Image source={GLOBAL_IMAGES.surveyImage} style={{width: "100%", height: 200, resizeMode: "cover"}}/>}
                       title={item.survey_name}
                       btn={
                         <View style={[STYLE.btnWrap]}>
