@@ -18,7 +18,6 @@ export const NO_INTERNET_STYLE = StyleSheet.create({
     height: '100%',
     top: 0,
     left: 0,
-    height: '50%',
     width: '100%',
     position: 'absolute',
     opacity: 0.9,
@@ -38,7 +37,7 @@ export const NO_INTERNET_STYLE = StyleSheet.create({
   imageWrap: {
     width: 100,
     height: 100,
-    color: '#000',
+    resizeMode: "cover"
   },
   textWrapContainer: {
     justifyContent: 'center',

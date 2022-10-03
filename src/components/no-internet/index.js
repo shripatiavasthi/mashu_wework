@@ -4,7 +4,7 @@ import {
   Text,
   View,
   ScrollView,
-  ImageBackground,
+  Image,
   Dimensions,
 } from 'react-native';
 import {ActivityIndicator} from 'react-native-paper';
@@ -29,7 +29,7 @@ const NoInternet = () => {
     <SafeAreaView style={[NO_INTERNET_STYLE.safeAreaView]}>
       <View style={[NO_INTERNET_STYLE.upperContentWrap]}></View>
       <View style={[NO_INTERNET_STYLE.alertWrap]}>
-        <ImageBackground
+        <Image
           source={GLOBAL_ICON.noInternet}
           style={[NO_INTERNET_STYLE.imageWrap]}
         />

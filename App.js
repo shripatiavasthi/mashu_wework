@@ -48,7 +48,7 @@ import {Loader} from './src/components';
 
 // utils
 import {getData, storeData} from './src/utils/helper/localStorage';
-import USER_HEALTH_API from './src/utils/helper/API/USER_HEALTH_API';
+//import USER_HEALTH_API from './src/utils/helper/API/USER_HEALTH_API';
 import { COLORS } from './src/assets/styles/imports/variables';
 
 // navigation
@@ -111,8 +111,11 @@ const App = () => {
   async function requestUserPermission() {
     const authStatus = await messaging().requestPermission();
     const token = await messaging().getToken();
+    const apnToken = await messaging().getAPNSToken();
     dispatch({type: 'FCM_TOKEN', fcmToken: token});
     console.log('FCM TOKEN ===>', token);
+    console.log('APN TOKEN ===>', apnToken);
+
     const enabled =
       authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
       authStatus === messaging.AuthorizationStatus.PROVISIONAL;
@@ -356,10 +359,10 @@ const App = () => {
   useEffect(() => {
     SplashScreen.hide();
     setAuth(true)
-    Platform.OS === 'android' ? msgHandler() : '';
+    msgHandler()
     checkForAuthToken();
     Platform.OS === 'android' ? androidHealthCheck() : iOSHealthCheck();
-    Platform.OS === 'android' ? requestUserPermission() : '';
+    requestUserPermission();
   }, []);
 
   return (

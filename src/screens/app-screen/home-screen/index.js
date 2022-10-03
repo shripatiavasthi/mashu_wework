@@ -337,7 +337,7 @@ const HomeScreen = () => {
       .catch(err => console.log('Error:', err));
   }, [loginState.isCompleted]);
 
-  const FBnotifyAndroid = () => {
+  const FBnotify = () => {
     messaging().onNotificationOpenedApp(msg => {
       if (msg) {
         navigation.navigate('notify-details-screen', {
@@ -361,7 +361,7 @@ const HomeScreen = () => {
   };
 
   useEffect(() => {
-    Platform.OS === 'android' && FBnotifyAndroid();
+    FBnotify();
 
     function msToTime(duration) {
       var milliseconds = Math.floor((duration % 1000) / 100),
