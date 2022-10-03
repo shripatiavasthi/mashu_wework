@@ -12,7 +12,7 @@ export const initialState = {
   currentSurveyId: null,
   answerId: null,
   lastSubmittedSurvey: null,
-  surveyLength: null,
+  surveyLength: 20,
   cacheDataId: null,
   cacheSListDate: null,
   steps: 0,
