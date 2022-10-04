@@ -47,7 +47,7 @@ const RadioList = props => {
             left={props => (
               <View style={[RADIO_STYLE.listLeftItem]}>
                 <Radio
-                  color={COLORS.greenColor}
+                  color={COLORS.primaryColor}
                   checked={item.isSelected}
                   onChange={() => {
                     handleChange(item.option_value);

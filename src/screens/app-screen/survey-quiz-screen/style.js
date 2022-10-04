@@ -19,9 +19,11 @@ export const STYLE = StyleSheet.create({
     flexDirection: 'row',
     paddingHorizontal: 20,
     paddingVertical: 8,
+    backgroundColor:COLORS.whiteColor,
     justifyContent: 'space-between',
     borderTopColor: COLORS.greyColor,
     borderTopWidth: 1,
+    zIndex:2
   },
   btnContain: {
     width: '48%',

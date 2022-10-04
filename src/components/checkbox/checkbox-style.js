@@ -18,7 +18,7 @@ export const CHECKBOX_STYLE = StyleSheet.create({
     // overflow: "hidden"
   },
   checkBoxWrapActive: {
-    borderColor: COLORS.greenColor,
+    borderColor: COLORS.primaryColor,
   },
   listItemWrap: {
     borderRadius: 6,

@@ -26,7 +26,7 @@ export const STYLE = StyleSheet.create({
     // padding: 8,
   },
   tabItemWrapActive: {
-    borderColor: COLORS.greenColor,
+    borderColor: COLORS.primaryColor,
     // padding: 8,
   },
   labelImage: {

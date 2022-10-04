@@ -47,11 +47,11 @@ const Btn = props => {
   return (
     <Button
       mode={props.mode}
-      color={props.disabled ? COLORS.greyColor : props.color}
+      color={props.disabled ? COLORS.primaryColor : props.color}
       size={props.size}
       theme={{roundness: 26}}
       contentStyle={[
-        {height: heightSize(props.size), opacity: props.disabled ? 0.4 : 1},
+        {height: heightSize(props.size), opacity: props.disabled ? 0.5 : 1},
         props.contentStyle,
         contentSize(props.size),
       ]}
@@ -59,7 +59,7 @@ const Btn = props => {
         STYLE.label,
         {
           fontSize: fontSize(props.size),
-          color: props.labelColor,
+          color: props.disabled ? COLORS.primaryColor : props.labelColor,
         },
         props.lablestyle,
       ]}

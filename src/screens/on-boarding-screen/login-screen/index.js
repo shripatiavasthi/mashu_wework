@@ -213,7 +213,7 @@ const LoginScreen = () => {
                       }
                     />
                     {errors.username && touched.username && errors.username && (
-                      <HelperText type="error" visible={errors.username}>
+                      <HelperText type="error" visible={errors.username} style={{color: COLORS.redColor}}>
                         {errors.username}
                       </HelperText>
                     )}
@@ -260,14 +260,14 @@ const LoginScreen = () => {
                       }
                     />
                     {errors.password && touched.password && errors.password && (
-                      <HelperText type="error" visible={errors.password}>
+                      <HelperText type="error" visible={errors.password} style={{color: COLORS.redColor}}>
                         {errors.password}
                       </HelperText>
                     )}
                   </View>
                   {errorMessage != null && (
                     <HelperText
-                      style={{textAlign: 'center', fontSize: FONT_SIZE_14}}
+                      style={{textAlign: 'center', fontSize: FONT_SIZE_14, color: COLORS.redColor}}
                       type="error"
                       visible={errorMessage}>
                       {errorMessage}
@@ -280,7 +280,7 @@ const LoginScreen = () => {
                       label="Login"
                       mode="contained"
                       color={COLORS.primaryColor}
-                      labelColor={COLORS.primaryDarkColor}
+                      labelColor={COLORS.whiteColor}
                       size="default"
                       // style={}
                       onPress={handleSubmit}

@@ -454,7 +454,7 @@ const HomeScreen = () => {
             label="   RESUME SURVEY   "
             mode="contained"
             color={COLORS.primaryColor}
-            labelColor={COLORS.primaryDarkColor}
+            labelColor={COLORS.whiteColor}
             size="default"
             contentStyle={{flexDirection: 'row-reverse'}}
             icon={<ArrowRightSvg />}
@@ -473,7 +473,7 @@ const HomeScreen = () => {
             label="    START SURVEY    "
             mode="contained"
             color={COLORS.primaryColor}
-            labelColor={COLORS.primaryDarkColor}
+            labelColor={COLORS.whiteColor}
             size="default"
             contentStyle={{flexDirection: 'row-reverse'}}
             icon={<ArrowRightSvg />}

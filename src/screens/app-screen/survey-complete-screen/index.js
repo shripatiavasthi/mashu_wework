@@ -22,7 +22,7 @@ import {FORM_STYLE} from '../../../assets/styles/imports/form-style';
 import THEMES from '../../../assets/styles/themes';
 
 // images
-import ArrowLeftSvg from '../../../assets/images/imports/icons/arrow-left.svg';
+import ArrowLeftSvg from '../../../assets/images/imports/icons/arrow-left-white.svg';
 import SuccessSvg from '../../../assets/images/imports/illustration/success.svg';
 
 // components
@@ -78,7 +78,7 @@ const SurveyCompleteScreen = () => {
               label="Back to the home"
               mode="contained"
               color={COLORS.primaryColor}
-              labelColor={COLORS.primaryDarkColor}
+              labelColor={COLORS.whiteColor}
               size="default"
               icon={<ArrowLeftSvg style={{marginLeft: 20}} />}
               onPress={() => {

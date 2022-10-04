@@ -51,7 +51,7 @@ const CheckboxList = props => {
             left={props => (
               <View style={[CHECKBOX_STYLE.listLeftItem]}>
                 <CheckBox
-                  color={COLORS.greenColor}
+                  color={COLORS.primaryColor}
                   checked={item.isSelected}
                   onChange={() => {
                     handleChange(item.option_value);

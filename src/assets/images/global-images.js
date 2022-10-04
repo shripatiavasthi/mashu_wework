@@ -2,6 +2,7 @@ const GLOBAL_IMAGES = {
   logo: require('../images/imports/logo.png'),
   rangeRail: require('../images/imports/range/range-rail.png'),
   thumb: require('../images/imports/range/thumb.png'),
+  surveyImage: require('../images/imports/stock-image/img-1.png'),
 };
 
 const GLOBAL_ILLUSTRATION = {
