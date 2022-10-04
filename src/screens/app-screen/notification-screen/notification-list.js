@@ -155,7 +155,8 @@ const NotificationListScreen = () => {
                         </Text>
                       }
                       subtitle={
-                        <Paragraph style={[STYLE.notifySubTitle, {marginTop: -12}]}>
+                        <Paragraph
+                          style={[STYLE.notifySubTitle, {marginTop: -12}]}>
                           {/* July 16, 2022. 10:00am */}
                           {moment(item.created_at).format(
                             'MMM D, YYYY. h:mm a',
@@ -165,6 +166,7 @@ const NotificationListScreen = () => {
                       description={
                         <View style={{marginTop: -26}}>
                           <RenderHTML
+                            tagsStyles={{p: {color: COLORS.blackColor}}}
                             contentWidth={width}
                             defaultTextProps={{numberOfLines: 3}}
                             source={{

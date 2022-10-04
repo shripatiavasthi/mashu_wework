@@ -146,6 +146,7 @@ const NotificationDetailsScreen = props => {
                 description={
                   <View style={{marginTop: -8}}>
                     <RenderHTML
+                      tagsStyles={{p: {color: COLORS.blackColor}}}
                       contentWidth={width}
                       defaultTextProps={{numberOfLines: 3}}
                       source={{
