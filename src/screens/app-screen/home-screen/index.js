@@ -8,6 +8,7 @@ import {
   StatusBar,
   useWindowDimensions,
   Platform,
+  TouchableOpacity,
 } from 'react-native';
 import {Svg, Image as ImageSvg, SvgUri} from 'react-native-svg';
 import {TextInput, Button, IconButton} from 'react-native-paper';
@@ -73,6 +74,8 @@ const HomeScreen = () => {
         loginState.authToken,
       );
       let data = res.data;
+
+      console.log('LSS:', data);
       if (data.status === 'success') {
         dispatch({
           type: 'LAST_SUBMITTED_SURVEY',
@@ -209,7 +212,9 @@ const HomeScreen = () => {
 
   useEffect(() => {
     fetchDate();
+  }, [loginState.isCompleted]);
 
+  useEffect(() => {
     // storeData('@surveyJSON', SURVEY_QUIZ).then(res => console.log('DATA SET'));
     getData('@currentSurveyId')
       .then(res => {
@@ -335,7 +340,7 @@ const HomeScreen = () => {
         }
       })
       .catch(err => console.log('Error:', err));
-  }, [loginState.isCompleted]);
+  }, []);
 
   const FBnotify = () => {
     messaging().onNotificationOpenedApp(msg => {
@@ -427,24 +432,34 @@ const HomeScreen = () => {
           )}
         </View>
         <View style={[GLOBAL_STYLE.container]}>
-          {loginState.inProgress === false ? (
-            <React.Fragment>
-              {loginState.isCompleted && (
-                <View style={[STYLE.surveyWrap]}>
-                  <SurveyStatusCard date={loginState.lastSubmittedSurvey} />
-                </View>
-              )}
-            </React.Fragment>
-          ) : (
+          {loginState.inProgress && (
             <View style={[STYLE.surveyWrap]}>
               {(date || loginState.resumeSurveyDate) && (
-                <SurveyPendingCard
-                  date={date != null ? date : loginState.resumeSurveyDate}
-                  length={loginState.surveyLength}
-                />
+                <TouchableOpacity
+                  activeOpacity={0.5}
+                  onPress={() => {
+                    console.log(
+                      loginState.currentQuiz,
+                      loginState.currentSurveyId,
+                    );
+                    NavigationService.navigate('survey-quiz-screen', {
+                      currentQuiz: loginState.currentQuiz,
+                      surveyId: loginState.currentSurveyId,
+                    });
+                  }}>
+                  <SurveyPendingCard
+                    date={date != null ? date : loginState.resumeSurveyDate}
+                    length={loginState.surveyLength}
+                  />
+                </TouchableOpacity>
               )}
             </View>
           )}
+          <View style={[STYLE.surveyWrap]}>
+            {loginState.lastSubmittedSurvey != null && (
+              <SurveyStatusCard date={loginState.lastSubmittedSurvey} />
+            )}
+          </View>
         </View>
         <View style={{height: 100}}></View>
       </ScrollView>

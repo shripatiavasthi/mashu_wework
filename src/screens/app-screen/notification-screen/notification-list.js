@@ -66,7 +66,7 @@ const NotificationListScreen = () => {
       console.log(data);
       if (data.status === 'success') {
         console.log(data?.list);
-        setNotificationList(data?.list);
+        setNotificationList(data?.list.reverse());
         setIsLoading(false);
         console.log('refresh end');
         setRefreshing(false);

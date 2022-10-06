@@ -90,8 +90,13 @@ const SurveyQuizScreen = props => {
 
   const [quizModal, setQuizModal] = useState(false);
 
+  const [surveyModal, setSurveyModal] = useState(false);
+
   const fetchQuestions = async surveyId => {
-    const res = await SURVEY_QUESTION_API.SURVEY_QUESTION(surveyId, loginState.authToken);
+    const res = await SURVEY_QUESTION_API.SURVEY_QUESTION(
+      surveyId,
+      loginState.authToken,
+    );
 
     if (res != null) {
       // console.log(res.data);
@@ -266,14 +271,16 @@ const SurveyQuizScreen = props => {
       } else setQuizModal(true);
     }
     if (surveyQuizList.length - 1 == currentQuiz) {
-      dispatch({type: 'SURVEY_COMPLETE_STATUS', isCompleted: true});
-      postAnswerDB();
-      storeSurveyList();
-      removeData('@currentSurveyJSON');
-      removeData('@cacheDataId');
-      removeData('@cacheSurveyListDate');
-      removeData('@currentSurveyId');
-      NavigationService.navigate('survey-complete-screen');
+      setSurveyModal(true);
+
+      // dispatch({type: 'SURVEY_COMPLETE_STATUS', isCompleted: true});
+      // postAnswerDB();
+      // storeSurveyList();
+      // removeData('@currentSurveyJSON');
+      // removeData('@cacheDataId');
+      // removeData('@cacheSurveyListDate');
+      // removeData('@currentSurveyId');
+      // NavigationService.navigate('survey-complete-screen');
     } else {
       postAnswerDB();
       storeSurveyList();
@@ -743,7 +750,10 @@ const SurveyQuizScreen = props => {
                               }}
                             />
                             {errors.text && touched.text && errors.text && (
-                              <HelperText type="error" visible={errors.text} style={{color: COLORS.redColor}}>
+                              <HelperText
+                                type="error"
+                                visible={errors.text}
+                                style={{color: COLORS.redColor}}>
                                 {errors.text}
                               </HelperText>
                             )}
@@ -849,7 +859,7 @@ const SurveyQuizScreen = props => {
                 }}>
                 <View
                   style={{
-                    backgroundColor: COLORS.primaryColor,
+                    backgroundColor: COLORS.redColor,
                     // position: "absolute",
                     top: `${Number(scrollPerc || 0).toFixed(0)}%`,
                     height: `${scrollElementHeightPercent}%`,
@@ -866,7 +876,7 @@ const SurveyQuizScreen = props => {
           )}
           {showScrollIndicator && showScrollDownBtn && (
             <View style={[GLOBAL_STYLE.scrollDownBtnWrap]}>
-              <ScrollDownIndicator trigger={scrollDownIndicatorStatus} />
+              {/* <ScrollDownIndicator trigger={scrollDownIndicatorStatus} /> */}
             </View>
           )}
           {/* {
@@ -954,6 +964,30 @@ const SurveyQuizScreen = props => {
             setQuizModal(false);
           }
           // NavigationService.navigate('home-screen');
+        }}
+      />
+      <SessionModal
+        isModalOpen={surveyModal}
+        isModalClose={val => {
+          setSurveyModal(val);
+        }}
+        title="Are you sure you want to submit the survey?"
+        btnLeftLabel="No"
+        btnRightLabel="Yes"
+        isSingleBtn={false}
+        btnLeftOnPress={() => {
+          setSurveyModal(false);
+        }}
+        btnRightOnPress={() => {
+          setSurveyModal(false);
+          dispatch({type: 'SURVEY_COMPLETE_STATUS', isCompleted: true});
+          postAnswerDB();
+          storeSurveyList();
+          removeData('@currentSurveyJSON');
+          removeData('@cacheDataId');
+          removeData('@cacheSurveyListDate');
+          removeData('@currentSurveyId');
+          NavigationService.navigate('survey-complete-screen');
         }}
       />
     </SafeAreaView>

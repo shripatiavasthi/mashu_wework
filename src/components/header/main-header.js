@@ -34,6 +34,7 @@ import NavigationService from '../../navigation/navigation-service';
 // redux
 import {AuthContext} from '../../redux/store';
 import {removeData, storeData} from '../../utils/helper/localStorage';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const MainHeader = props => {
   const navigation = useNavigation();
@@ -68,7 +69,17 @@ const MainHeader = props => {
       username: null,
       authToken: null,
     });
+    const clearAll = async () => {
+      try {
+        await AsyncStorage.clear();
+      } catch (e) {
+        // clear error
+      }
 
+      console.log('Done.');
+    };
+
+    clearAll();
     removeData('@authToken')
       .then(res =>
         console.log('AuthToken removed from local-storage. Please re-login'),
