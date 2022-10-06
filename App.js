@@ -35,7 +35,6 @@ import messaging from '@react-native-firebase/messaging';
 // splash screen
 import SplashScreen from 'react-native-splash-screen';
 
-
 // import AppNavigator from './src/navigation/index';
 import AppStack from './src/navigation/app-navigation';
 import RootStack from './src/navigation/root-navigation';
@@ -49,7 +48,7 @@ import {Loader} from './src/components';
 // utils
 import {getData, storeData} from './src/utils/helper/localStorage';
 //import USER_HEALTH_API from './src/utils/helper/API/USER_HEALTH_API';
-import { COLORS } from './src/assets/styles/imports/variables';
+import {COLORS} from './src/assets/styles/imports/variables';
 
 // navigation
 
@@ -175,7 +174,7 @@ const App = () => {
           let parseEndDateResult = Date.parse(endDateResult);
           let parseStartDateResult = Date.parse(startDateResult);
 
-          console.log('Hie',parseEndDateResult > Date.parse(midnight));
+          console.log('Hie', parseEndDateResult > Date.parse(midnight));
           if (parseEndDateResult > Date.parse(midnight)) {
             console.log('in 0');
             if (parseStartDateResult > Date.parse(midnight)) {
@@ -195,8 +194,8 @@ const App = () => {
                 Date.parse(`${res[i + 1].endDate.slice(0, -5)}Z`) -
                 parseStartDateResult;
             }
-          } else{
-            console.log('no data found.')
+          } else {
+            console.log('no data found.');
           }
         }
 
@@ -343,13 +342,12 @@ const App = () => {
       const data = await getData('@authToken');
       const user = await getData('@username');
       if (data != null && user != null) {
-
-        setAuth(false)
+        setAuth(false);
         console.log('AUTH & USERNAME', user, data);
 
         dispatch({type: 'LOGIN', username: user, authToken: data});
       } else {
-        setAuth(false)
+        setAuth(false);
       }
     } catch (error) {
       console.log('Error: ', error);
@@ -358,8 +356,8 @@ const App = () => {
 
   useEffect(() => {
     SplashScreen.hide();
-    setAuth(true)
-    msgHandler()
+    setAuth(true);
+    msgHandler();
     checkForAuthToken();
     Platform.OS === 'android' ? androidHealthCheck() : iOSHealthCheck();
     requestUserPermission();
@@ -374,12 +372,10 @@ const App = () => {
 
             auth ? (
               <Loader bgColor={COLORS.primaryColor} />
+            ) : loginState.username != null && loginState.authToken != null ? (
+              <AppStack />
             ) : (
-              loginState.username != null && loginState.authToken != null ? (
-                <AppStack />
-              ) : (
-                <RootStack />
-              )
+              <RootStack />
             )
           }
           {!isNetConnected && <NoInternet />}
