@@ -78,11 +78,18 @@ const HomeScreen = () => {
 
       console.log('LSS:', data);
       if (data.status === 'success') {
-        dispatch({
-          type: 'LAST_SUBMITTED_SURVEY',
-          lastSubmittedSurvey: data.date,
-        });
-        storeData('@lastSubmittedSurveyDate', data.date);
+        if (data.date != null) {
+          dispatch({
+            type: 'LAST_SUBMITTED_SURVEY',
+            lastSubmittedSurvey: data.date,
+          });
+          storeData('@lastSubmittedSurveyDate', data.date);
+        } else {
+          dispatch({
+            type: 'LAST_SUBMITTED_SURVEY',
+            lastSubmittedSurvey: null,
+          });
+        }
       } else {
         dispatch({
           type: 'LAST_SUBMITTED_SURVEY',
