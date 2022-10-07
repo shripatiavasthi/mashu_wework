@@ -78,10 +78,12 @@ const getPendingSurveyAPI = (username, authToken) =>
     // data: JSON.stringify(data),
   });
 
-const getLastSubmittedSurveyAPI = authToken =>
+const getLastSubmittedSurveyAPI = (username, authToken) =>
   axios({
     method: 'get',
-    url: `${URL['BASE_URL_' + ENVIRONMENT]}/ans/latestSurvey`,
+    url: `${
+      URL['BASE_URL_' + ENVIRONMENT]
+    }/ans/latestSurvey?username=${username}`,
     headers: {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${authToken}`,

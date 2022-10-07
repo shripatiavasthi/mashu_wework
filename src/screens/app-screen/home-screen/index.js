@@ -71,6 +71,7 @@ const HomeScreen = () => {
   const fetchDate = async () => {
     try {
       const res = await ANSWER_API.GET_LAST_SUBMITTED_SURVEY(
+        loginState.username,
         loginState.authToken,
       );
       let data = res.data;
