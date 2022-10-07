@@ -635,11 +635,13 @@ const SurveyQuizScreen = props => {
                         selectedDate={(val, dateString) => {
                           console.log(
                             val,
-                            dateString,
+                            dateString.timestamp,
                             'selected calendar props',
                           );
                           let newQuizList = [...surveyQuizList];
-                          newQuizList[currentQuiz].answer = val;
+                          newQuizList[currentQuiz].answer = moment(
+                            dateString.timestamp,
+                          ).format('MM-DD-YYYY');
                           setSurveyQuizList(newQuizList);
                           setAnswer(dateString.timestamp);
                         }}
