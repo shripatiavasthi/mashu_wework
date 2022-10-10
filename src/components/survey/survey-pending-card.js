@@ -30,7 +30,12 @@ const SurveyPendingCard = props => {
   const {loginState} = useContext(AuthContext);
 
   useEffect(() => {
-    console.log(props);
+    console.log(
+      'DATE & LENGTH',
+      props,
+      loginState.currentQuiz,
+      loginState.currentQuiz / props.length,
+    );
   }, [props]);
 
   return (

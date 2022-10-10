@@ -170,9 +170,13 @@ const HomeScreen = () => {
           console.log('Pending survey found. Resuming survey....');
           console.log(
             'DATE TAKEN FROM PENDING SURVEY FOR CACHE DATE',
+            data,
             data.list[0].created_at,
           );
           setDate(data.list[0].created_at);
+
+          dispatch({type: 'CURRENT_QUIZ', currentQuiz: data.currentQuiz});
+          storeData('@currentQuiz', data.currentQuiz);
 
           // Setting survey status to pending
           dispatch({type: 'SURVEY_STATUS', inProgress: true});
@@ -188,25 +192,28 @@ const HomeScreen = () => {
           dispatch({type: 'ANSWER_ID', answerId: ansId});
           storeData('@answerId', ansId);
 
-          const obj = data.list[0];
+          // const obj = data.list[0];
 
-          const keyList = Object.keys(obj);
+          // const keyList = Object.keys(obj);
 
-          console.log('*** KEYLIST ***', keyList);
+          // console.log('*** KEYLIST ***', keyList);
 
-          let count = 0;
-          for (let index = 0; index < keyList.length; index++) {
-            if (keyList.includes(`ans_code_${index}`)) {
-              count = count + 1;
-            }
-          }
+          // let count = 0;
+          // for (let index = 0; index < keyList.length; index++) {
+          //   if (keyList.includes(`ans_code_${index}`)) {
+          //     count = count + 1;
+          //   }
+          // }
 
-          console.log('COUNT', count);
-          dispatch({type: 'CURRENT_QUIZ', currentQuiz: count});
-          const response = await SURVEY_QUESTION_API.SURVEY_QUESTION(surveyId);
+          // console.log('COUNT', count);
+          // dispatch({type: 'CURRENT_QUIZ', currentQuiz: count});
+          const response = await SURVEY_QUESTION_API.SURVEY_QUESTION(
+            surveyId,
+            loginState.authToken,
+          );
           const _data = response.data;
 
-          console.log(_data);
+          console.log('SURVEY_QUESTION_API.SURVEY_QUESTION', _data);
 
           if (_data.status === 'success') {
             dispatch({type: 'SURVEY_LENGTH', surveyLength: _data.list.length});

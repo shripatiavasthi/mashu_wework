@@ -165,6 +165,9 @@ const SurveyQuizScreen = props => {
 
         if (_data.status === 'success') {
           setSurveyQuizList(_data.list);
+          dispatch({type: 'SURVEY_LENGTH', surveyLength: _data.list.length});
+          storeData('@surveyLength', _data.list.length);
+          console.log('CachedDataListLength: ', _data.list.length);
           setCurrentQuiz(quiz);
           setLoading(false);
           dispatch({type: 'CACHE_DATA_ID', cacheDataId: _data.dataId});
@@ -204,6 +207,7 @@ const SurveyQuizScreen = props => {
         dataId: loginState.cacheDataId,
         list: surveyQuizList,
         date: Date.now(),
+        currentQuiz: loginState.currentQuiz,
       };
       console.log(data);
       const res = await CACHE_DATA_API.UPDATE_DATA(data, loginState.authToken);
@@ -215,6 +219,7 @@ const SurveyQuizScreen = props => {
         surveyId: loginState.currentSurveyId,
         username: loginState.username,
         date: Date.now(),
+        currentQuiz: loginState.currentQuiz,
       };
       const res = await CACHE_DATA_API.POST_DATA(data, loginState.authToken);
 
@@ -854,7 +859,7 @@ const SurveyQuizScreen = props => {
                 style={{
                   height: '100%',
                   backgroundColor: COLORS.lightGreyColor,
-                  width: 6,
+                  width: 8,
                   position: 'absolute',
                   top: 0,
                   right: 0,
@@ -937,7 +942,7 @@ const SurveyQuizScreen = props => {
         isModalClose={val => {
           setQuizModal(val);
         }}
-        title={'Following value is still low.'}
+        title={'Oops! It looks like you have not answered these questions...'}
         description={
           <React.Fragment>
             <View style={[STYLE.modalDescriptionWrap]}>

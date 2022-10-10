@@ -8,21 +8,21 @@ import {
   FONT_SIZE_14,
   FONT_SIZE_16,
   FONT_SIZE_18,
-  FONT_SIZE_30
+  FONT_SIZE_30,
 } from '../../assets/styles/imports/typography';
 
 export const STYLE = StyleSheet.create({
   flatCardWrap: {
     backgroundColor: COLORS.whiteColor,
     borderTopColor: COLORS.borderColor,
-    borderTopWidth: 1
+    borderTopWidth: 1,
   },
   flatCardHeaderWrap: {
     paddingHorizontal: 20,
     paddingVertical: 20,
   },
   flatCardContentWrap: {
-    paddingHorizontal: 20
+    paddingHorizontal: 20,
   },
   flatCardShadow: {
     shadowColor: COLORS.borderColor,
@@ -44,7 +44,7 @@ export const STYLE = StyleSheet.create({
     marginBottom: 15,
   },
   cardImgWrap: {
-    width: "100%"
+    width: '100%',
   },
   shadowColor: {
     backgroundColor: COLORS.whiteColor,
@@ -62,11 +62,11 @@ export const STYLE = StyleSheet.create({
     // paddingVertical: 8,
   },
   cardContentCenterWrap: {
-    alignItems: "center"
+    alignItems: 'center',
   },
   cardFooterEndWrap: {
     marginTop: 8,
-    alignItems: "flex-end"
+    alignItems: 'flex-end',
   },
   overline: {
     fontSize: FONT_SIZE_12,
@@ -75,13 +75,11 @@ export const STYLE = StyleSheet.create({
     lineHeight: FONT_SIZE_18,
     letterSpacing: 0.1,
   },
-  cardCloseBtn: {
-    
-  },
+  cardCloseBtn: {},
   titleWrap: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "flex-start"
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
   },
 
   // notification card
@@ -110,7 +108,7 @@ export const STYLE = StyleSheet.create({
   infoTitle: {
     fontSize: FONT_SIZE_30,
     color: COLORS.blackColor,
-    fontWeight: "800",
-    fontFamily: FONT_REGULAR
-  }
+    fontWeight: '800',
+    fontFamily: FONT_REGULAR,
+  },
 });
