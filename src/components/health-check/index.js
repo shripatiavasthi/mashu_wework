@@ -7,7 +7,7 @@ import {
   SafeAreaView,
 } from 'react-native';
 import {SvgUri} from 'react-native-svg';
-import moment from 'moment/moment';
+import moment from 'moment-timezone';
 
 import {IconButton, Text, Caption} from 'react-native-paper';
 
@@ -34,7 +34,10 @@ const HealthCheckStep = props => {
         <View style={[STYLE.listDescriptionWrap]}>
           <Text style={[STYLE.title]}>STEPS</Text>
           <Text style={[STYLE.overline]}>
-            {moment(new Date()).format('MMM D, YYYY | h:mm a')}
+            {/* {moment(new Date()).format('MMM D, YYYY | h:mm a')} */}
+            {moment
+              .tz(new Date(), 'US/Mountain')
+              .format('MMM D, YYYY | h:mm a')}
           </Text>
         </View>
         <View style={[STYLE.listDescriptionWrap]}>
@@ -44,7 +47,7 @@ const HealthCheckStep = props => {
             </Text>
             <Text style={[STYLE.subTitleReg, {marginBottom: -6}]}>Steps</Text>
           </View>
-          <Text style={[STYLE.overline, STYLE.textRight]}>7000 Steps</Text>
+          {/* <Text style={[STYLE.overline, STYLE.textRight]}>7000 Steps</Text> */}
         </View>
       </View>
     </View>
@@ -63,7 +66,10 @@ const HealthCheckSleep = props => {
         <View style={[STYLE.listDescriptionWrap]}>
           <Text style={[STYLE.title]}>SLEEP</Text>
           <Text style={[STYLE.overline]}>
-            {moment(new Date()).format('MMM D, YYYY | h:mm a')}
+            {/* {moment(new Date()).format('MMM D, YYYY | h:mm a')} */}
+            {moment
+              .tz(new Date(), 'US/Mountain')
+              .format('MMM D, YYYY | h:mm a')}
           </Text>
         </View>
         <View style={[STYLE.listDescriptionWrap]}>

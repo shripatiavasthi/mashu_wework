@@ -359,8 +359,16 @@ const App = () => {
     setAuth(true);
     msgHandler();
     checkForAuthToken();
-    Platform.OS === 'android' ? androidHealthCheck() : iOSHealthCheck();
+    // Platform.OS === 'android' ? androidHealthCheck() : iOSHealthCheck();
     requestUserPermission();
+    getData('@healthPermissions')
+      .then(res => {
+        if (res == null) {
+          res = false;
+        }
+        dispatch({type: 'HEALTH_CHECK_PERMISSIONS', permissions: res});
+      })
+      .catch(err => console.log('Error: ', err));
   }, []);
 
   return (

@@ -25,7 +25,7 @@ const InfoCard = props => {
       </View>
       {
         props.btn != null && (
-          <View style={[STYLE.cardFooterEndWrap]}>
+          <View style={[STYLE.cardFooterEndWrap, STYLE.infoFooterEndWrap]}>
             {props.btn}
           </View>
         )

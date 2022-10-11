@@ -12,7 +12,7 @@ import {
 import {Svg, Image as ImageSvg, SvgUri} from 'react-native-svg';
 import {TextInput, Button, IconButton, Paragraph} from 'react-native-paper';
 import RenderHTML from 'react-native-render-html';
-import moment from 'moment';
+import moment from 'moment-timezone';
 
 // splash screen
 // import SplashScreen from 'react-native-splash-screen';
@@ -158,9 +158,12 @@ const NotificationListScreen = () => {
                         <Paragraph
                           style={[STYLE.notifySubTitle, {marginTop: -12}]}>
                           {/* July 16, 2022. 10:00am */}
-                          {moment(item.created_at).format(
+                          {/* {moment(item.created_at).format(
                             'MMM D, YYYY. h:mm a',
-                          )}
+                          )} */}
+                          {moment
+                            .tz(item.created_at, 'US/Mountain')
+                            .format('MMM D, YYYY. h:mm a')}
                         </Paragraph>
                       }
                       description={
@@ -181,7 +184,7 @@ const NotificationListScreen = () => {
               })
             ) : (
               <View style={[STYLE.noNotificationContainer]}>
-                <Text style={[STYLE.title]}>No Notifications.</Text>
+                <Text style={[STYLE.notifySubTitle]}>No Notifications.</Text>
               </View>
             )}
           </View>

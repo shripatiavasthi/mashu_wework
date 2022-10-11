@@ -94,7 +94,7 @@ export const STYLE = StyleSheet.create({
   modalDescription: {
     fontSize: FONT_SIZE_14,
     color: COLORS.textColor,
-    fontWeight: '800',
+    fontWeight: '600',
     textAlign: 'left',
   },
   modalDescriptionWrap: {

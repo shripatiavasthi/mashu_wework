@@ -8,13 +8,21 @@ import {
 } from '../../assets/styles/imports/typography';
 
 const width = Dimensions.get('window').width;
+const height = Dimensions.get('window').height;
 
 export const STYLE = StyleSheet.create({
+  scrollWrap: {
+    flex: 1,
+    height: height,
+    backgroundColor: 'rgba(0,0,0,0.4)',
+    // backgroundColor: "red"
+  },
   modalContainer: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.4)',
+    // backgroundColor: 'rgba(0,0,0,0.4)',
     justifyContent: 'flex-start',
     paddingTop: 100,
+    // height: height
   },
   modalView: {
     backgroundColor: COLORS.whiteColor,
@@ -23,6 +31,7 @@ export const STYLE = StyleSheet.create({
     marginLeft: 'auto',
     marginRight: 'auto',
     padding: 20,
+    marginBottom: 60
   },
   modalCloseWrap: {
     alignItems: 'flex-end',

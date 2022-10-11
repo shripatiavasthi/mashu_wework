@@ -7,7 +7,7 @@ import {
   SafeAreaView,
 } from 'react-native';
 import {SvgUri} from 'react-native-svg';
-import moment from 'moment';
+import moment from 'moment-timezone';
 import {Text, ProgressBar} from 'react-native-paper';
 
 // styles
@@ -30,7 +30,12 @@ const SurveyPendingCard = props => {
   const {loginState} = useContext(AuthContext);
 
   useEffect(() => {
-    console.log(props);
+    console.log(
+      'DATE & LENGTH',
+      props,
+      loginState.currentQuiz,
+      loginState.currentQuiz / props.length,
+    );
   }, [props]);
 
   return (
@@ -42,7 +47,10 @@ const SurveyPendingCard = props => {
         <View style={[STYLE.titleWrap]}>
           <Text style={[STYLE.title]}>Workforce survey</Text>
           <Text style={[STYLE.subTitle]}>
-            {moment(props.date).format('MMM D, YYYY | h:mm a')}
+            {/* {moment(props.date).format('MMM D, YYYY | h:mm a')} */}
+            {moment
+              .tz(props.date, 'US/Mountain')
+              .format('MMM D, YYYY | h:mm a')}
           </Text>
         </View>
       </View>

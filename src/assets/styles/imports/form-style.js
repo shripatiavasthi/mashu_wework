@@ -26,5 +26,8 @@ export const FORM_STYLE = StyleSheet.create({
     backgroundColor: COLORS.whiteColor,
     color: COLORS.blackColor,
     borderRadius: 16,
+  },
+  footerBtnWrap: {
+    padding: 16
   }
 });

@@ -5,7 +5,7 @@ export const initialState = {
   username: null,
   authToken: null,
   fcmToken: null,
-  permissions: true,
+  permissions: false,
   inProgress: false,
   isCompleted: false,
   currentQuiz: 0,

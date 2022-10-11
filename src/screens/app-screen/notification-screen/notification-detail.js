@@ -8,7 +8,7 @@ import {
 } from 'react-native';
 import {Paragraph, IconButton} from 'react-native-paper';
 import RenderHTML from 'react-native-render-html';
-import moment from 'moment';
+import moment from 'moment-timezone';
 
 // splash screen
 // import SplashScreen from 'react-native-splash-screen';
@@ -138,9 +138,12 @@ const NotificationDetailsScreen = props => {
                 subtitle={
                   <Paragraph style={[STYLE.notifySubTitle]}>
                     {/* July 16, 2022. 10:00am */}
-                    {moment(notification.created_at).format(
+                    {/* {moment(notification.created_at).format(
                       'MMM D, YYYY. h:mm a',
-                    )}
+                    )} */}
+                    {moment
+                      .tz(notification.created_at, 'US/Mountain')
+                      .format('MMM D, YYYY. h:mm a')}
                   </Paragraph>
                 }
                 description={

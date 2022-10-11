@@ -12,9 +12,14 @@ import {
 } from 'react-native';
 import {Svg, Image as ImageSvg, SvgUri} from 'react-native-svg';
 import {TextInput, Button, IconButton} from 'react-native-paper';
-import moment from 'moment/moment';
+import moment from 'moment-timezone';
 import RenderHTML from 'react-native-render-html';
 import messaging from '@react-native-firebase/messaging';
+import GoogleFit, {Scopes} from 'react-native-google-fit';
+import AppleHealthKit, {
+  HealthValue,
+  HealthKitPermissions,
+} from 'react-native-health';
 
 // splash screen
 // import SplashScreen from 'react-native-splash-screen';
@@ -35,6 +40,8 @@ import {
   HealthCheckSleep,
   SurveyPendingCard,
   SurveyStatusCard,
+  SessionModal,
+  Loader,
 } from '../../../components/index';
 
 // navigation
@@ -66,6 +73,274 @@ const HomeScreen = () => {
   const [date, setDate] = useState(null);
   const [hours, setHours] = useState(0);
   const [minutes, setMinutes] = useState(0);
+
+  const [isLoading, setIsLoading] = useState(true);
+
+  const [healthModal, setHealthModal] = useState(false);
+
+  function msToTime(duration) {
+    var milliseconds = Math.floor((duration % 1000) / 100),
+      second = Math.floor((duration / 1000) % 60),
+      minute = Math.floor((duration / (1000 * 60)) % 60),
+      hour = Math.floor((duration / (1000 * 60 * 60)) % 24);
+
+    hour = hour < 10 ? '0' + hour : hour;
+    minute = minute < 10 ? '0' + minute : minute;
+    second = second < 10 ? '0' + second : second;
+
+    setHours(hour);
+    setMinutes(minute);
+  }
+
+  const iOSHealthCheck = () => {
+    const permissions = {
+      permissions: {
+        read: [
+          AppleHealthKit.Constants.Permissions.StepCount,
+          AppleHealthKit.Constants.Permissions.SleepAnalysis,
+        ],
+      },
+    };
+    AppleHealthKit.initHealthKit(permissions, error => {
+      /* Called after we receive a response from the system */
+      console.log('Success!');
+
+      if (error) {
+        console.log(error);
+        dispatch({
+          type: 'HEALTH_CHECK_PERMISSIONS',
+          permissions: false,
+        });
+        storeData('@healthPermissions', false);
+        console.log('[ERROR] Cannot grant permissions!');
+      }
+
+      var today = new Date();
+      var lastWeekDate = new Date(
+        today.getFullYear(),
+        today.getMonth(),
+        today.getDate() - 1,
+      );
+      const options = {
+        startDate: lastWeekDate.toISOString(),
+        endDate: today.toISOString(),
+        period: 140,
+        limit: 10,
+      };
+      AppleHealthKit.getDailyStepCountSamples(options, (err, results) => {
+        if (err) {
+          dispatch({
+            type: 'HEALTH_CHECK_PERMISSIONS',
+            permissions: false,
+          });
+          storeData('@healthPermissions', false);
+
+          return;
+        }
+
+        console.log(results);
+
+        for (let index = 0; index < results.length; index++) {
+          let data = results[0];
+          console.log('Total yesterdays steps: ', data.value);
+          dispatch({
+            type: 'SET_STEPS_COUNT',
+            steps: data.value,
+          });
+          
+        }
+      });
+      
+      AppleHealthKit.getSleepSamples(options, (err, res) => {
+        console.log('RUNNING SLEEP FUNCTION');
+        if (err) {
+          dispatch({
+            type: 'HEALTH_CHECK_PERMISSIONS',
+            permissions: false,
+          });
+          storeData('@healthPermissions', false);
+          return;
+        }
+        console.log('SLEEP DATA: ', res);
+        var midnight = new Date();
+        midnight.setHours(0, 0, 0, 0);
+        var sleepTotal = 0;
+        for (var i = 0; i < res.length; i++) {
+          let endDateResult = `${res[i].endDate.slice(0, -5)}Z`;
+          let startDateResult = `${res[i].startDate.slice(0, -5)}Z`;
+          let parseEndDateResult = Date.parse(endDateResult);
+          let parseStartDateResult = Date.parse(startDateResult);
+
+          console.log('Hie', parseEndDateResult > Date.parse(midnight));
+          if (parseEndDateResult > Date.parse(midnight)) {
+            console.log('in 0');
+            if (parseStartDateResult > Date.parse(midnight)) {
+              sleepTotal += parseEndDateResult - parseStartDateResult;
+              console.log('in 1');
+            } else {
+              sleepTotal += parseEndDateResult - Date.parse(midnight);
+              console.log('in 2');
+            }
+            if (
+              i + 1 < res.length &&
+              parseStartDateResult <
+                Date.parse(`${res[i + 1].endDate.slice(0, -5)}Z`)
+            ) {
+              console.log('in 3');
+              sleepTotal -=
+                Date.parse(`${res[i + 1].endDate.slice(0, -5)}Z`) -
+                parseStartDateResult;
+            }
+          } else {
+            console.log('no data found.');
+          }
+        }
+
+        //setSleep(Math.round((sleepTotal / (1000 * 60 * 60)) * 100) / 100);
+        console.log('sleepTotal', sleepTotal);
+
+        msToTime(sleepTotal);
+
+        dispatch({type: 'SET_SLEEP_COUNT', sleep: sleepTotal});
+        dispatch({
+            type: 'HEALTH_CHECK_PERMISSIONS',
+            permissions: true,
+          });
+          storeData('@healthPermissions', true);
+        setIsLoading(false);
+      });
+
+    });
+  };
+
+  const androidHealthCheck = () => {
+    const options = {
+      scopes: [Scopes.FITNESS_ACTIVITY_READ, Scopes.FITNESS_SLEEP_READ],
+    };
+    GoogleFit.authorize(options)
+      .then(authResult => {
+        if (authResult.success) {
+          // dispatch('AUTH_SUCCESS');
+          console.log('Auth Success');
+          dispatch({type: 'HEALTH_CHECK_PERMISSIONS', permissions: true});
+          storeData('@healthPermissions', true);
+
+          var today = new Date();
+          var lastWeekDate = new Date(
+            today.getFullYear(),
+            today.getMonth(),
+            today.getDate() - 7,
+          );
+          const opt = {
+            startDate: lastWeekDate.toISOString(), // required ISO8601Timestamp
+            endDate: today.toISOString(), // required ISO8601Timestamp
+            bucketUnit: 'DAY', // optional - default "DAY". Valid values: "NANOSECOND" | "MICROSECOND" | "MILLISECOND" | "SECOND" | "MINUTE" | "HOUR" | "DAY"
+            bucketInterval: 1, // optional - default 1.
+          };
+          let fetchStepsData = async opt => {
+            // const res = await GoogleFit.getDailySteps(opt);
+            // console.log('RESPONSE', res);
+            const res = await GoogleFit.getDailyStepCountSamples(opt);
+            if (res.length !== 0) {
+              for (var i = 0; i < res.length; i++) {
+                if (
+                  res[i].source === 'com.google.android.gms:estimated_steps'
+                ) {
+                  let data = res[i].steps.reverse();
+
+                  console.log('Daily Steps: ', data[0].value);
+                  dispatch({type: 'SET_STEPS_COUNT', steps: data[0]?.value});
+                  console.log('Done setting steps in redux');
+                  // setdailySteps(data[0].value);
+                }
+              }
+            } else {
+              console.log('Not Found');
+            }
+          };
+          // call fetchSteps
+          fetchStepsData(opt);
+
+          let fetchSleepData = async opt => {
+            var midnight = new Date();
+            midnight.setHours(0, 0, 0, 0);
+            let sleepTotal = 0;
+            const res = await GoogleFit.getSleepSamples(opt);
+            console.log(res);
+            // res.length > 0
+            //   ? console.log('RAW SLEEP DATA 💤 :', res)
+            //   : console.log('NO SLEEP DATA ☹️');
+            console.log(res);
+
+            for (var i = 0; i < res.length; i++) {
+              console.log(new Date(res[i].endDate) > Date.parse(midnight));
+              if (new Date(res[i].endDate) > Date.parse(midnight)) {
+                if (new Date(res[i].startDate) > Date.parse(midnight)) {
+                  sleepTotal +=
+                    Date.parse(res[i].endDate) - Date.parse(res[i].startDate);
+                } else {
+                  sleepTotal +=
+                    Date.parse(res[i].endDate) - Date.parse(midnight);
+                }
+                if (
+                  i + 1 < res.length &&
+                  Date.parse(res[i].startDate) < Date.parse(res[i + 1].endDate)
+                ) {
+                  sleepTotal -=
+                    Date.parse(res[i + 1].endDate) -
+                    Date.parse(res[i].startDate);
+                }
+              }
+            }
+
+            console.log(
+              Math.round((sleepTotal / (1000 * 60 * 60)) * 100) / 100,
+              'SLEEP TOTAL',
+            );
+
+            let sleepCount =
+              Math.round((sleepTotal / (1000 * 60 * 60)) * 100) / 100;
+
+            msToTime(sleepTotal);
+
+            dispatch({type: 'SET_SLEEP_COUNT', sleep: sleepTotal});
+            setIsLoading(false);
+          };
+
+          fetchSleepData(opt);
+
+          // if successfully authorized, fetch data
+        } else {
+          console.log('AUTH DENIED', authResult.message);
+          dispatch({type: 'HEALTH_CHECK_PERMISSIONS', permissions: false});
+          storeData('@healthPermissions', false);
+          setIsLoading(false);
+          // dispatch('AUTH_DENIED', authResult.message);
+        }
+      })
+      .catch(() => {
+        // dispatch('AUTH_ERROR');
+        setIsLoading(false);
+
+        dispatch({
+          type: 'HEALTH_CHECK_PERMISSIONS',
+          permissions: false,
+        });
+        storeData('@healthPermissions', false);
+
+        console.log('AUTH ERROR');
+      });
+  };
+
+  const healthDataSetup = async () => {
+    setIsLoading(true);
+    if (loginState.permissions) {
+      Platform.OS === 'android' ? androidHealthCheck() : iOSHealthCheck();
+      setIsLoading(false);
+    } else {
+      setHealthModal(true);
+    }
+  };
 
   // Fetch last submitted survey
   const fetchDate = async () => {
@@ -150,7 +425,7 @@ const HomeScreen = () => {
         );
         let _data = res.data;
 
-        console.log(_data.status);
+        console.log(_data.status,_data);
       }
     } catch (error) {}
   };
@@ -170,9 +445,13 @@ const HomeScreen = () => {
           console.log('Pending survey found. Resuming survey....');
           console.log(
             'DATE TAKEN FROM PENDING SURVEY FOR CACHE DATE',
+            data,
             data.list[0].created_at,
           );
           setDate(data.list[0].created_at);
+
+          dispatch({type: 'CURRENT_QUIZ', currentQuiz: data.currentQuiz});
+          storeData('@currentQuiz', data.currentQuiz);
 
           // Setting survey status to pending
           dispatch({type: 'SURVEY_STATUS', inProgress: true});
@@ -188,25 +467,28 @@ const HomeScreen = () => {
           dispatch({type: 'ANSWER_ID', answerId: ansId});
           storeData('@answerId', ansId);
 
-          const obj = data.list[0];
+          // const obj = data.list[0];
 
-          const keyList = Object.keys(obj);
+          // const keyList = Object.keys(obj);
 
-          console.log('*** KEYLIST ***', keyList);
+          // console.log('*** KEYLIST ***', keyList);
 
-          let count = 0;
-          for (let index = 0; index < keyList.length; index++) {
-            if (keyList.includes(`ans_code_${index}`)) {
-              count = count + 1;
-            }
-          }
+          // let count = 0;
+          // for (let index = 0; index < keyList.length; index++) {
+          //   if (keyList.includes(`ans_code_${index}`)) {
+          //     count = count + 1;
+          //   }
+          // }
 
-          console.log('COUNT', count);
-          dispatch({type: 'CURRENT_QUIZ', currentQuiz: count});
-          const response = await SURVEY_QUESTION_API.SURVEY_QUESTION(surveyId);
+          // console.log('COUNT', count);
+          // dispatch({type: 'CURRENT_QUIZ', currentQuiz: count});
+          const response = await SURVEY_QUESTION_API.SURVEY_QUESTION(
+            surveyId,
+            loginState.authToken,
+          );
           const _data = response.data;
 
-          console.log(_data);
+          console.log('SURVEY_QUESTION_API.SURVEY_QUESTION', _data);
 
           if (_data.status === 'success') {
             dispatch({type: 'SURVEY_LENGTH', surveyLength: _data.list.length});
@@ -218,6 +500,9 @@ const HomeScreen = () => {
     } catch (error) {}
   };
 
+  useEffect(() => {
+    healthDataSetup();
+  }, []);
   useEffect(() => {
     fetchDate();
   }, [loginState.isCompleted]);
@@ -259,7 +544,7 @@ const HomeScreen = () => {
         if (res == null) {
           res = 0;
         }
-        dispatch({type: 'CURRENT_QUIZ', currentQuiz: res});
+        dispatch({type: 'CURRENT_QUIZ', currentQuiz: res + 1});
       })
       .catch(err => console.log('Error: ', err));
 
@@ -376,24 +661,8 @@ const HomeScreen = () => {
   useEffect(() => {
     FBnotify();
 
-    function msToTime(duration) {
-      var milliseconds = Math.floor((duration % 1000) / 100),
-        second = Math.floor((duration / 1000) % 60),
-        minute = Math.floor((duration / (1000 * 60)) % 60),
-        hour = Math.floor((duration / (1000 * 60 * 60)) % 24);
-
-      hour = hour < 10 ? '0' + hour : hour;
-      minute = minute < 10 ? '0' + minute : minute;
-      second = second < 10 ? '0' + second : second;
-
-      setHours(hour);
-      setMinutes(minute);
-    }
-
-    msToTime(loginState.sleep);
-
     // Function to update data in db
-
+    // setIsLoading(false);
     loginState.permissions && postHealthData();
   }, [loginState.sleep, loginState.steps]);
 
@@ -404,108 +673,172 @@ const HomeScreen = () => {
         barStyle={'dark-content'}
         homeAction={false}
       />
-      <ScrollView
-        style={[GLOBAL_STYLE.safeAreaView]}
-        contentInsetAdjustmentBehavior="automatic"
-        showsVerticalScrollIndicator={false}>
-        <View style={[GLOBAL_STYLE.container, STYLE.divider]}>
-          <View style={[STYLE.titleWrap]}>
-            <View style={[STYLE.titleWelcomeWrap]}>
-              <Text style={[STYLE.titleLight]}>Welcome </Text>
-              <Text style={[STYLE.title]}> {loginState.username}</Text>
-            </View>
-            <Text style={[STYLE.subTitle]}>
-              {moment(new Date()).format('dddd, MMM D, YYYY')}
-            </Text>
-          </View>
-          <View style={[STYLE.titleWrap]}>
-            <Text style={[STYLE.title]}>Today</Text>
-          </View>
-          {!loginState.permissions ? (
-            <View style={[STYLE.healthCheckWrap]}>
-              <View style={[STYLE.healthCheckPermissionWrap]}>
-                <RenderHTML
-                  contentWidth={width}
-                  source={{
-                    html: "<p style='color: #000000; font-size: 16px; font-weight: 400; font-family: 'Poppins-Regular''>You have not given permissions to capture the health information, please visit the <span style='font-weight: 800;'>settings of your device</span> and provide the permissions</p>",
-                  }}
-                />
+      {isLoading ? (
+        <Loader />
+      ) : (
+        <React.Fragment>
+          <ScrollView
+            style={[GLOBAL_STYLE.safeAreaView]}
+            contentInsetAdjustmentBehavior="automatic"
+            showsVerticalScrollIndicator={false}>
+            <View style={[GLOBAL_STYLE.container, STYLE.divider]}>
+              <View style={[STYLE.titleWrap]}>
+                <View style={[STYLE.titleWelcomeWrap]}>
+                  <Text style={[STYLE.titleLight]}>Welcome </Text>
+                  <Text style={[STYLE.title]}> {loginState.username}</Text>
+                </View>
+                <Text style={[STYLE.subTitle]}>
+                  {/* {moment(new Date()).format('dddd, MMM D, YYYY')} */}
+                  {moment
+                    .tz(new Date(), 'US/Mountain')
+                    .format('dddd, MMM D, YYYY')}
+                </Text>
               </View>
-            </View>
-          ) : (
-            <View style={[STYLE.healthCheckWrap]}>
-              <HealthCheckStep stepCount={loginState.steps} />
-              <HealthCheckSleep hour={hours} minute={minutes} sleepHour={24} />
-            </View>
-          )}
-        </View>
-        <View style={[GLOBAL_STYLE.container]}>
-          {loginState.inProgress && (
-            <View style={[STYLE.surveyWrap]}>
-              {(date || loginState.resumeSurveyDate) && (
-                <TouchableOpacity
-                  activeOpacity={0.5}
-                  onPress={() => {
-                    console.log(
-                      loginState.currentQuiz,
-                      loginState.currentSurveyId,
-                    );
-                    NavigationService.navigate('survey-quiz-screen', {
-                      currentQuiz: loginState.currentQuiz,
-                      surveyId: loginState.currentSurveyId,
-                    });
-                  }}>
-                  <SurveyPendingCard
-                    date={date != null ? date : loginState.resumeSurveyDate}
-                    length={loginState.surveyLength}
+              <View style={[STYLE.titleWrap]}>
+                <Text style={[STYLE.title]}>Today</Text>
+              </View>
+              {!loginState.permissions ? (
+                <View style={[STYLE.healthCheckWrap]}>
+                  <View style={[STYLE.healthCheckPermissionWrap]}>
+                    {Platform.OS === 'android' ? (
+                      <RenderHTML
+                        contentWidth={width}
+                        source={{
+                          html: "<p style='color: #000000; font-size: 16px; font-weight: 400; font-family: 'Poppins-Regular''>Failed to fetch health information. Please provide permission to <span style='font-weight: 800;'>Google Fit</span> to fetch health data. If you don't have Google Fit installed on your device. Please download from <a href='https://play.google.com/store/apps/details?id=com.google.android.apps.fitness&hl=en_IN&gl=US'>here</a>.</p>",
+                        }}
+                      />
+                    ) : (
+                      <RenderHTML
+                        contentWidth={width}
+                        source={{
+                          html: "<p style='color: #000000; font-size: 16px; font-weight: 400; font-family: 'Poppins-Regular''>You have not given permissions to capture the health information, please visit the <span style='font-weight: 800;'>settings of your device</span> and provide the permissions</p>",
+                        }}
+                      />
+                    )}
+                  </View>
+                </View>
+              ) : (
+                <View style={[STYLE.healthCheckWrap]}>
+                  <HealthCheckStep stepCount={loginState.steps} />
+                  {console.log(hours, minutes)}
+                  <HealthCheckSleep
+                    hour={hours}
+                    minute={minutes}
+                    sleepHour={24}
                   />
-                </TouchableOpacity>
+                </View>
               )}
             </View>
+            <View style={[GLOBAL_STYLE.container]}>
+              {loginState.inProgress && (
+                <View style={[STYLE.surveyWrap]}>
+                  {(date || loginState.resumeSurveyDate) && (
+                    <TouchableOpacity
+                      activeOpacity={0.5}
+                      onPress={() => {
+                        console.log(
+                          loginState.currentQuiz,
+                          loginState.currentSurveyId,
+                        );
+                        NavigationService.navigate('survey-quiz-screen', {
+                          currentQuiz: loginState.currentQuiz,
+                          surveyId: loginState.currentSurveyId,
+                        });
+                      }}>
+                      <SurveyPendingCard
+                        date={date != null ? date : loginState.resumeSurveyDate}
+                        length={loginState.surveyLength}
+                      />
+                    </TouchableOpacity>
+                  )}
+                </View>
+              )}
+              <View style={[STYLE.surveyWrap]}>
+                {loginState.lastSubmittedSurvey != null && (
+                  <SurveyStatusCard date={loginState.lastSubmittedSurvey} />
+                )}
+              </View>
+            </View>
+            <View style={{height: 100}}></View>
+          </ScrollView>
+          {loginState.inProgress === true ? (
+            <View style={[STYLE.btnWrap]}>
+              <Btn
+                label="   RESUME SURVEY   "
+                mode="contained"
+                color={COLORS.primaryColor}
+                labelColor={COLORS.whiteColor}
+                size="default"
+                contentStyle={{flexDirection: 'row-reverse'}}
+                icon={<ArrowRightSvg />}
+                onPress={() => {
+                  console.log(
+                    loginState.currentQuiz,
+                    loginState.currentSurveyId,
+                  );
+                  NavigationService.navigate('survey-quiz-screen', {
+                    currentQuiz: loginState.currentQuiz,
+                    surveyId: loginState.currentSurveyId,
+                  });
+                }}
+              />
+            </View>
+          ) : (
+            <View style={[STYLE.btnWrap]}>
+              <Btn
+                label="    START SURVEY    "
+                mode="contained"
+                color={COLORS.primaryColor}
+                labelColor={COLORS.whiteColor}
+                size="default"
+                contentStyle={{flexDirection: 'row-reverse'}}
+                icon={<ArrowRightSvg />}
+                onPress={() => {
+                  NavigationService.navigate('survey-list-screen');
+                }}
+              />
+            </View>
           )}
-          <View style={[STYLE.surveyWrap]}>
-            {loginState.lastSubmittedSurvey != null && (
-              <SurveyStatusCard date={loginState.lastSubmittedSurvey} />
-            )}
-          </View>
-        </View>
-        <View style={{height: 100}}></View>
-      </ScrollView>
-      {loginState.inProgress === true ? (
-        <View style={[STYLE.btnWrap]}>
-          <Btn
-            label="   RESUME SURVEY   "
-            mode="contained"
-            color={COLORS.primaryColor}
-            labelColor={COLORS.whiteColor}
-            size="default"
-            contentStyle={{flexDirection: 'row-reverse'}}
-            icon={<ArrowRightSvg />}
-            onPress={() => {
-              console.log(loginState.currentQuiz, loginState.currentSurveyId);
-              NavigationService.navigate('survey-quiz-screen', {
-                currentQuiz: loginState.currentQuiz,
-                surveyId: loginState.currentSurveyId,
-              });
-            }}
-          />
-        </View>
-      ) : (
-        <View style={[STYLE.btnWrap]}>
-          <Btn
-            label="    START SURVEY    "
-            mode="contained"
-            color={COLORS.primaryColor}
-            labelColor={COLORS.whiteColor}
-            size="default"
-            contentStyle={{flexDirection: 'row-reverse'}}
-            icon={<ArrowRightSvg />}
-            onPress={() => {
-              NavigationService.navigate('survey-list-screen');
-            }}
-          />
-        </View>
+        </React.Fragment>
       )}
+      <SessionModal
+        isModalOpen={healthModal}
+        isModalClose={val => {
+          setHealthModal(val);
+          setIsLoading(false);
+        }}
+        // Title text 👇
+        title="Permissions"
+        description={
+          <React.Fragment>
+            <View style={[STYLE.modalDescriptionWrap]}>
+              <Text style={[STYLE.modalDescription]}>
+                {Platform.OS === 'android'
+                  ? 'Connect with Google Fit'
+                  : 'Connect with Health Kit'}
+              </Text>
+            </View>
+            <View style={[STYLE.modalDescriptionWrap]}>
+              <Text style={[STYLE.modalDescription]}>
+                {Platform.OS === 'android'
+                  ? 'GrittyWork App uses Google Fit to track the steps & sleep data. Kindly choose the google account linked with your google fit app to Continue.'
+                  : 'GrittyWork would like to access the health data types steps & sleep data to display them on the app!'}
+              </Text>
+            </View>
+          </React.Fragment>
+        }
+        // btnLeftLabel="Reject"
+        btnRightLabel="Continue"
+        isSingleBtn={true}
+        // btnLeftOnPress={() => {
+        //   setHealthModal(false);
+        //   setIsLoading(false);
+        // }}
+        btnRightOnPress={() => {
+          setHealthModal(false);
+          Platform.OS === 'android' ? androidHealthCheck() : iOSHealthCheck();
+        }}
+      />
     </SafeAreaView>
   );
 };
