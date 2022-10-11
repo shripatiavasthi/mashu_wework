@@ -806,19 +806,28 @@ const HomeScreen = () => {
           setHealthModal(val);
           setIsLoading(false);
         }}
-        title={
-          Platform.OS === 'android'
-            ? 'Connect with Google Fit'
-            : 'HealthKit wants to access the health data.Connect with Health Kit'
-        }
-        description={
-          Platform.OS === 'android'
-            ? 'GrittyWork App uses Google Fit to track the steps & sleep data. Kindly choose the google account linked with your google fit app to Continue.'
-            : 'GrittyWork would like to access the health data types steps & sleep data to display them on the app!'
-        }
+        // Title text 👇
+        title="Permissions"
+        // Header text 👇
+
+        // <Text>
+        // {Platform.OS === 'android'
+        // ? 'Connect with Google Fit'
+        // : 'Connect with Health Kit'}
+        // </Text>
+
+        // Description text 👇
+
+        // <Text>
+        // {Platform.OS === 'android'
+        // ? 'GrittyWork App uses Google Fit to track the steps & sleep data. Kindly choose the google account linked with your google fit app to Continue.'
+        // : 'GrittyWork would like to access the health data types steps & sleep data to display them on the app!'}
+        // </Text>
+
+        // description={}
         // btnLeftLabel="Reject"
         btnRightLabel="Continue"
-        isSingleBtn={false}
+        isSingleBtn={true}
         // btnLeftOnPress={() => {
         //   setHealthModal(false);
         //   setIsLoading(false);
