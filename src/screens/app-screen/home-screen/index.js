@@ -131,6 +131,11 @@ const HomeScreen = () => {
       AppleHealthKit.getSleepSamples(options, (err, res) => {
         console.log('RUNNING SLEEP FUNCTION');
         if (err) {
+          dispatch({
+            type: 'HEALTH_CHECK_PERMISSIONS',
+            permissions: false,
+          });
+          storeData('@healthPermissions', false);
           return;
         }
         console.log('SLEEP DATA: ', res);
@@ -197,6 +202,11 @@ const HomeScreen = () => {
             type: 'SET_STEPS_COUNT',
             steps: data.value,
           });
+          dispatch({
+            type: 'HEALTH_CHECK_PERMISSIONS',
+            permissions: true,
+          });
+          storeData('@healthPermissions', true);
         }
       });
     });
