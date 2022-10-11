@@ -127,7 +127,30 @@ const HomeScreen = () => {
         period: 140,
         limit: 10,
       };
+      AppleHealthKit.getDailyStepCountSamples(options, (err, results) => {
+        if (err) {
+          dispatch({
+            type: 'HEALTH_CHECK_PERMISSIONS',
+            permissions: false,
+          });
+          storeData('@healthPermissions', false);
 
+          return;
+        }
+
+        console.log(results);
+
+        for (let index = 0; index < results.length; index++) {
+          let data = results[0];
+          console.log('Total yesterdays steps: ', data.value);
+          dispatch({
+            type: 'SET_STEPS_COUNT',
+            steps: data.value,
+          });
+          
+        }
+      });
+      
       AppleHealthKit.getSleepSamples(options, (err, res) => {
         console.log('RUNNING SLEEP FUNCTION');
         if (err) {
@@ -179,36 +202,14 @@ const HomeScreen = () => {
         msToTime(sleepTotal);
 
         dispatch({type: 'SET_SLEEP_COUNT', sleep: sleepTotal});
-        setIsLoading(false);
-      });
-
-      AppleHealthKit.getDailyStepCountSamples(options, (err, results) => {
-        if (err) {
-          dispatch({
-            type: 'HEALTH_CHECK_PERMISSIONS',
-            permissions: false,
-          });
-          storeData('@healthPermissions', false);
-
-          return;
-        }
-
-        console.log(results);
-
-        for (let index = 0; index < results.length; index++) {
-          let data = results[0];
-          console.log('Total yesterdays steps: ', data.value);
-          dispatch({
-            type: 'SET_STEPS_COUNT',
-            steps: data.value,
-          });
-          dispatch({
+        dispatch({
             type: 'HEALTH_CHECK_PERMISSIONS',
             permissions: true,
           });
           storeData('@healthPermissions', true);
-        }
+        setIsLoading(false);
       });
+
     });
   };
 
@@ -424,7 +425,7 @@ const HomeScreen = () => {
         );
         let _data = res.data;
 
-        console.log(_data.status);
+        console.log(_data.status,_data);
       }
     } catch (error) {}
   };
