@@ -60,4 +60,13 @@ export const STYLE = StyleSheet.create({
     marginTop: -10,
     marginBottom: 24,
   },
+  modalDescription: {
+    fontSize: FONT_SIZE_16,
+    color: COLORS.textColor,
+    fontWeight: '600',
+    textAlign: 'center',
+  },
+  modalDescriptionWrap: {
+    marginVertical: 16,
+  },
 });

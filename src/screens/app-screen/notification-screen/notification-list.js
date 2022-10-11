@@ -184,7 +184,7 @@ const NotificationListScreen = () => {
               })
             ) : (
               <View style={[STYLE.noNotificationContainer]}>
-                <Text style={[STYLE.title]}>No Notifications.</Text>
+                <Text style={[STYLE.notifySubTitle]}>No Notifications.</Text>
               </View>
             )}
           </View>
