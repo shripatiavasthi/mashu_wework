@@ -98,6 +98,7 @@ const LoginScreen = () => {
               username: data.username,
               authToken: data.access_token,
             });
+
             setLoading(false);
           } else {
             setErrorMessage(data.message);
@@ -142,15 +143,7 @@ const LoginScreen = () => {
             </View>
             <View style={[STYLE.imageWrap]}>
               {/* <SurveySvg width="100%" height="195" /> */}
-              <Image
-                source={GLOBAL_IMAGES.loginImage}
-                style={{
-                  width: 355,
-                  height: 223,
-                  borderRadius: 15,
-                  resizeMode: 'cover',
-                }}
-              />
+              <Image source={GLOBAL_IMAGES.loginImage} style={[STYLE.image]} />
             </View>
             <View style={[STYLE.titleWrap]}>
               <Text style={[STYLE.title]}>Login</Text>

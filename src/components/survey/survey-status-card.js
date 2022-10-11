@@ -6,7 +6,7 @@ import {
   StatusBar,
   SafeAreaView,
 } from 'react-native';
-import moment from 'moment';
+import moment from 'moment-timezone';
 import {SvgUri} from 'react-native-svg';
 
 import {Text, ProgressBar} from 'react-native-paper';
@@ -35,7 +35,10 @@ const SurveyStatusCard = props => {
             <View style={[STYLE.listDescriptionWrap]}>
               <Text style={[STYLE.title]}>Last Survey Submitted</Text>
               <Text style={[STYLE.subTitle]}>
-                {moment(props.date).format('MMM D, YYYY | h:mm a')}
+                {/* {moment(props.date).format('MMM D, YYYY | h:mm a')} */}
+                {moment
+                  .tz(props.date, 'US/Mountain')
+                  .format('MMM D, YYYY | h:mm a')}
               </Text>
             </View>
           </View>

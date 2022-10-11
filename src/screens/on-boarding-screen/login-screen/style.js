@@ -15,6 +15,13 @@ export const STYLE = StyleSheet.create({
   },
   imageWrap: {
     marginVertical: 12,
+    alignItems: 'center',
+  },
+  image: {
+    width: 355,
+    height: 223,
+    borderRadius: 15,
+    resizeMode: 'cover',
   },
   logo: {
     width: 237,
