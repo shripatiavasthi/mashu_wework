@@ -101,7 +101,7 @@ export const STYLE = StyleSheet.create({
   // info card
   infoCardWrap: {
     // padding: 16,
-    overflow: "hidden"
+    // overflow: "hidden"
   },
   infoTitleWrap: {
     marginVertical: 16,

@@ -9,7 +9,7 @@ export const STYLE = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     flex: 1,
-    marginTop: -60
+    marginTop: 60
   },
   textWrap: {
     marginVertical: 24

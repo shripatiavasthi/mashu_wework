@@ -62,46 +62,52 @@ const SurveyCompleteScreen = () => {
   return (
     <SafeAreaView style={[GLOBAL_STYLE.safeAreaView, GLOBAL_STYLE.bgColor]}>
       <MainHeader statusBg={COLORS.whiteColor} barStyle={'dark-content'} />
-      <View style={[GLOBAL_STYLE.container, {flex: 1}]}>
-        <View style={[STYLE.successCardWrap]}>
-          <View style={[STYLE.imgWrap]}>
-            <SuccessSvg />
-          </View>
-          <View style={[STYLE.textWrap]}>
-            <Text style={[STYLE.title]}>Congratulations</Text>
-            <Text style={[STYLE.subTitle]}>
-              Your survey has been successfully submitted
-            </Text>
-          </View>
-          <View style={[STYLE.btnWrap]}>
-            <Btn
-              label="Back to the home"
-              mode="contained"
-              color={COLORS.primaryColor}
-              labelColor={COLORS.whiteColor}
-              size="default"
-              icon={<ArrowLeftSvg style={{marginLeft: 20}} />}
-              onPress={() => {
-                dispatch({type: 'SURVEY_COMPLETE_STATUS', isCompleted: true});
-                dispatch({type: 'SURVEY_STATUS', inProgress: false});
-                storeData('@surveyCompleteStatus', true);
-                storeData('@surveyStatus', false);
-                removeData('@answerId')
-                  .then(res =>
-                    console.log('AnswerId removed from local-storage'),
-                  )
-                  .catch(error => console.log(error));
-                dispatch({
-                  type: 'ANSWER_ID',
-                  answerId: null,
-                });
+      <ScrollView
+        style={[GLOBAL_STYLE.safeAreaView]}
+        contentInsetAdjustmentBehavior="automatic"
+        showsVerticalScrollIndicator={false}
+      >
+        <View style={[GLOBAL_STYLE.container]}>
+          <View style={[STYLE.successCardWrap]}>
+            <View style={[STYLE.imgWrap]}>
+              <SuccessSvg />
+            </View>
+            <View style={[STYLE.textWrap]}>
+              <Text style={[STYLE.title]}>Congratulations</Text>
+              <Text style={[STYLE.subTitle]}>
+                Your survey has been successfully submitted
+              </Text>
+            </View>
+            <View style={[STYLE.btnWrap]}>
+              <Btn
+                label="Back to the home"
+                mode="contained"
+                color={COLORS.primaryColor}
+                labelColor={COLORS.whiteColor}
+                size="default"
+                icon={<ArrowLeftSvg style={{marginLeft: 20}} />}
+                onPress={() => {
+                  dispatch({type: 'SURVEY_COMPLETE_STATUS', isCompleted: true});
+                  dispatch({type: 'SURVEY_STATUS', inProgress: false});
+                  storeData('@surveyCompleteStatus', true);
+                  storeData('@surveyStatus', false);
+                  removeData('@answerId')
+                    .then(res =>
+                      console.log('AnswerId removed from local-storage'),
+                    )
+                    .catch(error => console.log(error));
+                  dispatch({
+                    type: 'ANSWER_ID',
+                    answerId: null,
+                  });
 
-                NavigationService.navigate('home-screen');
-              }}
-            />
+                  NavigationService.navigate('home-screen');
+                }}
+              />
+            </View>
           </View>
         </View>
-      </View>
+      </ScrollView>
     </SafeAreaView>
   );
 };
