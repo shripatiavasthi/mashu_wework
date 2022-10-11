@@ -147,10 +147,9 @@ const HomeScreen = () => {
             type: 'SET_STEPS_COUNT',
             steps: data.value,
           });
-          
         }
       });
-      
+
       AppleHealthKit.getSleepSamples(options, (err, res) => {
         console.log('RUNNING SLEEP FUNCTION');
         if (err) {
@@ -203,13 +202,12 @@ const HomeScreen = () => {
 
         dispatch({type: 'SET_SLEEP_COUNT', sleep: sleepTotal});
         dispatch({
-            type: 'HEALTH_CHECK_PERMISSIONS',
-            permissions: true,
-          });
-          storeData('@healthPermissions', true);
+          type: 'HEALTH_CHECK_PERMISSIONS',
+          permissions: true,
+        });
+        storeData('@healthPermissions', true);
         setIsLoading(false);
       });
-
     });
   };
 
@@ -425,7 +423,7 @@ const HomeScreen = () => {
         );
         let _data = res.data;
 
-        console.log(_data.status,_data);
+        console.log(_data.status, _data);
       }
     } catch (error) {}
   };
@@ -704,14 +702,14 @@ const HomeScreen = () => {
                       <RenderHTML
                         contentWidth={width}
                         source={{
-                          html: "<p style='color: #000000; font-size: 16px; font-weight: 400; font-family: 'Poppins-Regular''>Failed to fetch health information. Please provide permission to <span style='font-weight: 800;'>Google Fit</span> to fetch health data. If you don't have Google Fit installed on your device. Please download from <a href='https://play.google.com/store/apps/details?id=com.google.android.apps.fitness&hl=en_IN&gl=US'>here</a>.</p>",
+                          html: "<p style='color: #000000; font-size: 16px; font-weight: 400; font-family: 'Poppins-Regular''>Please provide the access to your Google Account to allow GrittyWork to view the activity information in <span style='font-weight: 800;'>Google Fit</span>. We never share your data with third parties. Keeping user data safe is GrittyWork's top priority.</p>",
                         }}
                       />
                     ) : (
                       <RenderHTML
                         contentWidth={width}
                         source={{
-                          html: "<p style='color: #000000; font-size: 16px; font-weight: 400; font-family: 'Poppins-Regular''>You have not given permissions to capture the health information, please visit the <span style='font-weight: 800;'>settings of your device</span> and provide the permissions</p>",
+                          html: "<p style='color: #000000; font-size: 16px; font-weight: 400; font-family: 'Poppins-Regular''>ALLOW GrittyWork to Read the Steps and Sleep Data from <span style='font-weight: 800;'>Apple Health</span>. We never share your data with third parties. Keeping user data safe is GrittyWork's top priority.</p>",
                         }}
                       />
                     )}
