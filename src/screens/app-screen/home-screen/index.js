@@ -808,23 +808,24 @@ const HomeScreen = () => {
         }}
         // Title text 👇
         title="Permissions"
-        // Header text 👇
-
-        // <Text>
-        // {Platform.OS === 'android'
-        // ? 'Connect with Google Fit'
-        // : 'Connect with Health Kit'}
-        // </Text>
-
-        // Description text 👇
-
-        // <Text>
-        // {Platform.OS === 'android'
-        // ? 'GrittyWork App uses Google Fit to track the steps & sleep data. Kindly choose the google account linked with your google fit app to Continue.'
-        // : 'GrittyWork would like to access the health data types steps & sleep data to display them on the app!'}
-        // </Text>
-
-        // description={}
+        description={
+          <React.Fragment>
+            <View style={[STYLE.modalDescriptionWrap]}>
+              <Text style={[STYLE.modalDescription]}>
+                {Platform.OS === 'android'
+                  ? 'Connect with Google Fit'
+                  : 'Connect with Health Kit'}
+              </Text>
+            </View>
+            <View style={[STYLE.modalDescriptionWrap]}>
+              <Text style={[STYLE.modalDescription]}>
+                {Platform.OS === 'android'
+                  ? 'GrittyWork App uses Google Fit to track the steps & sleep data. Kindly choose the google account linked with your google fit app to Continue.'
+                  : 'GrittyWork would like to access the health data types steps & sleep data to display them on the app!'}
+              </Text>
+            </View>
+          </React.Fragment>
+        }
         // btnLeftLabel="Reject"
         btnRightLabel="Continue"
         isSingleBtn={true}
