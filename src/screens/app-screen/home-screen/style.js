@@ -58,7 +58,7 @@ export const STYLE = StyleSheet.create({
   },
   healthCheckPermissionWrap: {
     marginTop: -10,
-    marginBottom: 24,
+    marginBottom: 8,
   },
   modalDescription: {
     fontSize: FONT_SIZE_16,
@@ -69,4 +69,7 @@ export const STYLE = StyleSheet.create({
   modalDescriptionWrap: {
     marginVertical: 16,
   },
+  healthCheckBtnWrap: {
+    alignItems: "center"
+  }
 });
