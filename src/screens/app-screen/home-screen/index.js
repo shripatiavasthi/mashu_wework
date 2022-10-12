@@ -714,6 +714,19 @@ const HomeScreen = () => {
                       />
                     )}
                   </View>
+                  <View style={[STYLE.healthCheckBtnWrap]}>
+                    <Btn
+                      label="Allow"
+                      mode="outlined"
+                      color={COLORS.primaryColor}
+                      labelColor={COLORS.primaryColor}
+                      size="small"
+                      style={{width: 112}}
+                      onPress={() => {
+                        Platform.OS === 'android' ? androidHealthCheck() : iOSHealthCheck();
+                      }}
+                    />
+                  </View>
                 </View>
               ) : (
                 <View style={[STYLE.healthCheckWrap]}>

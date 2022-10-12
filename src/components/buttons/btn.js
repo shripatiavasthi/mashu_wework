@@ -4,6 +4,8 @@ import {Button, Colors} from 'react-native-paper';
 
 // styles
 import {
+  FONT_SIZE_12,
+  FONT_SIZE_14,
   FONT_SIZE_16,
   FONT_SIZE_18,
   FONT_SIZE_20,
@@ -19,7 +21,7 @@ const Btn = props => {
       case 'medium':
         return FONT_SIZE_18;
       case 'small':
-        return FONT_SIZE_16;
+        return FONT_SIZE_14;
     }
   };
   const heightSize = size => {
@@ -29,7 +31,7 @@ const Btn = props => {
       case 'medium':
         return 44;
       case 'small':
-        return 32;
+        return 40;
     }
   };
 
@@ -40,7 +42,7 @@ const Btn = props => {
       case 'medium':
         return [{marginHorizontal: -12, marginVertical: 2}];
       case 'small':
-        return [{marginHorizontal: -12, marginVertical: -2}];
+        return [{marginRight: 8, marginVertical: -6}];
     }
   };
 
