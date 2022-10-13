@@ -26,6 +26,11 @@ export const STYLE = StyleSheet.create({
     flexDirection: 'row',
     marginBottom: 4,
   },
+  titleInfo: {
+    display: 'flex',
+    flexDirection: 'row',
+    alignItems: 'center'
+  },
   title: {
     fontSize: FONT_SIZE_20,
     color: COLORS.blackColor,

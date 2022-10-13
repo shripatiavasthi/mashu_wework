@@ -9,6 +9,7 @@ import {
   useWindowDimensions,
   Platform,
   TouchableOpacity,
+  Linking
 } from 'react-native';
 import {Svg, Image as ImageSvg, SvgUri} from 'react-native-svg';
 import {TextInput, Button, IconButton} from 'react-native-paper';
@@ -31,6 +32,8 @@ import {STYLE} from './style';
 
 // images
 import ArrowRightSvg from '../../../assets/images/imports/icons/arrow-right.svg';
+import InfoSvg from '../../../assets/images/imports/icons/info.svg';
+
 
 // components
 import {
@@ -77,6 +80,15 @@ const HomeScreen = () => {
   const [isLoading, setIsLoading] = useState(true);
 
   const [healthModal, setHealthModal] = useState(false);
+
+  const [steps, setSteps] = useState(0);
+
+  const [stepsData, setStepsData] = useState([]);
+
+
+  const [iosHealthkitInfoModal, setIosHealthkitInfoModal] = useState(false)
+
+  
 
   function msToTime(duration) {
     var milliseconds = Math.floor((duration % 1000) / 100),
@@ -139,6 +151,9 @@ const HomeScreen = () => {
         }
 
         console.log(results);
+        setStepsData(results);
+        setSteps(results[0]?.value)
+
 
         for (let index = 0; index < results.length; index++) {
           let data = results[0];
@@ -333,8 +348,8 @@ const HomeScreen = () => {
   const healthDataSetup = async () => {
     setIsLoading(true);
     if (loginState.permissions) {
+      setIsLoading(true)
       Platform.OS === 'android' ? androidHealthCheck() : iOSHealthCheck();
-      setIsLoading(false);
     } else {
       setHealthModal(true);
     }
@@ -664,6 +679,18 @@ const HomeScreen = () => {
     loginState.permissions && postHealthData();
   }, [loginState.sleep, loginState.steps]);
 
+  // const navigateToSettings = async() => {
+    // Linking.openURL('App-Prefs:Privacy&path=HEALTH')
+    // const healthAppUrl = 'x-apple-health://'
+    // const canOpenHealthApp = await Linking.canOpenURL(healthAppUrl)
+    // if (canOpenHealthApp) {
+    //   Linking.openURL(healthAppUrl)
+    // } else {
+    //   Linking.openURL('app-settings:')
+    // }
+  // }
+  
+
   return (
     <SafeAreaView style={[GLOBAL_STYLE.safeAreaView, GLOBAL_STYLE.bgColor]}>
       <MainHeader
@@ -692,8 +719,22 @@ const HomeScreen = () => {
                     .format('dddd, MMM D, YYYY')}
                 </Text>
               </View>
-              <View style={[STYLE.titleWrap]}>
+              <View style={[STYLE.titleWrap, STYLE.titleInfo]}>
                 <Text style={[STYLE.title]}>Today</Text>
+                {(steps < 1 || stepsData?.length < 1) && (
+                  Platform.OS == 'ios' && (
+                    <IconButton
+                      icon={({color, size}) => (
+                        <InfoSvg width={size} height={size} />
+                      )}
+                      size={20}
+                      onPress={() => {
+                        setIosHealthkitInfoModal(true)
+                      }}
+                    />
+                  )
+                )
+                }
               </View>
               {!loginState.permissions ? (
                 <View style={[STYLE.healthCheckWrap]}>
@@ -849,6 +890,20 @@ const HomeScreen = () => {
           setHealthModal(false);
           Platform.OS === 'android' ? androidHealthCheck() : iOSHealthCheck();
         }}
+      />
+      <SessionModal
+        isModalOpen={iosHealthkitInfoModal}
+        isModalClose={val => {
+          setIosHealthkitInfoModal(val);
+        }}
+        title="Permissions"
+        description={
+            <View style={[STYLE.modalDescriptionWrap]}>
+              <Text style={[STYLE.modalDescription]}>
+              Please make sure there are proper permissions provided to showcase the steps and sleep data. You can check this on Settings → Health → Data Access & Devices → GrittyWork → Toggle should on
+              </Text>
+            </View>
+        }
       />
     </SafeAreaView>
   );
