@@ -158,7 +158,7 @@ const HomeScreen = () => {
           console.log('Total yesterdays steps: ', data.value);
           dispatch({
             type: 'SET_STEPS_COUNT',
-            steps: data.value,
+            steps: Math.round(data.value),
           });
         }
       });
