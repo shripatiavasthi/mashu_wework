@@ -925,9 +925,9 @@ const HomeScreen = () => {
         description={
           <View style={[STYLE.modalDescriptionWrap]}>
             <Text style={[STYLE.modalDescription]}>
-              Please make sure there are proper permissions provided to showcase
-              the steps and sleep data. You can check this on Settings → Health
-              → Data Access & Devices → GrittyWork → Toggle should on
+              Please make sure you have selected the right google account which
+              is linked with your google fit app. If not please click on
+              disconnect and reconnect again with the right google account.
             </Text>
           </View>
         }
