@@ -9,7 +9,8 @@ import {
   useWindowDimensions,
   Platform,
   TouchableOpacity,
-  Linking
+  Linking,
+  ToastAndroid,
 } from 'react-native';
 import {Svg, Image as ImageSvg, SvgUri} from 'react-native-svg';
 import {TextInput, Button, IconButton} from 'react-native-paper';
@@ -33,7 +34,6 @@ import {STYLE} from './style';
 // images
 import ArrowRightSvg from '../../../assets/images/imports/icons/arrow-right.svg';
 import InfoSvg from '../../../assets/images/imports/icons/info.svg';
-
 
 // components
 import {
@@ -85,10 +85,9 @@ const HomeScreen = () => {
 
   const [stepsData, setStepsData] = useState([]);
 
-
-  const [iosHealthkitInfoModal, setIosHealthkitInfoModal] = useState(false)
-
-  
+  const [iosHealthkitInfoModal, setIosHealthkitInfoModal] = useState(false);
+  const [androidInfoModal, setAndroidInfoModal] = useState(false);
+  const [androidModalButton, setAndroidModalButton] = useState(true);
 
   function msToTime(duration) {
     var milliseconds = Math.floor((duration % 1000) / 100),
@@ -152,8 +151,7 @@ const HomeScreen = () => {
 
         console.log(results);
         setStepsData(results);
-        setSteps(results[0]?.value)
-
+        setSteps(results[0]?.value);
 
         for (let index = 0; index < results.length; index++) {
           let data = results[0];
@@ -254,6 +252,11 @@ const HomeScreen = () => {
             // const res = await GoogleFit.getDailySteps(opt);
             // console.log('RESPONSE', res);
             const res = await GoogleFit.getDailyStepCountSamples(opt);
+            console.log('androidHealthCheck', res[2]?.steps, res[2].steps);
+            setStepsData(res[2].steps);
+            console.log(res[2].steps.length, '***********************');
+            res[2].steps.length > 1 && setSteps(1);
+
             if (res.length !== 0) {
               for (var i = 0; i < res.length; i++) {
                 if (
@@ -261,8 +264,11 @@ const HomeScreen = () => {
                 ) {
                   let data = res[i].steps.reverse();
 
-                  console.log('Daily Steps: ', data[0].value);
-                  dispatch({type: 'SET_STEPS_COUNT', steps: data[0]?.value});
+                  console.log('Daily Steps: ', data[0]?.value);
+                  dispatch({
+                    type: 'SET_STEPS_COUNT',
+                    steps: data[0]?.value != undefined ? data[0]?.value : 0,
+                  });
                   console.log('Done setting steps in redux');
                   // setdailySteps(data[0].value);
                 }
@@ -348,7 +354,7 @@ const HomeScreen = () => {
   const healthDataSetup = async () => {
     setIsLoading(true);
     if (loginState.permissions) {
-      setIsLoading(true)
+      setIsLoading(true);
       Platform.OS === 'android' ? androidHealthCheck() : iOSHealthCheck();
     } else {
       setHealthModal(true);
@@ -680,16 +686,15 @@ const HomeScreen = () => {
   }, [loginState.sleep, loginState.steps]);
 
   // const navigateToSettings = async() => {
-    // Linking.openURL('App-Prefs:Privacy&path=HEALTH')
-    // const healthAppUrl = 'x-apple-health://'
-    // const canOpenHealthApp = await Linking.canOpenURL(healthAppUrl)
-    // if (canOpenHealthApp) {
-    //   Linking.openURL(healthAppUrl)
-    // } else {
-    //   Linking.openURL('app-settings:')
-    // }
+  // Linking.openURL('App-Prefs:Privacy&path=HEALTH')
+  // const healthAppUrl = 'x-apple-health://'
+  // const canOpenHealthApp = await Linking.canOpenURL(healthAppUrl)
+  // if (canOpenHealthApp) {
+  //   Linking.openURL(healthAppUrl)
+  // } else {
+  //   Linking.openURL('app-settings:')
   // }
-  
+  // }
 
   return (
     <SafeAreaView style={[GLOBAL_STYLE.safeAreaView, GLOBAL_STYLE.bgColor]}>
@@ -720,21 +725,26 @@ const HomeScreen = () => {
                 </Text>
               </View>
               <View style={[STYLE.titleWrap, STYLE.titleInfo]}>
+                {console.log(
+                  'InfoModal Test: ',
+                  steps < 1 || stepsData.length < 1,
+                  steps,
+                  stepsData.length,
+                )}
                 <Text style={[STYLE.title]}>Today</Text>
-                {(steps < 1 || stepsData?.length < 1) && (
-                  Platform.OS == 'ios' && (
-                    <IconButton
-                      icon={({color, size}) => (
-                        <InfoSvg width={size} height={size} />
-                      )}
-                      size={20}
-                      onPress={() => {
-                        setIosHealthkitInfoModal(true)
-                      }}
-                    />
-                  )
-                )
-                }
+                {(steps < 1 || stepsData.length < 1) && (
+                  <IconButton
+                    icon={({color, size}) => (
+                      <InfoSvg width={size} height={size} />
+                    )}
+                    size={20}
+                    onPress={() => {
+                      Platform.OS === 'android'
+                        ? setAndroidInfoModal(true)
+                        : setIosHealthkitInfoModal(true);
+                    }}
+                  />
+                )}
               </View>
               {!loginState.permissions ? (
                 <View style={[STYLE.healthCheckWrap]}>
@@ -764,7 +774,9 @@ const HomeScreen = () => {
                       size="small"
                       style={{width: 112}}
                       onPress={() => {
-                        Platform.OS === 'android' ? androidHealthCheck() : iOSHealthCheck();
+                        Platform.OS === 'android'
+                          ? androidHealthCheck()
+                          : iOSHealthCheck();
                       }}
                     />
                   </View>
@@ -788,10 +800,7 @@ const HomeScreen = () => {
                     <TouchableOpacity
                       activeOpacity={0.5}
                       onPress={() => {
-                        console.log(
-                          loginState.currentQuiz,
-                          loginState.currentSurveyId,
-                        );
+                        console.log();
                         NavigationService.navigate('survey-quiz-screen', {
                           currentQuiz: loginState.currentQuiz,
                           surveyId: loginState.currentSurveyId,
@@ -898,12 +907,46 @@ const HomeScreen = () => {
         }}
         title="Permissions"
         description={
-            <View style={[STYLE.modalDescriptionWrap]}>
-              <Text style={[STYLE.modalDescription]}>
-              Please make sure there are proper permissions provided to showcase the steps and sleep data. You can check this on Settings → Health → Data Access & Devices → GrittyWork → Toggle should on
-              </Text>
-            </View>
+          <View style={[STYLE.modalDescriptionWrap]}>
+            <Text style={[STYLE.modalDescription]}>
+              Please make sure there are proper permissions provided to showcase
+              the steps and sleep data. You can check this on Settings → Health
+              → Data Access & Devices → GrittyWork → Toggle should on
+            </Text>
+          </View>
         }
+      />
+      <SessionModal
+        isModalOpen={androidInfoModal}
+        isModalClose={val => {
+          setAndroidInfoModal(val);
+        }}
+        title="Permissions"
+        description={
+          <View style={[STYLE.modalDescriptionWrap]}>
+            <Text style={[STYLE.modalDescription]}>
+              Please make sure you have selected the right google account which
+              is linked with your google fit app. If not please click on
+              disconnect and reconnect again with the right google account.
+            </Text>
+          </View>
+        }
+        isSingleBtn={false}
+        btnLeftLabel="Disconnect"
+        btnRightLabel="Reconnect"
+        btnLeftDisabled={!androidModalButton}
+        btnRightDisabled={androidModalButton}
+        btnLeftOnPress={() => {
+          // setHealthModal(false);
+          GoogleFit.disconnect();
+          setAndroidModalButton(!androidModalButton);
+          ToastAndroid.show('Disconnect Successfully', ToastAndroid.SHORT);
+        }}
+        btnRightOnPress={() => {
+          Platform.OS === 'android' ? androidHealthCheck() : iOSHealthCheck();
+          setAndroidInfoModal(false);
+          setAndroidModalButton(true);
+        }}
       />
     </SafeAreaView>
   );
