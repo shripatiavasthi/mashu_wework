@@ -171,6 +171,7 @@ const NotificationListScreen = () => {
                           <RenderHTML
                             tagsStyles={{p: {color: COLORS.blackColor}}}
                             contentWidth={width}
+                            enableExperimentalMarginCollapsing
                             defaultTextProps={{numberOfLines: 3}}
                             source={{
                               html: item.description,
