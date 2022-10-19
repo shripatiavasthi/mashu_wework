@@ -91,7 +91,7 @@ const HomeScreen = () => {
   const [androidInfoModal, setAndroidInfoModal] = useState(false);
   const [androidModalButton, setAndroidModalButton] = useState(true);
 
-  // const [appState, setAppState] = useState(AppState.currentState);
+  const [appState, setAppState] = useState(AppState.currentState);
 
   const [refreshing, setRefreshing] = useState(false);
 
@@ -662,28 +662,28 @@ const HomeScreen = () => {
       .catch(err => console.log('Error:', err));
   }, []);
 
-  // useEffect(() => {
-  //   const appStateListener = AppState.addEventListener(
-  //     'change',
-  //     nextAppState => {
-  //       console.log('Next AppState is: ', nextAppState);
-  //       if (nextAppState === 'active') {
-  //         if (loginState.permissions) {
-  //           console.log(
-  //             'Permission has been granted. Running healthCheck in background',
-  //             nextAppState,
-  //           );
-  //           Platform.OS === 'android' ? androidHealthCheck() : iOSHealthCheck();
-  //           postHealthData();
-  //         }
-  //       }
-  //       setAppState(nextAppState);
-  //     },
-  //   );
-  //   return () => {
-  //     appStateListener?.remove();
-  //   };
-  // }, []);
+  useEffect(() => {
+    const appStateListener = AppState.addEventListener(
+      'change',
+      nextAppState => {
+        console.log('Next AppState is: ', nextAppState);
+        if (nextAppState === 'active') {
+          if (loginState.permissions) {
+            console.log(
+              'Permission has been granted. Running healthCheck in background',
+              nextAppState,
+            );
+            Platform.OS === 'android' ? androidHealthCheck() : iOSHealthCheck();
+            postHealthData();
+          }
+        }
+        setAppState(nextAppState);
+      },
+    );
+    return () => {
+      appStateListener?.remove();
+    };
+  }, []);
   const FBnotify = () => {
     messaging().onNotificationOpenedApp(msg => {
       if (msg) {

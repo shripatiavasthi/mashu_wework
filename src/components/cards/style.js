@@ -23,6 +23,7 @@ export const STYLE = StyleSheet.create({
   },
   flatCardContentWrap: {
     paddingHorizontal: 20,
+    paddingVertical: 10,
   },
   flatCardShadow: {
     shadowColor: COLORS.borderColor,
@@ -59,7 +60,7 @@ export const STYLE = StyleSheet.create({
     borderRadius: 16,
   },
   cardContentWrap: {
-    // paddingVertical: 8,
+    paddingVertical: 8,
   },
   cardContentCenterWrap: {
     alignItems: 'center',
@@ -113,6 +114,6 @@ export const STYLE = StyleSheet.create({
     fontFamily: FONT_REGULAR,
   },
   infoFooterEndWrap: {
-    margin: 16
-  }
+    margin: 16,
+  },
 });
