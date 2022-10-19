@@ -11,6 +11,7 @@ import {
   TouchableOpacity,
   Linking,
   ToastAndroid,
+  AppState,
 } from 'react-native';
 import {Svg, Image as ImageSvg, SvgUri} from 'react-native-svg';
 import {TextInput, Button, IconButton} from 'react-native-paper';
@@ -88,6 +89,8 @@ const HomeScreen = () => {
   const [iosHealthkitInfoModal, setIosHealthkitInfoModal] = useState(false);
   const [androidInfoModal, setAndroidInfoModal] = useState(false);
   const [androidModalButton, setAndroidModalButton] = useState(true);
+
+  const [appState, setAppState] = useState(AppState.currentState);
 
   function msToTime(duration) {
     var milliseconds = Math.floor((duration % 1000) / 100),
@@ -654,6 +657,28 @@ const HomeScreen = () => {
       .catch(err => console.log('Error:', err));
   }, []);
 
+  useEffect(() => {
+    const appStateListener = AppState.addEventListener(
+      'change',
+      nextAppState => {
+        console.log('Next AppState is: ', nextAppState);
+        if (nextAppState === 'active') {
+          if (loginState.permissions) {
+            console.log(
+              'Permission has been granted. Running healthCheck in background',
+              nextAppState,
+            );
+            Platform.OS === 'android' ? androidHealthCheck() : iOSHealthCheck();
+            postHealthData();
+          }
+        }
+        setAppState(nextAppState);
+      },
+    );
+    return () => {
+      appStateListener?.remove();
+    };
+  }, []);
   const FBnotify = () => {
     messaging().onNotificationOpenedApp(msg => {
       if (msg) {
