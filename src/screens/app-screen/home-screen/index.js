@@ -11,6 +11,7 @@ import {
   TouchableOpacity,
   Linking,
   ToastAndroid,
+  RefreshControl,
   AppState,
 } from 'react-native';
 import {Svg, Image as ImageSvg, SvgUri} from 'react-native-svg';
@@ -90,7 +91,9 @@ const HomeScreen = () => {
   const [androidInfoModal, setAndroidInfoModal] = useState(false);
   const [androidModalButton, setAndroidModalButton] = useState(true);
 
-  const [appState, setAppState] = useState(AppState.currentState);
+  // const [appState, setAppState] = useState(AppState.currentState);
+
+  const [refreshing, setRefreshing] = useState(false);
 
   function msToTime(duration) {
     var milliseconds = Math.floor((duration % 1000) / 100),
@@ -223,6 +226,7 @@ const HomeScreen = () => {
         });
         storeData('@healthPermissions', true);
         setIsLoading(false);
+        setRefreshing(false);
       });
     });
   };
@@ -327,6 +331,7 @@ const HomeScreen = () => {
 
             dispatch({type: 'SET_SLEEP_COUNT', sleep: sleepTotal});
             setIsLoading(false);
+            setRefreshing(false);
           };
 
           fetchSleepData(opt);
@@ -657,28 +662,28 @@ const HomeScreen = () => {
       .catch(err => console.log('Error:', err));
   }, []);
 
-  useEffect(() => {
-    const appStateListener = AppState.addEventListener(
-      'change',
-      nextAppState => {
-        console.log('Next AppState is: ', nextAppState);
-        if (nextAppState === 'active') {
-          if (loginState.permissions) {
-            console.log(
-              'Permission has been granted. Running healthCheck in background',
-              nextAppState,
-            );
-            Platform.OS === 'android' ? androidHealthCheck() : iOSHealthCheck();
-            postHealthData();
-          }
-        }
-        setAppState(nextAppState);
-      },
-    );
-    return () => {
-      appStateListener?.remove();
-    };
-  }, []);
+  // useEffect(() => {
+  //   const appStateListener = AppState.addEventListener(
+  //     'change',
+  //     nextAppState => {
+  //       console.log('Next AppState is: ', nextAppState);
+  //       if (nextAppState === 'active') {
+  //         if (loginState.permissions) {
+  //           console.log(
+  //             'Permission has been granted. Running healthCheck in background',
+  //             nextAppState,
+  //           );
+  //           Platform.OS === 'android' ? androidHealthCheck() : iOSHealthCheck();
+  //           postHealthData();
+  //         }
+  //       }
+  //       setAppState(nextAppState);
+  //     },
+  //   );
+  //   return () => {
+  //     appStateListener?.remove();
+  //   };
+  // }, []);
   const FBnotify = () => {
     messaging().onNotificationOpenedApp(msg => {
       if (msg) {
@@ -720,6 +725,13 @@ const HomeScreen = () => {
   //   Linking.openURL('app-settings:')
   // }
   // }
+  const onRefresh = React.useCallback(() => {
+    console.log('refresh start');
+    setRefreshing(true);
+
+    Platform.OS === 'android' ? androidHealthCheck() : iOSHealthCheck();
+    postHealthData();
+  }, []);
 
   return (
     <SafeAreaView style={[GLOBAL_STYLE.safeAreaView, GLOBAL_STYLE.bgColor]}>
@@ -735,7 +747,16 @@ const HomeScreen = () => {
           <ScrollView
             style={[GLOBAL_STYLE.safeAreaView]}
             contentInsetAdjustmentBehavior="automatic"
-            showsVerticalScrollIndicator={false}>
+            showsVerticalScrollIndicator={false}
+            refreshControl={
+              <RefreshControl
+                refreshing={refreshing}
+                onRefresh={() => {
+                  onRefresh();
+                }}
+                colors={[COLORS.primaryColor]}
+              />
+            }>
             <View style={[GLOBAL_STYLE.container, STYLE.divider]}>
               <View style={[STYLE.titleWrap]}>
                 <View style={[STYLE.titleWelcomeWrap]}>
