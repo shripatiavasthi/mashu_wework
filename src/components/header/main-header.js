@@ -7,7 +7,6 @@ import {
   SafeAreaView,
 } from 'react-native';
 import {SvgUri} from 'react-native-svg';
-import GoogleFit from 'react-native-google-fit';
 
 import {IconButton, Text, Caption} from 'react-native-paper';
 
@@ -65,7 +64,6 @@ const MainHeader = props => {
   // logout app
   const handleLogout = () => {
     setLogoutModal(false);
-    GoogleFit.disconnect();
     dispatch({
       type: 'LOGOUT',
       username: null,
