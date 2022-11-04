@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="20037" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" launchScreen="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="01J-lp-oVM">
-    <device id="retina4_7" orientation="portrait" appearance="light"/>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="21225" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" launchScreen="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="01J-lp-oVM">
+    <device id="retina5_5" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="20020"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21207"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -14,32 +14,33 @@
             <objects>
                 <viewController id="01J-lp-oVM" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="Ze5-6b-2t3">
-                        <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                        <rect key="frame" x="0.0" y="0.0" width="414" height="736"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="SplashScreeen" translatesAutoresizingMaskIntoConstraints="NO" id="z0O-s3-uxG">
-                                <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Logo" translatesAutoresizingMaskIntoConstraints="NO" id="boX-Dz-4mC">
+                                <rect key="frame" x="20" y="268" width="374" height="200"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="200" id="6qz-39-iiK"/>
+                                </constraints>
                             </imageView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="Bcu-3y-fUS"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
-                            <constraint firstItem="z0O-s3-uxG" firstAttribute="trailing" secondItem="Bcu-3y-fUS" secondAttribute="trailing" id="F8v-bm-jDL"/>
-                            <constraint firstItem="z0O-s3-uxG" firstAttribute="leading" secondItem="Bcu-3y-fUS" secondAttribute="leading" id="XsR-hB-WCG"/>
-                            <constraint firstItem="z0O-s3-uxG" firstAttribute="centerX" secondItem="Ze5-6b-2t3" secondAttribute="centerX" id="ebJ-z2-7gD"/>
-                            <constraint firstItem="z0O-s3-uxG" firstAttribute="top" secondItem="Bcu-3y-fUS" secondAttribute="top" id="iyb-Or-s0U"/>
-                            <constraint firstItem="z0O-s3-uxG" firstAttribute="centerY" secondItem="Ze5-6b-2t3" secondAttribute="centerY" id="jOr-m6-rjn"/>
-                            <constraint firstItem="z0O-s3-uxG" firstAttribute="bottom" secondItem="Bcu-3y-fUS" secondAttribute="bottom" id="sPr-X8-xBb"/>
+                            <constraint firstItem="boX-Dz-4mC" firstAttribute="leading" secondItem="Bcu-3y-fUS" secondAttribute="leading" constant="20" id="Dzn-H8-0Ts"/>
+                            <constraint firstItem="boX-Dz-4mC" firstAttribute="centerX" secondItem="Ze5-6b-2t3" secondAttribute="centerX" id="FRI-w2-IQC"/>
+                            <constraint firstItem="boX-Dz-4mC" firstAttribute="centerY" secondItem="Ze5-6b-2t3" secondAttribute="centerY" id="Vuu-vx-hBF"/>
+                            <constraint firstItem="Bcu-3y-fUS" firstAttribute="trailing" secondItem="boX-Dz-4mC" secondAttribute="trailing" constant="20" id="gkx-56-AoH"/>
                         </constraints>
                     </view>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="iYj-Kq-Ea1" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="52" y="374.66266866566718"/>
+            <point key="canvasLocation" x="-137.68115942028987" y="360.32608695652175"/>
         </scene>
     </scenes>
     <resources>
-        <image name="SplashScreeen" width="320" height="480"/>
+        <image name="Logo" width="1024" height="500"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
