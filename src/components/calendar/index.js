@@ -22,13 +22,13 @@ const CalendarPicker = props => {
   const [endDate, setEndDate] = useState(null);
 
   useEffect(() => {
-    const now = new Date();
-    const tomorrow = new Date();
-    tomorrow.setDate(now.getDate() + 1);
+    // const now = new Date();
+    // const tomorrow = new Date();
+    // tomorrow.setDate(now.getDate() + 1);
 
-    setStartDate(tomorrow.getTime());
-    const lastDay = new Date(now.getFullYear() + 70, 0);
-    setEndDate(lastDay.getTime());
+    // setStartDate(tomorrow.getTime());
+    // const lastDay = new Date(now.getFullYear() + 1, 0);
+    // setEndDate(lastDay.getTime());
 
     if (props.initialDate === '') {
       // setCurrentDate(moment(new Date()).format('YYYY-MM-DD'));
@@ -87,7 +87,7 @@ const CalendarPicker = props => {
           textDayHeaderFontWeight: '700',
           textMonthFontWeight: '700',
         }}
-        disabledDaysIndexes={[0, 1, 2, 3, 4, 5, 6]}
+        // disabledDaysIndexes={[0, 1, 2, 3, 4, 5, 6]}
         markedDates={{
           [currentDate]: {
             selected: true,
@@ -101,6 +101,7 @@ const CalendarPicker = props => {
         onDayPress={day => {
           setCurrentDateCalendar(day.dateString, day);
         }}
+        maxDate={new Date()}
       />
     </View>
   );
