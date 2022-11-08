@@ -1,4 +1,4 @@
-import React, { Component, useState, useContext, useEffect } from 'react';
+import React, {Component, useState, useContext, useEffect} from 'react';
 import {
   View,
   SafeAreaView,
@@ -14,12 +14,12 @@ import {
   RefreshControl,
   AppState,
 } from 'react-native';
-import { Svg, Image as ImageSvg, SvgUri } from 'react-native-svg';
-import { TextInput, Button, IconButton } from 'react-native-paper';
+import {Svg, Image as ImageSvg, SvgUri} from 'react-native-svg';
+import {TextInput, Button, IconButton} from 'react-native-paper';
 import moment from 'moment-timezone';
 import RenderHTML from 'react-native-render-html';
 import messaging from '@react-native-firebase/messaging';
-import GoogleFit, { Scopes } from 'react-native-google-fit';
+import GoogleFit, {Scopes} from 'react-native-google-fit';
 import AppleHealthKit, {
   HealthValue,
   HealthKitPermissions,
@@ -29,9 +29,9 @@ import AppleHealthKit, {
 // import SplashScreen from 'react-native-splash-screen';
 
 // styles
-import { COLORS } from '../../../assets/styles/imports/variables';
-import { GLOBAL_STYLE } from '../../../assets/styles/global-style';
-import { STYLE } from './style';
+import {COLORS} from '../../../assets/styles/imports/variables';
+import {GLOBAL_STYLE} from '../../../assets/styles/global-style';
+import {STYLE} from './style';
 
 // images
 import ArrowRightSvg from '../../../assets/images/imports/icons/arrow-right.svg';
@@ -53,14 +53,14 @@ import {
 import NavigationService from '../../../navigation/navigation-service';
 
 // redux
-import { AuthContext } from '../../../redux/store';
+import {AuthContext} from '../../../redux/store';
 
 // navigation
-import { useIsFocused, useNavigation } from '@react-navigation/native';
+import {useIsFocused, useNavigation} from '@react-navigation/native';
 
 // utils
-import { getData, storeData } from '../../../utils/helper/localStorage';
-import { SURVEY_QUIZ } from '../../../services/service';
+import {getData, storeData} from '../../../utils/helper/localStorage';
+import {SURVEY_QUIZ} from '../../../services/service';
 import ANSWER_API from '../../../utils/helper/API/ANSWER_API';
 import SURVEY_API from '../../../utils/helper/API/SURVEY_API';
 import SURVEY_QUESTION_API from '../../../utils/helper/API/SURVEY_QUESTION_API';
@@ -68,12 +68,12 @@ import USER_HEALTH_API from '../../../utils/helper/API/USER_HEALTH_API';
 
 const HomeScreen = () => {
   const navigation = useNavigation();
-  const { width } = useWindowDimensions();
+  const {width} = useWindowDimensions();
 
   const isFocused = useIsFocused();
 
-  const { dispatch } = useContext(AuthContext);
-  const { loginState } = useContext(AuthContext);
+  const {dispatch} = useContext(AuthContext);
+  const {loginState} = useContext(AuthContext);
 
   const [date, setDate] = useState(null);
   const [hours, setHours] = useState(0);
@@ -161,8 +161,11 @@ const HomeScreen = () => {
 
         for (let index = 0; index < results.length; index++) {
           let data = results[0];
-        
-          if (data.endDate.substring(0,10) === new Date().toISOString().substring(0,10)) {
+
+          if (
+            data.endDate.substring(0, 10) ===
+            new Date().toISOString().substring(0, 10)
+          ) {
             dispatch({
               type: 'SET_STEPS_COUNT',
               steps: Math.round(data.value),
@@ -209,7 +212,7 @@ const HomeScreen = () => {
             if (
               i + 1 < res.length &&
               parseStartDateResult <
-              Date.parse(`${res[i + 1].endDate.slice(0, -5)}Z`)
+                Date.parse(`${res[i + 1].endDate.slice(0, -5)}Z`)
             ) {
               console.log('in 3');
               sleepTotal -=
@@ -226,7 +229,7 @@ const HomeScreen = () => {
 
         msToTime(sleepTotal);
 
-        dispatch({ type: 'SET_SLEEP_COUNT', sleep: sleepTotal });
+        dispatch({type: 'SET_SLEEP_COUNT', sleep: sleepTotal});
         dispatch({
           type: 'HEALTH_CHECK_PERMISSIONS',
           permissions: true,
@@ -247,7 +250,7 @@ const HomeScreen = () => {
         if (authResult.success) {
           // dispatch('AUTH_SUCCESS');
           console.log('Auth Success');
-          dispatch({ type: 'HEALTH_CHECK_PERMISSIONS', permissions: true });
+          dispatch({type: 'HEALTH_CHECK_PERMISSIONS', permissions: true});
           storeData('@healthPermissions', true);
 
           var today = new Date();
@@ -336,7 +339,7 @@ const HomeScreen = () => {
 
             msToTime(sleepTotal);
 
-            dispatch({ type: 'SET_SLEEP_COUNT', sleep: sleepTotal });
+            dispatch({type: 'SET_SLEEP_COUNT', sleep: sleepTotal});
             setIsLoading(false);
             setRefreshing(false);
           };
@@ -346,7 +349,7 @@ const HomeScreen = () => {
           // if successfully authorized, fetch data
         } else {
           console.log('AUTH DENIED', authResult.message);
-          dispatch({ type: 'HEALTH_CHECK_PERMISSIONS', permissions: false });
+          dispatch({type: 'HEALTH_CHECK_PERMISSIONS', permissions: false});
           storeData('@healthPermissions', false);
           setIsLoading(false);
           // dispatch('AUTH_DENIED', authResult.message);
@@ -424,7 +427,7 @@ const HomeScreen = () => {
       if (_data.status === 'success') {
         _id = _data.id;
         storeData('@userHealthId', _data.id);
-        dispatch({ type: 'USER_HEALTH_ID', userHealthId: _data.id });
+        dispatch({type: 'USER_HEALTH_ID', userHealthId: _data.id});
       } else {
         _id = null;
       }
@@ -445,7 +448,7 @@ const HomeScreen = () => {
         console.log('NEW ENTRY CREATED: ', _data);
         if (_data.status === 'success') {
           storeData('@userHealthId', _data.id);
-          dispatch({ type: 'USER_HEALTH_ID', userHealthId: _data.id });
+          dispatch({type: 'USER_HEALTH_ID', userHealthId: _data.id});
         }
       } else {
         let obj = {
@@ -461,7 +464,7 @@ const HomeScreen = () => {
 
         console.log(_data.status, _data);
       }
-    } catch (error) { }
+    } catch (error) {}
   };
 
   // Fetch pending survey's from database
@@ -484,21 +487,21 @@ const HomeScreen = () => {
           );
           setDate(data.list[0].created_at);
 
-          dispatch({ type: 'CURRENT_QUIZ', currentQuiz: data.currentQuiz });
+          dispatch({type: 'CURRENT_QUIZ', currentQuiz: data.currentQuiz});
           storeData('@currentQuiz', data.currentQuiz);
 
           // Setting survey status to pending
-          dispatch({ type: 'SURVEY_STATUS', inProgress: true });
+          dispatch({type: 'SURVEY_STATUS', inProgress: true});
 
           let surveyId = data?.list[0].survey_id;
           console.log('SURVEY_ID', surveyId);
 
           // Store surveyId in local-storage & dispatch currentSurveyId
           storeData('@currentSurveyId', surveyId);
-          dispatch({ type: 'CURRENT_SURVEY_ID', currentSurveyId: surveyId });
+          dispatch({type: 'CURRENT_SURVEY_ID', currentSurveyId: surveyId});
 
           let ansId = data?.list[0]._id;
-          dispatch({ type: 'ANSWER_ID', answerId: ansId });
+          dispatch({type: 'ANSWER_ID', answerId: ansId});
           storeData('@answerId', ansId);
 
           // const obj = data.list[0];
@@ -525,13 +528,13 @@ const HomeScreen = () => {
           console.log('SURVEY_QUESTION_API.SURVEY_QUESTION', _data);
 
           if (_data.status === 'success') {
-            dispatch({ type: 'SURVEY_LENGTH', surveyLength: _data.list.length });
+            dispatch({type: 'SURVEY_LENGTH', surveyLength: _data.list.length});
           }
         } else {
           console.log('No pending survey found 👍');
         }
       }
-    } catch (error) { }
+    } catch (error) {}
   };
 
   useEffect(() => {
@@ -550,7 +553,7 @@ const HomeScreen = () => {
         }
 
         console.log('CURRENT SURVEY ID FROM LOCAL-STORAGE', res);
-        dispatch({ type: 'CURRENT_SURVEY_ID', currentSurveyId: res });
+        dispatch({type: 'CURRENT_SURVEY_ID', currentSurveyId: res});
       })
       .catch(err => console.log('Error: ', err));
     getData('@answerId')
@@ -560,7 +563,7 @@ const HomeScreen = () => {
         }
 
         console.log('CURRENT ANSWER ID FROM LOCAL-STORAGE', res);
-        dispatch({ type: 'ANSWER_ID', answerId: res });
+        dispatch({type: 'ANSWER_ID', answerId: res});
       })
       .catch(err => console.log('Error: ', err));
 
@@ -569,16 +572,25 @@ const HomeScreen = () => {
         if (res == null) {
           res = false;
         }
-        dispatch({ type: 'SURVEY_STATUS', inProgress: res });
+        dispatch({type: 'SURVEY_STATUS', inProgress: res});
       })
       .catch(err => console.log('Error: ', err));
 
-    getData('@currentQuiz')
+    getData('@quizCount')
       .then(res => {
         if (res == null) {
           res = 0;
         }
-        dispatch({ type: 'CURRENT_QUIZ', currentQuiz: res + 1 });
+        dispatch({type: 'CURRENT_QUIZ', currentQuiz: res + 1});
+      })
+      .catch(err => console.log('Error: ', err));
+
+    getData('@quizCount')
+      .then(res => {
+        if (res == null) {
+          res = 0;
+        }
+        dispatch({type: 'QUIZ_COUNT', quizCount: res});
       })
       .catch(err => console.log('Error: ', err));
 
@@ -587,7 +599,7 @@ const HomeScreen = () => {
         if (res == null) {
           res = false;
         }
-        dispatch({ type: 'SURVEY_COMPLETE_STATUS', isCompleted: res });
+        dispatch({type: 'SURVEY_COMPLETE_STATUS', isCompleted: res});
       })
       .catch(err => console.log('Error: ', err));
 
@@ -596,7 +608,7 @@ const HomeScreen = () => {
         if (res == null) {
           res = null;
         }
-        dispatch({ type: 'LAST_SUBMITTED_SURVEY', lastSubmittedSurvey: res });
+        dispatch({type: 'LAST_SUBMITTED_SURVEY', lastSubmittedSurvey: res});
       })
       .catch(err => console.log('Error: ', err));
 
@@ -606,7 +618,7 @@ const HomeScreen = () => {
         if (res == null) {
           res = 20;
         }
-        dispatch({ type: 'SURVEY_LENGTH', surveyLength: res });
+        dispatch({type: 'SURVEY_LENGTH', surveyLength: res});
       })
       .catch(err => console.log('Error: ', err));
 
@@ -615,7 +627,7 @@ const HomeScreen = () => {
         if (res == null) {
           res = null;
         }
-        dispatch({ type: 'CACHE_DATA_ID', cacheDataId: res });
+        dispatch({type: 'CACHE_DATA_ID', cacheDataId: res});
       })
       .catch(err => console.log('Error: ', err));
 
@@ -624,7 +636,7 @@ const HomeScreen = () => {
         if (res == null) {
           res = null;
         }
-        dispatch({ type: 'CACHE_DATA_DATE', cacheSListDate: res });
+        dispatch({type: 'CACHE_DATA_DATE', cacheSListDate: res});
       })
       .catch(err => console.log('Error: ', err));
 
@@ -633,7 +645,7 @@ const HomeScreen = () => {
         if (res == null) {
           res = false;
         }
-        dispatch({ type: 'UPDATE_BADGE_STATUS', badgeStatus: res });
+        dispatch({type: 'UPDATE_BADGE_STATUS', badgeStatus: res});
       })
       .catch(err => console.log('Error: ', err));
 
@@ -642,7 +654,7 @@ const HomeScreen = () => {
         if (res == null) {
           res = null;
         }
-        dispatch({ type: 'USER_HEALTH_ID', userHealthId: res });
+        dispatch({type: 'USER_HEALTH_ID', userHealthId: res});
       })
       .catch(err => console.log('Error: ', err));
 
@@ -651,7 +663,7 @@ const HomeScreen = () => {
         if (res == null) {
           res = null;
         }
-        dispatch({ type: 'RESUME_SURVEY_DATE', resumeSurveyDate: res });
+        dispatch({type: 'RESUME_SURVEY_DATE', resumeSurveyDate: res});
       })
       .catch(err => console.log('Error: ', err));
 
@@ -778,16 +790,16 @@ const HomeScreen = () => {
                 </Text>
               </View>
               <View style={[STYLE.titleWrap, STYLE.titleInfo]}>
-                {console.log(
+                {/* {console.log(
                   'InfoModal Test: ',
                   steps < 1 || stepsData.length < 1,
                   steps,
                   stepsData.length,
-                )}
+                )} */}
                 <Text style={[STYLE.title]}>Today</Text>
                 {(steps < 1 || stepsData.length < 1) && (
                   <IconButton
-                    icon={({ color, size }) => (
+                    icon={({color, size}) => (
                       <InfoSvg width={size} height={size} />
                     )}
                     size={20}
@@ -825,7 +837,7 @@ const HomeScreen = () => {
                       color={COLORS.primaryColor}
                       labelColor={COLORS.primaryColor}
                       size="small"
-                      style={{ width: 112 }}
+                      style={{width: 112}}
                       onPress={() => {
                         Platform.OS === 'android'
                           ? androidHealthCheck()
@@ -873,7 +885,7 @@ const HomeScreen = () => {
                 )}
               </View>
             </View>
-            <View style={{ height: 100 }}></View>
+            <View style={{height: 100}}></View>
           </ScrollView>
           {loginState.inProgress === true ? (
             <View style={[STYLE.btnWrap]}>
@@ -883,7 +895,7 @@ const HomeScreen = () => {
                 color={COLORS.primaryColor}
                 labelColor={COLORS.whiteColor}
                 size="default"
-                contentStyle={{ flexDirection: 'row-reverse' }}
+                contentStyle={{flexDirection: 'row-reverse'}}
                 icon={<ArrowRightSvg />}
                 onPress={() => {
                   console.log(
@@ -905,7 +917,7 @@ const HomeScreen = () => {
                 color={COLORS.primaryColor}
                 labelColor={COLORS.whiteColor}
                 size="default"
-                contentStyle={{ flexDirection: 'row-reverse' }}
+                contentStyle={{flexDirection: 'row-reverse'}}
                 icon={<ArrowRightSvg />}
                 onPress={() => {
                   NavigationService.navigate('survey-list-screen');

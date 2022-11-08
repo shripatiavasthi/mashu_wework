@@ -9,6 +9,7 @@ export const initialState = {
   inProgress: false,
   isCompleted: false,
   currentQuiz: 0,
+  quizCount: 0,
   currentSurveyId: null,
   answerId: null,
   lastSubmittedSurvey: null,
@@ -154,6 +155,13 @@ export const loginReducer = (prevState, action) => {
       return {
         ...prevState,
         resumeSurveyDate: action.resumeSurveyDate,
+      };
+      break;
+
+    case 'QUIZ_COUNT':
+      return {
+        ...prevState,
+        quizCount: action.quizCount,
       };
       break;
   }

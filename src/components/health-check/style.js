@@ -25,48 +25,50 @@ export const STYLE = StyleSheet.create({
     shadowOpacity: 0.1,
     shadowRadius: 3.84,
     elevation: 5,
-    flexDirection: "row",
-    alignItems: "center",
-    marginBottom: 16
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 16,
   },
   listAvtarWrap: {
-    width: 50
+    width: 50,
   },
   listContentWrap: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    width: "78%",
-    marginLeft: 24
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    width: '78%',
+    marginLeft: 24,
   },
   textRight: {
-    textAlign: "right"
+    textAlign: 'right',
+    paddingRight: 10,
   },
   titleWrap: {
-    flexDirection: "row",
-    alignItems: "center" 
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingRight: 10,
   },
   title: {
     fontSize: FONT_SIZE_16,
     color: COLORS.blackColor,
-    fontWeight: "700",
-    fontFamily: FONT_REGULAR
+    fontWeight: '700',
+    fontFamily: FONT_REGULAR,
   },
   titleBold: {
     fontSize: FONT_SIZE_18,
-    fontWeight: "900",
-    fontFamily: FONT_REGULAR
+    fontWeight: '900',
+    fontFamily: FONT_REGULAR,
   },
   subTitleReg: {
     fontSize: FONT_SIZE_14,
     color: COLORS.textColor,
-    fontWeight: "600",
+    fontWeight: '600',
     fontFamily: FONT_REGULAR,
   },
   overline: {
     fontSize: FONT_SIZE_12,
     color: COLORS.textColor,
-    fontWeight: "400",
-    fontFamily: FONT_REGULAR
-  }
+    fontWeight: '400',
+    fontFamily: FONT_REGULAR,
+  },
 });

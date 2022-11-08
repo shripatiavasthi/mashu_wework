@@ -18,8 +18,8 @@ export const STYLE = StyleSheet.create({
     alignItems: 'center',
   },
   image: {
-    width: 355,
-    height: 223,
+    width: 315,
+    height: 200,
     borderRadius: 15,
     resizeMode: 'cover',
   },
