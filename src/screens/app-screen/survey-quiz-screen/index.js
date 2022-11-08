@@ -260,14 +260,15 @@ const SurveyQuizScreen = props => {
       loginState.quizCount,
     );
     if (currentQuiz == 0) {
-      dispatch({type: 'CURRENT_QUIZ', currentQuiz: loginState.quizCount + 1});
+      dispatch({type: 'CURRENT_QUIZ', currentQuiz: loginState.quizCount});
       NavigationService.navigate('survey-list-screen');
     } else {
       setCurrentQuiz(currentQuiz - 1);
       storeData('@currentQuiz', currentQuiz);
       storeData('@surveyStatus', true);
       dispatch({type: 'SURVEY_STATUS', inProgress: true});
-      dispatch({type: 'CURRENT_QUIZ', currentQuiz: currentQuiz - 1});
+      //! dispatch({type: 'CURRENT_QUIZ', currentQuiz: currentQuiz - 1});
+      !dispatch({type: 'CURRENT_QUIZ', currentQuiz: loginState.quizCount});
       dispatch({
         type: 'RESUME_SURVEY_DATE',
         resumeSurveyDate: Date.now(),
