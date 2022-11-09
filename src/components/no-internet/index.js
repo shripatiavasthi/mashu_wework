@@ -39,16 +39,16 @@ const NoInternet = () => {
           </Text>
         </View>
         <View style={[NO_INTERNET_STYLE.btnWrap]}>
-            <Btn
-                label="Retry"
-                mode="contained"
-                color={COLORS.primaryColor}
-                labelColor={COLORS.primaryDarkColor}
-                size="default"
-                onPress={() => {
-                    checkInternet();
-                }}
-            />
+          <Btn
+            label="Retry"
+            mode="contained"
+            color={COLORS.primaryColor}
+            labelColor={COLORS.whiteColor}
+            size="default"
+            onPress={() => {
+              checkInternet();
+            }}
+          />
         </View>
       </View>
     </SafeAreaView>

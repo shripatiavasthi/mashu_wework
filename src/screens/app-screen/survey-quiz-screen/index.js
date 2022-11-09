@@ -111,7 +111,7 @@ const SurveyQuizScreen = props => {
         }
       });
 
-      console.log('tempList', tempList);
+      // console.log('tempList', tempList);
       setSurveyQuizList(tempList);
       dispatch({type: 'SURVEY_LENGTH', surveyLength: tempList.length});
       storeData('@surveyLength', tempList.length);
@@ -121,6 +121,14 @@ const SurveyQuizScreen = props => {
 
   useEffect(() => {
     setLoading(true);
+    console.log(
+      'QuizScreen',
+      'currentQuiz',
+      loginState.currentQuiz,
+      '|',
+      'quizCount',
+      loginState.quizCount,
+    );
     if (props.route.params.id) {
       console.log('NEW SURVEY');
       let surveyId = props.route.params.id;
@@ -168,8 +176,10 @@ const SurveyQuizScreen = props => {
           dispatch({type: 'SURVEY_LENGTH', surveyLength: _data.list.length});
           storeData('@surveyLength', _data.list.length);
           console.log('CachedDataListLength: ', _data.list.length);
-          setCurrentQuiz(quiz);
+          setCurrentQuiz(quiz + 1);
           setLoading(false);
+          dispatch({type: QUIZ_COUNT, quizCount: quiz});
+          storeData('@quizCount', quiz);
           dispatch({type: 'CACHE_DATA_ID', cacheDataId: _data.dataId});
           storeData('@cacheDataId', _data.dataId);
           storeData('@currentSurveyJSON', _data.list);
@@ -180,34 +190,38 @@ const SurveyQuizScreen = props => {
     console.log(loginState.answerId, ' <- ANSWER ID');
   }, []);
 
-  useEffect(() => {
-    console.log('⚠️SETERROR STATUS: ', error);
-    // check scroll indicator on sliderGroup
-    /* if (surveyQuizList[currentQuiz]?.question_type == 'slider_group') {
+  // useEffect(() => {
+  // console.log('⚠️SETERROR STATUS: ', error);
+  // check scroll indicator on sliderGroup
+  /* if (surveyQuizList[currentQuiz]?.question_type == 'slider_group') {
       setScrollDownIndicatorStatus(true);
     } else {
       setScrollDownIndicatorStatus(false);
     } */
-
-    // if (
-    //   surveyQuizList[currentQuiz]?.question_type === 'text' &&
-    //   surveyQuizList[currentQuiz]?.answer.length > 1
-    // ) {
-    //   console.log('Inside latest condition 🎉');
-    //   setError(false);
-    // } else {
-    //   setError(true);
-    // }
-  }, [currentQuiz]);
+  // if (
+  //   surveyQuizList[currentQuiz]?.question_type === 'text' &&
+  //   surveyQuizList[currentQuiz]?.answer.length > 1
+  // ) {
+  //   console.log('Inside latest condition 🎉');
+  //   setError(false);
+  // } else {
+  //   setError(true);
+  // }
+  // }, [currentQuiz]);
 
   // Store surveyList in db surveyId, username, date
   const storeSurveyList = async () => {
+    console.log(
+      'currentQuiz: loginState.quizCount,',
+      currentQuiz,
+      loginState.quizCount,
+    );
     if (loginState.cacheDataId != null) {
       let data = {
         dataId: loginState.cacheDataId,
         list: surveyQuizList,
         date: Date.now(),
-        currentQuiz: loginState.currentQuiz,
+        currentQuiz: loginState.quizCount, //! quizCount
       };
       console.log(data);
       const res = await CACHE_DATA_API.UPDATE_DATA(data, loginState.authToken);
@@ -219,7 +233,7 @@ const SurveyQuizScreen = props => {
         surveyId: loginState.currentSurveyId,
         username: loginState.username,
         date: Date.now(),
-        currentQuiz: loginState.currentQuiz,
+        currentQuiz: loginState.quizCount, //! quizCount
       };
       const res = await CACHE_DATA_API.POST_DATA(data, loginState.authToken);
 
@@ -248,16 +262,21 @@ const SurveyQuizScreen = props => {
 
   // previous quiz action
   const previousQuiz = () => {
-    console.log(currentQuiz);
+    console.log(
+      'currentQuiz, loginState.quizCount',
+      currentQuiz,
+      loginState.quizCount,
+    );
     if (currentQuiz == 0) {
-      dispatch({type: 'CURRENT_QUIZ', currentQuiz: currentQuiz});
+      dispatch({type: 'CURRENT_QUIZ', currentQuiz: loginState.quizCount});
       NavigationService.navigate('survey-list-screen');
     } else {
       setCurrentQuiz(currentQuiz - 1);
       storeData('@currentQuiz', currentQuiz);
       storeData('@surveyStatus', true);
       dispatch({type: 'SURVEY_STATUS', inProgress: true});
-      dispatch({type: 'CURRENT_QUIZ', currentQuiz: currentQuiz - 1});
+      //! dispatch({type: 'CURRENT_QUIZ', currentQuiz: currentQuiz - 1});
+      !dispatch({type: 'CURRENT_QUIZ', currentQuiz: loginState.quizCount});
       dispatch({
         type: 'RESUME_SURVEY_DATE',
         resumeSurveyDate: Date.now(),
@@ -273,6 +292,7 @@ const SurveyQuizScreen = props => {
       if (tempArr == 0) {
         setQuizModal(false);
         setCurrentQuiz(currentQuiz + 1);
+        dispatch({type: 'QUIZ_COUNT', quizCount: currentQuiz + 1}); //! quizCount
       } else setQuizModal(true);
     }
     if (surveyQuizList.length - 1 == currentQuiz) {
@@ -291,11 +311,15 @@ const SurveyQuizScreen = props => {
       storeSurveyList();
       dispatch({type: 'SURVEY_STATUS', inProgress: true});
       dispatch({type: 'CURRENT_QUIZ', currentQuiz: currentQuiz + 1});
+      dispatch({type: 'QUIZ_COUNT', quizCount: currentQuiz + 1}); //! quizCount
+
       storeData('@currentQuiz', currentQuiz);
+      storeData('@quizCount', currentQuiz); //! quizCount
       storeData('@surveyStatus', true);
       storeData('@currentSurveyJSON', surveyQuizList);
       if (surveyQuizList[currentQuiz].question_type !== 'slider_group') {
         setCurrentQuiz(currentQuiz + 1);
+        dispatch({type: 'QUIZ_COUNT', quizCount: currentQuiz + 1});
       }
       dispatch({type: 'RESUME_SURVEY_DATE', resumeSurveyDate: Date.now()});
       storeData('@resumeSurveyDate', Date.now());
@@ -411,7 +435,12 @@ const SurveyQuizScreen = props => {
 
           let data = [
             {
-              ans: surveyQuizList[currentQuiz].answer,
+              ans:
+                surveyQuizList[currentQuiz].question_type === 'calendar'
+                  ? moment(surveyQuizList[currentQuiz].answer).format(
+                      'MM-DD-YYYY',
+                    )
+                  : surveyQuizList[currentQuiz].answer,
               ansCode: surveyQuizList[currentQuiz].ans_code,
             },
           ];
@@ -494,7 +523,12 @@ const SurveyQuizScreen = props => {
               surveyId: loginState.currentSurveyId,
               username: loginState.username,
               ans_code: surveyQuizList[currentQuiz].ans_code,
-              ans: surveyQuizList[currentQuiz].answer,
+              ans:
+                surveyQuizList[currentQuiz].question_type === 'calendar'
+                  ? moment(surveyQuizList[currentQuiz].answer).format(
+                      'MM-DD-YYYY',
+                    )
+                  : surveyQuizList[currentQuiz].answer,
             };
             const response = await ANSWER_API.POST_ANSWER(
               data,
@@ -617,16 +651,16 @@ const SurveyQuizScreen = props => {
               contentInsetAdjustmentBehavior="automatic"
               showsVerticalScrollIndicator={false}
               onScroll={({nativeEvent}) => {
-                console.log(nativeEvent.contentOffset, 'height 1');
+                // console.log(nativeEvent.contentOffset, 'height 1');
                 isCloseToBottom(nativeEvent);
                 setContentOffset(nativeEvent.contentOffset);
               }}
               onContentSizeChange={(_, height) => {
-                console.log(height, 'height2');
+                // console.log(height, 'height2');
                 setContentSize(height);
               }}
               onLayout={e => {
-                console.log(e.nativeEvent.layout.height, 'height3');
+                // console.log(e.nativeEvent.layout.height, 'height3');
                 setScrollViewHeight(e.nativeEvent.layout.height);
               }}
               scrollEventThrottle={400}>
@@ -636,7 +670,9 @@ const SurveyQuizScreen = props => {
                     {surveyQuizList[currentQuiz]?.question_type ==
                       'calendar' && (
                       <CalendarPicker
-                        initialDate={surveyQuizList[currentQuiz].answer}
+                        initialDate={moment(
+                          surveyQuizList[currentQuiz].answer,
+                        ).format('YYYY-MM-DD')}
                         selectedDate={(val, dateString) => {
                           console.log(
                             val,
@@ -646,7 +682,7 @@ const SurveyQuizScreen = props => {
                           let newQuizList = [...surveyQuizList];
                           newQuizList[currentQuiz].answer = moment(
                             dateString.timestamp,
-                          ).format('MM-DD-YYYY');
+                          ).format('YYYY-MM-DD');
                           setSurveyQuizList(newQuizList);
                           setAnswer(dateString.timestamp);
                         }}
@@ -876,16 +912,16 @@ const SurveyQuizScreen = props => {
               </View>
             )}
           </View>
-          {console.log(
+          {/* {console.log(
             showScrollIndicator,
             showScrollDownBtn,
             'scrolltest console',
-          )}
-          {showScrollIndicator && showScrollDownBtn && (
-            <View style={[GLOBAL_STYLE.scrollDownBtnWrap]}>
-              {/* <ScrollDownIndicator trigger={scrollDownIndicatorStatus} /> */}
-            </View>
-          )}
+          )} */}
+          {/* {showScrollIndicator && showScrollDownBtn && ( */}
+          {/* // <View style={[GLOBAL_STYLE.scrollDownBtnWrap]}> */}
+          {/* <ScrollDownIndicator trigger={scrollDownIndicatorStatus} /> */}
+          {/* </View> */}
+          {/* // )} */}
           {/* {
             surveyQuizList[currentQuiz]?.question_type == "slider_group" && (
               <View
@@ -967,6 +1003,7 @@ const SurveyQuizScreen = props => {
           setQuizModal(false);
           if (tempArr.length > 0) {
             setCurrentQuiz(currentQuiz + 1);
+            dispatch({type: 'QUIZ_COUNT', quizCount: currentQuiz + 1});
           } else {
             setQuizModal(false);
           }
