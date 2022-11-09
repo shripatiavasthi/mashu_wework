@@ -538,6 +538,14 @@ const HomeScreen = () => {
   };
 
   useEffect(() => {
+    console.log(
+      'HomeScreen',
+      'currentQuiz',
+      loginState.currentQuiz,
+      '|',
+      'quizCount',
+      loginState.quizCount,
+    );
     healthDataSetup();
   }, []);
   useEffect(() => {
@@ -590,7 +598,7 @@ const HomeScreen = () => {
         if (res == null) {
           res = 0;
         }
-        dispatch({type: 'QUIZ_COUNT', quizCount: res});
+        dispatch({type: 'QUIZ_COUNT', quizCount: res + 1}); //! quizCount
       })
       .catch(err => console.log('Error: ', err));
 
@@ -867,7 +875,7 @@ const HomeScreen = () => {
                       onPress={() => {
                         console.log();
                         NavigationService.navigate('survey-quiz-screen', {
-                          currentQuiz: loginState.currentQuiz,
+                          currentQuiz: loginState.quizCount,
                           surveyId: loginState.currentSurveyId,
                         });
                       }}>
@@ -903,7 +911,7 @@ const HomeScreen = () => {
                     loginState.currentSurveyId,
                   );
                   NavigationService.navigate('survey-quiz-screen', {
-                    currentQuiz: loginState.currentQuiz,
+                    currentQuiz: loginState.quizCount,
                     surveyId: loginState.currentSurveyId,
                   });
                 }}

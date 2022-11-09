@@ -121,6 +121,14 @@ const SurveyQuizScreen = props => {
 
   useEffect(() => {
     setLoading(true);
+    console.log(
+      'QuizScreen',
+      'currentQuiz',
+      loginState.currentQuiz,
+      '|',
+      'quizCount',
+      loginState.quizCount,
+    );
     if (props.route.params.id) {
       console.log('NEW SURVEY');
       let surveyId = props.route.params.id;
