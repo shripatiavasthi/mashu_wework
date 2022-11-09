@@ -32,10 +32,17 @@ const CalendarPicker = props => {
 
     if (props.initialDate === '') {
       // setCurrentDate(moment(new Date()).format('YYYY-MM-DD'));
+      // setCurrentDate('');
       return;
     } else {
       setCurrentDate(props.initialDate);
     }
+
+    // console.log('====================================');
+    // console.log('props.initialDate', props.initialDate);
+    // console.log('====================================');
+    // console.log('currentDate', currentDate);
+    // console.log('====================================');
   }, []);
 
   const setCurrentDateCalendar = (val, dateString) => {
@@ -62,7 +69,15 @@ const CalendarPicker = props => {
 
   return (
     <View style={[STYLE.cardWrap]}>
+      {console.log(
+        'currentDate',
+        currentDate,
+        'props.initialDate',
+        props.initialDate,
+      )}
       <Calendar
+        current={props.initialDate}
+        initialDate={props.initialDate}
         markingType={'multi-dot'}
         style={{
           borderWidth: 0,
@@ -76,7 +91,8 @@ const CalendarPicker = props => {
           calendarBackground: COLORS.whiteColor,
           dayTextColor: COLORS.blackColor,
           selectedDayBackgroundColor: COLORS.primaryColor,
-          todayTextColor: COLORS.primaryColor,
+          todayTextColor: COLORS.blackColor,
+          todayBackgroundColor: COLORS.whiteColor,
           textDayFontFamily: FONT_REGULAR,
           selectedDayTextColor: COLORS.whiteColor,
           arrowColor: COLORS.blackColor,
@@ -92,6 +108,7 @@ const CalendarPicker = props => {
           [currentDate]: {
             selected: true,
             selectedColor: COLORS.blackColor,
+            color: COLORS.blackColor,
             marked: true,
             dotColor: '#50cebb',
           },
