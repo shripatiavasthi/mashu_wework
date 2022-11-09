@@ -276,7 +276,7 @@ const SurveyQuizScreen = props => {
       storeData('@surveyStatus', true);
       dispatch({type: 'SURVEY_STATUS', inProgress: true});
       //! dispatch({type: 'CURRENT_QUIZ', currentQuiz: currentQuiz - 1});
-      !dispatch({type: 'CURRENT_QUIZ', currentQuiz: loginState.quizCount});
+      dispatch({type: 'CURRENT_QUIZ', currentQuiz: loginState.quizCount});
       dispatch({
         type: 'RESUME_SURVEY_DATE',
         resumeSurveyDate: Date.now(),
@@ -670,9 +670,13 @@ const SurveyQuizScreen = props => {
                     {surveyQuizList[currentQuiz]?.question_type ==
                       'calendar' && (
                       <CalendarPicker
-                        initialDate={moment(
-                          surveyQuizList[currentQuiz].answer,
-                        ).format('YYYY-MM-DD')}
+                        initialDate={
+                          surveyQuizList[currentQuiz].answer === ''
+                            ? ''
+                            : moment(surveyQuizList[currentQuiz].answer).format(
+                                'YYYY-MM-DD',
+                              )
+                        }
                         selectedDate={(val, dateString) => {
                           console.log(
                             val,
