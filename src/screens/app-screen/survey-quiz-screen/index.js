@@ -292,7 +292,8 @@ const SurveyQuizScreen = props => {
       if (tempArr == 0) {
         setQuizModal(false);
         setCurrentQuiz(currentQuiz + 1);
-        dispatch({type: 'QUIZ_COUNT', quizCount: currentQuiz + 1}); //! quizCount
+        currentQuiz > loginState.quizCount &&
+          dispatch({type: 'QUIZ_COUNT', quizCount: currentQuiz + 1}); //! quizCount
       } else setQuizModal(true);
     }
     if (surveyQuizList.length - 1 == currentQuiz) {
@@ -311,15 +312,18 @@ const SurveyQuizScreen = props => {
       storeSurveyList();
       dispatch({type: 'SURVEY_STATUS', inProgress: true});
       dispatch({type: 'CURRENT_QUIZ', currentQuiz: currentQuiz + 1});
-      dispatch({type: 'QUIZ_COUNT', quizCount: currentQuiz + 1}); //! quizCount
+      currentQuiz > loginState.quizCount &&
+        dispatch({type: 'QUIZ_COUNT', quizCount: currentQuiz + 1}); //! quizCount
 
-      storeData('@currentQuiz', currentQuiz);
+      currentQuiz > loginState.quizCount &&
+        storeData('@currentQuiz', currentQuiz);
       storeData('@quizCount', currentQuiz); //! quizCount
       storeData('@surveyStatus', true);
       storeData('@currentSurveyJSON', surveyQuizList);
       if (surveyQuizList[currentQuiz].question_type !== 'slider_group') {
         setCurrentQuiz(currentQuiz + 1);
-        dispatch({type: 'QUIZ_COUNT', quizCount: currentQuiz + 1});
+        currentQuiz > loginState.quizCount &&
+          dispatch({type: 'QUIZ_COUNT', quizCount: currentQuiz + 1});
       }
       dispatch({type: 'RESUME_SURVEY_DATE', resumeSurveyDate: Date.now()});
       storeData('@resumeSurveyDate', Date.now());
@@ -1007,7 +1011,8 @@ const SurveyQuizScreen = props => {
           setQuizModal(false);
           if (tempArr.length > 0) {
             setCurrentQuiz(currentQuiz + 1);
-            dispatch({type: 'QUIZ_COUNT', quizCount: currentQuiz + 1});
+            currentQuiz > loginState.quizCount &&
+              dispatch({type: 'QUIZ_COUNT', quizCount: currentQuiz + 1});
           } else {
             setQuizModal(false);
           }
