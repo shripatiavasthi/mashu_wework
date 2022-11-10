@@ -65,8 +65,7 @@ const SurveyCompleteScreen = () => {
       <ScrollView
         style={[GLOBAL_STYLE.safeAreaView]}
         contentInsetAdjustmentBehavior="automatic"
-        showsVerticalScrollIndicator={false}
-      >
+        showsVerticalScrollIndicator={false}>
         <View style={[GLOBAL_STYLE.container]}>
           <View style={[STYLE.successCardWrap]}>
             <View style={[STYLE.imgWrap]}>
@@ -87,20 +86,6 @@ const SurveyCompleteScreen = () => {
                 size="default"
                 icon={<ArrowLeftSvg style={{marginLeft: 20}} />}
                 onPress={() => {
-                  dispatch({type: 'SURVEY_COMPLETE_STATUS', isCompleted: true});
-                  dispatch({type: 'SURVEY_STATUS', inProgress: false});
-                  storeData('@surveyCompleteStatus', true);
-                  storeData('@surveyStatus', false);
-                  removeData('@answerId')
-                    .then(res =>
-                      console.log('AnswerId removed from local-storage'),
-                    )
-                    .catch(error => console.log(error));
-                  dispatch({
-                    type: 'ANSWER_ID',
-                    answerId: null,
-                  });
-
                   NavigationService.navigate('home-screen');
                 }}
               />

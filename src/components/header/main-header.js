@@ -68,6 +68,24 @@ const MainHeader = props => {
       type: 'LOGOUT',
       username: null,
       authToken: null,
+      fcmToken: null,
+      permissions: false,
+      inProgress: false,
+      isCompleted: false,
+      currentQuiz: 0,
+      quizCount: 0,
+      currentSurveyId: null,
+      answerId: null,
+      lastSubmittedSurvey: null,
+      surveyLength: 20,
+      cacheDataId: null,
+      cacheSListDate: null,
+      steps: 0,
+      sleep: 0,
+      notificationUpdate: null,
+      badgeStatus: false,
+      userHealthId: null,
+      resumeSurveyDate: null,
     });
     const clearAll = async () => {
       try {
@@ -80,11 +98,6 @@ const MainHeader = props => {
     };
 
     clearAll();
-    removeData('@authToken')
-      .then(res =>
-        console.log('AuthToken removed from local-storage. Please re-login'),
-      )
-      .catch(error => console.log(error));
   };
 
   // homeRedirect app

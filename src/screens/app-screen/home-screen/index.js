@@ -476,7 +476,7 @@ const HomeScreen = () => {
       );
 
       let data = res.data;
-      console.log('data', data);
+      console.log('data ********', data);
       if (data.status === 'success') {
         if (data.list?.length > 0) {
           console.log('Pending survey found. Resuming survey....');
@@ -487,7 +487,10 @@ const HomeScreen = () => {
           );
           setDate(data.list[0].created_at);
 
-          dispatch({type: 'CURRENT_QUIZ', currentQuiz: data.currentQuiz});
+          // ! Important
+          dispatch({type: 'QUIZ_COUNT', quizCount: data.currentQuiz + 1});
+          storeData('@quizCount', data.currentQuiz);
+          dispatch({type: 'CURRENT_QUIZ', currentQuiz: data.currentQuiz + 1});
           storeData('@currentQuiz', data.currentQuiz);
 
           // Setting survey status to pending
@@ -534,18 +537,12 @@ const HomeScreen = () => {
           console.log('No pending survey found 👍');
         }
       }
-    } catch (error) {}
+    } catch (error) {
+      console.log(error);
+    }
   };
 
   useEffect(() => {
-    console.log(
-      'HomeScreen',
-      'currentQuiz',
-      loginState.currentQuiz,
-      '|',
-      'quizCount',
-      loginState.quizCount,
-    );
     healthDataSetup();
   }, []);
   useEffect(() => {
@@ -740,6 +737,16 @@ const HomeScreen = () => {
     // Function to update data in db
     // setIsLoading(false);
     loginState.permissions && postHealthData();
+    {
+      console.log(
+        'HomeScreen',
+        'currentQuiz',
+        loginState.currentQuiz,
+        '|',
+        'quizCount',
+        loginState.quizCount,
+      );
+    }
   }, [loginState.sleep, loginState.steps]);
 
   // const navigateToSettings = async() => {
@@ -856,6 +863,14 @@ const HomeScreen = () => {
                 </View>
               ) : (
                 <View style={[STYLE.healthCheckWrap]}>
+                  {console.log(
+                    'HomeScreen',
+                    'currentQuiz',
+                    loginState.currentQuiz,
+                    '|',
+                    'quizCount',
+                    loginState.quizCount,
+                  )}
                   <HealthCheckStep stepCount={loginState.steps} />
                   {console.log(hours, minutes)}
                   <HealthCheckSleep
@@ -906,10 +921,7 @@ const HomeScreen = () => {
                 contentStyle={{flexDirection: 'row-reverse'}}
                 icon={<ArrowRightSvg />}
                 onPress={() => {
-                  console.log(
-                    loginState.currentQuiz,
-                    loginState.currentSurveyId,
-                  );
+                  console.log(loginState.quizCount, loginState.currentSurveyId);
                   NavigationService.navigate('survey-quiz-screen', {
                     currentQuiz: loginState.quizCount,
                     surveyId: loginState.currentSurveyId,

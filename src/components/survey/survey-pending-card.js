@@ -34,9 +34,11 @@ const SurveyPendingCard = props => {
       'DATE & LENGTH',
       props,
       loginState.currentQuiz,
-      loginState.currentQuiz / props.length,
+      'props.length',
+      props.length,
+      loginState.quizCount / props.length,
     );
-  }, [props]);
+  }, [props, loginState.quizCount]);
 
   return (
     <View style={[STYLE.cardWrap]}>
