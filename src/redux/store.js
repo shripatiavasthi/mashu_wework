@@ -44,8 +44,26 @@ export const loginReducer = (prevState, action) => {
     case 'LOGOUT':
       return {
         ...prevState,
-        username: null,
-        authToken: null,
+        username: action.username,
+        authToken: action.authToken,
+        fcmToken: action.fcmToken,
+        permissions: action.permissions,
+        inProgress: action.inProgress,
+        isCompleted: action.isCompleted,
+        currentQuiz: action.currentQuiz,
+        quizCount: action.quizCount,
+        currentSurveyId: action.currentSurveyId,
+        answerId: action.answerId,
+        lastSubmittedSurvey: action.lastSubmittedSurvey,
+        surveyLength: action.surveyLength,
+        cacheDataId: action.cacheDataId,
+        cacheSListDate: action.cacheSListDate,
+        steps: action.steps,
+        sleep: action.sleep,
+        notificationUpdate: action.notificationUpdate,
+        badgeStatus: action.badgeStatus,
+        userHealthId: action.userHealthId,
+        resumeSurveyDate: action.resumeSurveyDate,
       };
       break;
 
