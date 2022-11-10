@@ -292,7 +292,7 @@ const SurveyQuizScreen = props => {
       if (tempArr == 0) {
         setQuizModal(false);
         setCurrentQuiz(currentQuiz + 1);
-        currentQuiz > loginState.quizCount &&
+        currentQuiz >= loginState.quizCount &&
           dispatch({type: 'QUIZ_COUNT', quizCount: currentQuiz + 1}); //! quizCount
       } else setQuizModal(true);
     }
@@ -312,17 +312,17 @@ const SurveyQuizScreen = props => {
       storeSurveyList();
       dispatch({type: 'SURVEY_STATUS', inProgress: true});
       dispatch({type: 'CURRENT_QUIZ', currentQuiz: currentQuiz + 1});
-      currentQuiz > loginState.quizCount &&
+      currentQuiz >= loginState.quizCount &&
         dispatch({type: 'QUIZ_COUNT', quizCount: currentQuiz + 1}); //! quizCount
 
-      currentQuiz > loginState.quizCount &&
+      currentQuiz >= loginState.quizCount &&
         storeData('@currentQuiz', currentQuiz);
       storeData('@quizCount', currentQuiz); //! quizCount
       storeData('@surveyStatus', true);
       storeData('@currentSurveyJSON', surveyQuizList);
       if (surveyQuizList[currentQuiz].question_type !== 'slider_group') {
         setCurrentQuiz(currentQuiz + 1);
-        currentQuiz > loginState.quizCount &&
+        currentQuiz >= loginState.quizCount &&
           dispatch({type: 'QUIZ_COUNT', quizCount: currentQuiz + 1});
       }
       dispatch({type: 'RESUME_SURVEY_DATE', resumeSurveyDate: Date.now()});
@@ -1011,7 +1011,7 @@ const SurveyQuizScreen = props => {
           setQuizModal(false);
           if (tempArr.length > 0) {
             setCurrentQuiz(currentQuiz + 1);
-            currentQuiz > loginState.quizCount &&
+            currentQuiz >= loginState.quizCount &&
               dispatch({type: 'QUIZ_COUNT', quizCount: currentQuiz + 1});
           } else {
             setQuizModal(false);
@@ -1033,13 +1033,52 @@ const SurveyQuizScreen = props => {
         }}
         btnRightOnPress={() => {
           setSurveyModal(false);
-          dispatch({type: 'SURVEY_COMPLETE_STATUS', isCompleted: true});
           postAnswerDB();
           storeSurveyList();
+          dispatch({type: 'SURVEY_COMPLETE_STATUS', isCompleted: true});
+          dispatch({type: 'QUIZ_COUNT', quizCount: 0});
+          dispatch({type: 'SURVEY_STATUS', inProgress: false});
+          dispatch({
+            type: 'ANSWER_ID',
+            answerId: null,
+          });
+          dispatch({
+            type: 'CURRENT_QUIZ',
+            currentQuiz: 0,
+          });
+          dispatch({
+            type: 'CURRENT_SURVEY_ID',
+            currentSurveyId: null,
+          });
+          dispatch({
+            type: 'ANSWER_ID',
+            answerId: null,
+          });
+          dispatch({
+            type: 'SURVEY_LENGTH',
+            surveyLength: 20,
+          });
+          dispatch({
+            type: 'CACHE_DATA_ID',
+            cacheDataId: null,
+          });
+          dispatch({type: 'CACHE_DATA_DATE', cacheSListDate: null});
+          dispatch({type: 'RESUME_SURVEY_DATE', resumeSurveyDate: null});
+
           removeData('@currentSurveyJSON');
           removeData('@cacheDataId');
           removeData('@cacheSurveyListDate');
           removeData('@currentSurveyId');
+          removeData('@surveyLength');
+          removeData('@resumeSurveyDate');
+          removeData('@quizCount');
+          removeData('@currentSurveyId');
+          removeData('@answerId')
+            .then(res => console.log('AnswerId removed from local-storage'))
+            .catch(error => console.log(error));
+
+          storeData('@surveyCompleteStatus', true);
+          storeData('@surveyStatus', false);
           NavigationService.navigate('survey-complete-screen');
         }}
       />
