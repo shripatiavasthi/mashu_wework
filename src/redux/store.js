@@ -22,6 +22,7 @@ export const initialState = {
   badgeStatus: false,
   userHealthId: null,
   resumeSurveyDate: null,
+  fetchLastSubmitted: false,
 };
 
 // * The reducer function that uses switch to check the type of action and returns data according to the state.
@@ -180,6 +181,13 @@ export const loginReducer = (prevState, action) => {
       return {
         ...prevState,
         quizCount: action.quizCount,
+      };
+      break;
+
+    case 'FETCH_LAST_SUBMITTED':
+      return {
+        ...prevState,
+        fetchLastSubmitted: action.fetchLastSubmitted,
       };
       break;
   }
