@@ -381,6 +381,7 @@ const HomeScreen = () => {
 
   // Fetch last submitted survey
   const fetchDate = async () => {
+    console.log('FetchDate running once again');
     try {
       const res = await ANSWER_API.GET_LAST_SUBMITTED_SURVEY(
         loginState.username,
@@ -547,7 +548,7 @@ const HomeScreen = () => {
   }, []);
   useEffect(() => {
     fetchDate();
-  }, [loginState.isCompleted]);
+  }, [loginState.fetchLastSubmitted]);
 
   useEffect(() => {
     // storeData('@surveyJSON', SURVEY_QUIZ).then(res => console.log('DATA SET'));
@@ -940,6 +941,10 @@ const HomeScreen = () => {
                 contentStyle={{flexDirection: 'row-reverse'}}
                 icon={<ArrowRightSvg />}
                 onPress={() => {
+                  dispatch({
+                    type: 'FETCH_LAST_SUBMITTED',
+                    fetchLastSubmitted: false,
+                  });
                   NavigationService.navigate('survey-list-screen');
                 }}
               />

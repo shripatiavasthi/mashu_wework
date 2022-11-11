@@ -86,6 +86,11 @@ const SurveyCompleteScreen = () => {
                 size="default"
                 icon={<ArrowLeftSvg style={{marginLeft: 20}} />}
                 onPress={() => {
+                  dispatch({
+                    type: 'FETCH_LAST_SUBMITTED',
+                    fetchLastSubmitted: true,
+                  });
+
                   NavigationService.navigate('home-screen');
                 }}
               />
