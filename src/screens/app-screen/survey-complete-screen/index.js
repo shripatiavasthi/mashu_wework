@@ -88,7 +88,7 @@ const SurveyCompleteScreen = () => {
                 onPress={() => {
                   dispatch({
                     type: 'FETCH_LAST_SUBMITTED',
-                    fetchLastSubmitted: false,
+                    fetchLastSubmitted: true,
                   });
 
                   NavigationService.navigate('home-screen');
