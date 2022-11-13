@@ -136,7 +136,7 @@ const SurveyQuizScreen = props => {
     } else {
       let surveyId = props.route.params.surveyId;
       let quiz = props.route.params.currentQuiz;
-      console.log('RESUME SURVEY');
+      console.log('RESUME SURVEY', quiz, surveyId);
       getData('@currentSurveyJSON')
         .then(res => {
           if (res != null) {
@@ -173,16 +173,19 @@ const SurveyQuizScreen = props => {
 
         if (_data.status === 'success') {
           setSurveyQuizList(_data.list);
+          storeData('@currentSurveyJSON', _data.list);
           dispatch({type: 'SURVEY_LENGTH', surveyLength: _data.list.length});
           storeData('@surveyLength', _data.list.length);
           console.log('CachedDataListLength: ', _data.list.length);
-          setCurrentQuiz(quiz + 1);
+          setCurrentQuiz(quiz);
           setLoading(false);
-          dispatch({type: QUIZ_COUNT, quizCount: quiz});
-          storeData('@quizCount', quiz);
+          // dispatch({type: 'QUIZ_COUNT', quizCount: quiz});
+          // storeData('@quizCount', quiz);
           dispatch({type: 'CACHE_DATA_ID', cacheDataId: _data.dataId});
+          // dispatch({type: 'RESUME_SURVEY_DATE', resumeSurveyDate: _data.date});
           storeData('@cacheDataId', _data.dataId);
-          storeData('@currentSurveyJSON', _data.list);
+          storeData('@surveyStatus', true);
+          // storeData('@resumeSurveyDate', _data.date);
         }
       };
     }
@@ -211,11 +214,7 @@ const SurveyQuizScreen = props => {
 
   // Store surveyList in db surveyId, username, date
   const storeSurveyList = async () => {
-    console.log(
-      'currentQuiz: loginState.quizCount,',
-      currentQuiz,
-      loginState.quizCount,
-    );
+    console.log('storeSurveyList', loginState.cacheDataId);
     if (loginState.cacheDataId != null) {
       let data = {
         dataId: loginState.cacheDataId,
@@ -317,7 +316,8 @@ const SurveyQuizScreen = props => {
 
       currentQuiz >= loginState.quizCount &&
         storeData('@currentQuiz', currentQuiz);
-      storeData('@quizCount', currentQuiz); //! quizCount
+      currentQuiz >= loginState.quizCount &&
+        storeData('@quizCount', currentQuiz); //! quizCount
       storeData('@surveyStatus', true);
       storeData('@currentSurveyJSON', surveyQuizList);
       if (surveyQuizList[currentQuiz].question_type !== 'slider_group') {

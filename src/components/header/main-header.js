@@ -86,6 +86,7 @@ const MainHeader = props => {
       badgeStatus: false,
       userHealthId: null,
       resumeSurveyDate: null,
+      fetchLastSubmitted: false,
     });
     const clearAll = async () => {
       try {
