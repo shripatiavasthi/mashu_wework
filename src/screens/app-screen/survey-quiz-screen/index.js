@@ -182,10 +182,10 @@ const SurveyQuizScreen = props => {
           // dispatch({type: 'QUIZ_COUNT', quizCount: quiz});
           // storeData('@quizCount', quiz);
           dispatch({type: 'CACHE_DATA_ID', cacheDataId: _data.dataId});
-          // dispatch({type: 'RESUME_SURVEY_DATE', resumeSurveyDate: _data.date});
+          dispatch({type: 'RESUME_SURVEY_DATE', resumeSurveyDate: _data.date});
           storeData('@cacheDataId', _data.dataId);
           storeData('@surveyStatus', true);
-          // storeData('@resumeSurveyDate', _data.date);
+          storeData('@resumeSurveyDate', _data.date);
         }
       };
     }
@@ -1016,6 +1016,8 @@ const SurveyQuizScreen = props => {
           } else {
             setQuizModal(false);
           }
+          dispatch({type: 'RESUME_SURVEY_DATE', resumeSurveyDate: Date.now()});
+          storeData('@resumeSurveyDate', Date.now());
           // NavigationService.navigate('home-screen');
         }}
       />
