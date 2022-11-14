@@ -65,6 +65,7 @@ export const loginReducer = (prevState, action) => {
         badgeStatus: action.badgeStatus,
         userHealthId: action.userHealthId,
         resumeSurveyDate: action.resumeSurveyDate,
+        fetchLastSubmitted: action.fetchLastSubmitted,
       };
       break;
 

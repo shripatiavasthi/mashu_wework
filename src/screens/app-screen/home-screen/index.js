@@ -485,8 +485,15 @@ const HomeScreen = () => {
             'DATE TAKEN FROM PENDING SURVEY FOR CACHE DATE',
             data,
             data.list[0].created_at,
+            data.currentQuiz,
           );
           setDate(data.list[0].created_at);
+
+          dispatch({
+            type: 'RESUME_SURVEY_DATE',
+            resumeSurveyDate: data.list[0].created_at,
+          });
+          storeData('@resumeSurveyDate', data.list[0].created_at);
 
           // ! Important
           dispatch({type: 'QUIZ_COUNT', quizCount: data.currentQuiz + 1});
@@ -496,6 +503,7 @@ const HomeScreen = () => {
 
           // Setting survey status to pending
           dispatch({type: 'SURVEY_STATUS', inProgress: true});
+          storeData('@surveyStatus', true);
 
           let surveyId = data?.list[0].survey_id;
           console.log('SURVEY_ID', surveyId);
@@ -587,6 +595,10 @@ const HomeScreen = () => {
         if (res == null) {
           res = 0;
         }
+
+        console.log('====================================');
+        console.log('@quizCount currentQuiz:', res);
+        console.log('====================================');
         dispatch({type: 'CURRENT_QUIZ', currentQuiz: res + 1});
       })
       .catch(err => console.log('Error: ', err));
@@ -596,6 +608,10 @@ const HomeScreen = () => {
         if (res == null) {
           res = 0;
         }
+
+        console.log('====================================');
+        console.log('@quizCount quizCount:', res);
+        console.log('====================================');
         dispatch({type: 'QUIZ_COUNT', quizCount: res + 1}); //! quizCount
       })
       .catch(err => console.log('Error: ', err));
@@ -746,6 +762,7 @@ const HomeScreen = () => {
         '|',
         'quizCount',
         loginState.quizCount,
+        loginState.cacheDataId,
       );
     }
   }, [loginState.sleep, loginState.steps]);
