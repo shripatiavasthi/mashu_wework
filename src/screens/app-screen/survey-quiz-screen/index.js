@@ -324,6 +324,8 @@ const SurveyQuizScreen = props => {
         setCurrentQuiz(currentQuiz + 1);
         currentQuiz >= loginState.quizCount &&
           dispatch({type: 'QUIZ_COUNT', quizCount: currentQuiz + 1});
+        dispatch({type: 'RESUME_SURVEY_DATE', resumeSurveyDate: Date.now()});
+        storeData('@resumeSurveyDate', Date.now());
       }
       dispatch({type: 'RESUME_SURVEY_DATE', resumeSurveyDate: Date.now()});
       storeData('@resumeSurveyDate', Date.now());
