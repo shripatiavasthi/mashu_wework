@@ -552,6 +552,7 @@ const HomeScreen = () => {
   };
 
   useEffect(() => {
+    console.log('****', 'date', date, '****');
     healthDataSetup();
   }, []);
   useEffect(() => {
@@ -767,6 +768,10 @@ const HomeScreen = () => {
     }
   }, [loginState.sleep, loginState.steps]);
 
+  useEffect(() => {
+    console.log('Changing Date');
+    setDate(loginState.resumeSurveyDate);
+  }, [loginState.resumeSurveyDate]);
   // const navigateToSettings = async() => {
   // Linking.openURL('App-Prefs:Privacy&path=HEALTH')
   // const healthAppUrl = 'x-apple-health://'
