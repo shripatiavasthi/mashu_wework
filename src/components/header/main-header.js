@@ -35,6 +35,7 @@ import NavigationService from '../../navigation/navigation-service';
 import {AuthContext} from '../../redux/store';
 import {removeData, storeData} from '../../utils/helper/localStorage';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import messaging from '@react-native-firebase/messaging';
 
 const MainHeader = props => {
   const navigation = useNavigation();
@@ -64,37 +65,43 @@ const MainHeader = props => {
   // logout app
   const handleLogout = () => {
     setLogoutModal(false);
-    dispatch({
-      type: 'LOGOUT',
-      username: null,
-      authToken: null,
-      fcmToken: null,
-      permissions: false,
-      inProgress: false,
-      isCompleted: false,
-      currentQuiz: 0,
-      quizCount: 0,
-      currentSurveyId: null,
-      answerId: null,
-      lastSubmittedSurvey: null,
-      surveyLength: 20,
-      cacheDataId: null,
-      cacheSListDate: null,
-      steps: 0,
-      sleep: 0,
-      notificationUpdate: null,
-      badgeStatus: false,
-      userHealthId: null,
-      resumeSurveyDate: null,
-      fetchLastSubmitted: false,
-    });
+
     const clearAll = async () => {
       try {
         await AsyncStorage.clear();
+        await messaging()
+          .deleteToken()
+          .then(() => {
+            console.log('Token Deleted.');
+          });
       } catch (e) {
         // clear error
       }
-
+      dispatch({
+        type: 'LOGOUT',
+        username: null,
+        authToken: null,
+        fcmToken: null,
+        permissions: false,
+        inProgress: false,
+        isCompleted: false,
+        currentQuiz: 0,
+        quizCount: 0,
+        currentSurveyId: null,
+        answerId: null,
+        lastSubmittedSurvey: null,
+        surveyLength: 20,
+        cacheDataId: null,
+        cacheSListDate: null,
+        steps: 0,
+        sleep: 0,
+        notificationUpdate: null,
+        badgeStatus: false,
+        userHealthId: null,
+        resumeSurveyDate: null,
+        fetchLastSubmitted: false,
+        refreshFCMToken: !loginState.refreshFCMToken,
+      });
       console.log('Done.');
     };
 
