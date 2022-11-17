@@ -112,6 +112,7 @@ const App = () => {
     const token = await messaging().getToken();
     const apnToken = await messaging().getAPNSToken();
     dispatch({type: 'FCM_TOKEN', fcmToken: token});
+
     console.log('FCM TOKEN ===>', token);
     console.log('APN TOKEN ===>', apnToken);
 
@@ -122,6 +123,8 @@ const App = () => {
     if (enabled) {
       console.log('Authorization status:', authStatus);
     }
+
+    console.log('loginState.fcmToken', loginState.fcmToken);
   }
 
   const iOSHealthCheck = () => {
@@ -370,6 +373,17 @@ const App = () => {
       })
       .catch(err => console.log('Error: ', err));
   }, []);
+
+  useEffect(() => {
+    console.log('Inside refreshFCMToken useEffect');
+    if (loginState.refreshFCMToken) {
+      console.log(loginState.refreshFCMToken, 'loginState.refreshFCMToken');
+      console.log('Inside refreshFCMToken if condition');
+
+      requestUserPermission();
+      dispatch({type: 'REFRESH_FCM_TOKEN', refreshFCMToken: false});
+    }
+  }, [loginState.refreshFCMToken]);
 
   return (
     <PaperProvider>
