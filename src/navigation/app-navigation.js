@@ -1,8 +1,8 @@
-import React, {useEffect} from 'react';
+import React, { useEffect } from 'react';
 
 // plugin
-import {NavigationContainer} from '@react-navigation/native';
-import {createStackNavigator} from '@react-navigation/stack';
+import { NavigationContainer } from '@react-navigation/native';
+import { createStackNavigator } from '@react-navigation/stack';
 
 // screens
 import HomeScreen from '../screens/app-screen/home-screen';
@@ -13,14 +13,14 @@ import NotificationListScreen from '../screens/app-screen/notification-screen/no
 import NotificationDetailsScreen from '../screens/app-screen/notification-screen/notification-detail';
 
 // navigation
-import {navigationRef} from './navigation-service';
+import { navigationRef } from './navigation-service';
 
 const Stack = createStackNavigator();
 
 const AppStack = props => {
-  const {userName, userToken, userType, subjectMatter, gender} = props;
+  const { userName, userToken, userType, subjectMatter, gender } = props;
 
-  useEffect(() => {}, []);
+  useEffect(() => { }, []);
 
   return (
     <NavigationContainer ref={navigationRef}>
@@ -43,7 +43,8 @@ const AppStack = props => {
           name="survey-quiz-screen"
           component={SurveyQuizScreen}
           options={{
-            headerShown: false,
+            headerShown: false, 
+            gestureEnabled: false
           }}
         />
         <Stack.Screen
