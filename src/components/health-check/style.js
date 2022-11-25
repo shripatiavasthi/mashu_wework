@@ -13,18 +13,20 @@ import {
 
 export const STYLE = StyleSheet.create({
   listWrap: {
+    borderWidth: 1,
     borderRadius: 12,
     backgroundColor: COLORS.whiteColor,
     paddingVertical: 12,
     paddingHorizontal: 6,
-    shadowColor: COLORS.shadowColor,
-    shadowOffset: {
-      width: 1,
-      height: 1,
-    },
-    shadowOpacity: 0.1,
-    shadowRadius: 3.84,
-    elevation: 5,
+    // shadowColor: COLORS.shadowColor,
+    // shadowOffset: {
+    //   width: 1,
+    //   height: 1,
+    // },
+    // shadowOpacity: 0.1,
+    // shadowRadius: 3.84,
+    // elevation: 5,
+    borderColor: COLORS.greyColor,
     flexDirection: 'row',
     alignItems: 'center',
     marginBottom: 16,

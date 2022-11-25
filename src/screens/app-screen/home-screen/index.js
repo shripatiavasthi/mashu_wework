@@ -955,7 +955,7 @@ const HomeScreen = () => {
           ) : (
             <View style={[STYLE.btnWrap]}>
               <Btn
-                label="    START SURVEY    "
+                label="    START    "
                 mode="contained"
                 color={COLORS.primaryColor}
                 labelColor={COLORS.whiteColor}

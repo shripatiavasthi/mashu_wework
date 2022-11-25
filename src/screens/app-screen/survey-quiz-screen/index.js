@@ -92,6 +92,8 @@ const SurveyQuizScreen = props => {
 
   const [surveyModal, setSurveyModal] = useState(false);
 
+  const [buttonLabel, setButtonLabel] = useState('Next');
+
   const fetchQuestions = async surveyId => {
     const res = await SURVEY_QUESTION_API.SURVEY_QUESTION(
       surveyId,
@@ -121,6 +123,12 @@ const SurveyQuizScreen = props => {
 
   useEffect(() => {
     setLoading(true);
+    console.log(
+      '      setButtonLabel Finish',
+      surveyQuizList.length - 1,
+      surveyQuizList.length,
+    );
+
     console.log(
       'QuizScreen',
       'currentQuiz',
@@ -192,6 +200,17 @@ const SurveyQuizScreen = props => {
 
     console.log(loginState.answerId, ' <- ANSWER ID');
   }, []);
+
+  useEffect(() => {
+    if (surveyQuizList.length - 1 == currentQuiz) {
+      console.log('====================================');
+      console.log('      setButtonLabel Finish');
+      console.log('====================================');
+      setButtonLabel('Finish');
+    } else {
+      setButtonLabel('Next');
+    }
+  }, [currentQuiz]);
 
   // useEffect(() => {
   // console.log('⚠️SETERROR STATUS: ', error);
@@ -296,6 +315,7 @@ const SurveyQuizScreen = props => {
       } else setQuizModal(true);
     }
     if (surveyQuizList.length - 1 == currentQuiz) {
+      setButtonLabel('Finish');
       setSurveyModal(true);
 
       // dispatch({type: 'SURVEY_COMPLETE_STATUS', isCompleted: true});
@@ -636,7 +656,7 @@ const SurveyQuizScreen = props => {
             )}
             <View style={[STYLE.titleWrap]}>
               <Text style={[STYLE.title]}>
-                {currentQuiz != 0 && currentQuiz + '. '}{' '}
+                {/* {currentQuiz != 0 && currentQuiz + '. '}{' '} */}
                 {surveyQuizList[currentQuiz]?.question_title}
               </Text>
               {surveyQuizList[currentQuiz]?.caption != '' && (
@@ -968,7 +988,7 @@ const SurveyQuizScreen = props => {
                     ? error
                     : checkForSelectedOptions(surveyQuizList[currentQuiz])
                 }
-                label={'Next'}
+                label={buttonLabel}
                 mode="contained"
                 color={COLORS.primaryColor}
                 labelColor={COLORS.whiteColor}
