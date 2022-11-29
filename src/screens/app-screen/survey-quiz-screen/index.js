@@ -287,7 +287,7 @@ const SurveyQuizScreen = props => {
     );
     if (currentQuiz == 0) {
       dispatch({type: 'CURRENT_QUIZ', currentQuiz: loginState.quizCount});
-      NavigationService.navigate('survey-list-screen');
+      NavigationService.navigate('home-screen');
     } else {
       setCurrentQuiz(currentQuiz - 1);
       storeData('@currentQuiz', currentQuiz);
