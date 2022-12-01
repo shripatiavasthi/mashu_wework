@@ -550,12 +550,34 @@ const HomeScreen = () => {
       console.log(error);
     }
   };
+  const fetchSurvey = async token => {
+    try {
+      console.log('fetchSurvey Inside');
+      const res = await SURVEY_API.SURVEY(token);
+      let _data = res.data;
+      console.log('fetchSurvey Inside', _data);
+      if (_data != null) {
+        console.log('fetchSurvey Inside #2', _data.list[0]);
+        // setSurveyList(_data?.list);
+        console.log('fetchSurvey', _data.list);
+        // setIsLoading(false);
+        storeData('@currentSurveyId', _data?.list[0]?._id);
+        dispatch({
+          type: 'CURRENT_SURVEY_ID',
+          currentSurveyId: _data?.list[0]?._id,
+        });
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
   useEffect(() => {
     console.log('****', 'date', date, '****');
     healthDataSetup();
   }, []);
   useEffect(() => {
+    fetchSurvey(loginState.authToken);
     fetchDate();
   }, [loginState.fetchLastSubmitted]);
 
@@ -896,11 +918,11 @@ const HomeScreen = () => {
                   )}
                   <HealthCheckStep stepCount={loginState.steps} />
                   {console.log(hours, minutes)}
-                  <HealthCheckSleep
+                  {/* <HealthCheckSleep
                     hour={hours}
                     minute={minutes}
                     sleepHour={24}
-                  />
+                  /> */}
                 </View>
               )}
             </View>
@@ -955,7 +977,7 @@ const HomeScreen = () => {
           ) : (
             <View style={[STYLE.btnWrap]}>
               <Btn
-                label="    START SURVEY    "
+                label="    START    "
                 mode="contained"
                 color={COLORS.primaryColor}
                 labelColor={COLORS.whiteColor}
@@ -967,7 +989,10 @@ const HomeScreen = () => {
                     type: 'FETCH_LAST_SUBMITTED',
                     fetchLastSubmitted: false,
                   });
-                  NavigationService.navigate('survey-list-screen');
+                  console.log('ONPRESS', loginState.currentSurveyId);
+                  navigation.navigate('survey-quiz-screen', {
+                    id: loginState.currentSurveyId,
+                  });
                 }}
               />
             </View>
