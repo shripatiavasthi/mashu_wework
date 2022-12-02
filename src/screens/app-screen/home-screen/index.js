@@ -977,12 +977,14 @@ const HomeScreen = () => {
           ) : (
             <View style={[STYLE.btnWrap]}>
               <Btn
-                label="    START    "
+                label="START"
                 mode="contained"
                 color={COLORS.primaryColor}
                 labelColor={COLORS.whiteColor}
                 size="default"
-                contentStyle={{flexDirection: 'row-reverse'}}
+                contentStyle={{
+                  flexDirection: 'row-reverse',
+                }}
                 icon={<ArrowRightSvg />}
                 onPress={() => {
                   dispatch({
