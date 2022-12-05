@@ -44,6 +44,7 @@ export const STYLE = StyleSheet.create({
   },
   sliderTextDetails: {
     flex: 1,
+    marginTop: 6,
   },
   sliderSubTextLeft: {
     left: -14,
