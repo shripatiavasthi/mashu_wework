@@ -58,7 +58,7 @@ const RangeSlider = props => {
       />
       <View style={STYLE.sliderTextWrap}>
         <View style={STYLE.sliderTextDetails}>
-          <Text style={[STYLE.labelText]}>{min}</Text>
+          {/* <Text style={[STYLE.labelText]}>{min}</Text> */}
           <Text
             style={[STYLE.sliderSubTextText, STYLE.sliderSubTextLeft]}
             numberOfLines={1}>
@@ -66,7 +66,7 @@ const RangeSlider = props => {
           </Text>
         </View>
         <View style={STYLE.sliderTextDetails}>
-          <Text style={[STYLE.labelText, {textAlign: 'right'}]}>{max}</Text>
+          {/* <Text style={[STYLE.labelText, {textAlign: 'right'}]}>{max}</Text> */}
           <Text
             style={[STYLE.sliderSubTextText, STYLE.sliderSubTextRight]}
             numberOfLines={1}>
