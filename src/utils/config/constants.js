@@ -1,6 +1,7 @@
 export default URL = {
   // * STAGING URL (testing)
-  BASE_URL_STAGING: 'http://3.232.132.91/api/v1',
+  BASE_URL_STAGING:
+    'http://ec2-13-233-14-58.ap-south-1.compute.amazonaws.com:8000/api/v1',
 
   // * PRODUCTION URL (production)
   // BASE_URL_PRODUCTION: 'http://3.232.132.91/api/v1',

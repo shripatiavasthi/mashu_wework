@@ -1,4 +1,4 @@
-import React, {useCallback, useState} from 'react';
+import React, {useCallback, useEffect, useState} from 'react';
 import {View, Text} from 'react-native';
 import Slider from 'rn-range-slider';
 
@@ -25,8 +25,12 @@ const RangeSlider = props => {
   const [min, setMin] = useState(props.min);
   const [max, setMax] = useState(props.max);
   const [floatingLabel, setFloatingLabel] = useState(false);
+  const [thumbStatus, setThumbStatus] = useState(false);
 
-  const renderThumb = useCallback(() => <Thumb />, []);
+  const renderThumb = useCallback(
+    () => <Thumb status={thumbStatus} />,
+    [thumbStatus],
+  );
   const renderRail = useCallback(() => <Rail />, []);
   const renderRailSelected = useCallback(() => <RailSelected />, []);
   const renderLabel = useCallback(value => <Label text={value} />, []);
@@ -39,6 +43,18 @@ const RangeSlider = props => {
     props.onChange(low, high);
   }, []);
 
+  useEffect(() => {
+    if (low <= props.value && props.isSelected) {
+      handleOnSliderTouchStart();
+    }
+  }, []);
+
+  const handleOnSliderTouchStart = useCallback((low, high) => {
+    console.log('low >>>', low, 'high >>>', high);
+    setThumbStatus(true);
+    props.onTouch(true);
+  }, []);
+
   return (
     <View style={STYLE.sliderWrap}>
       <Slider
@@ -49,12 +65,13 @@ const RangeSlider = props => {
         low={props.value}
         disableRange={rangeDisabled}
         floatingLabel={floatingLabel}
-        renderThumb={renderThumb}
+        renderThumb={() => renderThumb(false)}
         renderRail={renderRail}
         renderRailSelected={renderRailSelected}
-        renderLabel={renderLabel}
+        // renderLabel={renderLabel}
         renderNotch={renderNotch}
         onValueChanged={handleValueChange}
+        onSliderTouchStart={handleOnSliderTouchStart}
       />
       <View style={STYLE.sliderTextWrap}>
         <View style={STYLE.sliderTextDetails}>

@@ -1,5 +1,11 @@
-import React, {memo} from 'react';
-import {View, StyleSheet, Image} from 'react-native';
+import React, {useEffect, memo} from 'react';
+import {
+  View,
+  StyleSheet,
+  Image,
+  TouchableOpacity,
+  TouchableNativeFeedback,
+} from 'react-native';
 
 import {STYLE} from './style';
 import {COLORS} from '../../assets/styles/imports/variables';
@@ -9,9 +15,23 @@ import {GLOBAL_IMAGES} from '../../assets/images/global-images';
 const THUMB_RADIUS = 17;
 
 const Thumb = props => {
+  useEffect(() => {
+    console.log(
+      'ThumbComponent Status: ',
+      props.status,
+      props.status == true ? 'GLOBAL_IMAGES.thumb' : 'GLOBAL_IMAGES.thumb_grey',
+    );
+  }, []);
+
   return (
     // <View style={styles.root}/>
-    <Image source={GLOBAL_IMAGES.thumb} style={[STYLE.thumbImg]} {...props} />
+    <Image
+      source={
+        props.status == true ? GLOBAL_IMAGES.thumb : GLOBAL_IMAGES.thumb_grey
+      }
+      style={[STYLE.thumbImg]}
+      {...props}
+    />
   );
 };
 

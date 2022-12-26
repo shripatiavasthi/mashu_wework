@@ -9,6 +9,7 @@ import LoginScreen from '../screens/on-boarding-screen/login-screen/index';
 
 // navigation
 import {navigationRef} from './navigation-service';
+import DataPrivacy from '../components/data-privacy/data-privacy';
 
 const Stack = createStackNavigator();
 
@@ -23,6 +24,13 @@ const RootStack = props => {
         <Stack.Screen
           name="login-screen"
           component={LoginScreen}
+          options={{
+            headerShown: false,
+          }}
+        />
+        <Stack.Screen
+          name="data-use-screen"
+          component={DataPrivacy}
           options={{
             headerShown: false,
           }}

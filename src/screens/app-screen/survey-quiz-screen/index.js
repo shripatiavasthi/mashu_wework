@@ -327,7 +327,9 @@ const SurveyQuizScreen = props => {
       // removeData('@currentSurveyId');
       // NavigationService.navigate('survey-complete-screen');
     } else {
-      postAnswerDB();
+      if (surveyQuizList[currentQuiz].question_type !== 'slider_group') {
+        postAnswerDB();
+      }
       storeSurveyList();
       dispatch({type: 'SURVEY_STATUS', inProgress: true});
       dispatch({type: 'CURRENT_QUIZ', currentQuiz: currentQuiz + 1});
@@ -361,7 +363,7 @@ const SurveyQuizScreen = props => {
       return;
     } else if (obj?.question_type === 'slider_group') {
       return obj?.options.forEach(item => {
-        if (item.answer > 1) {
+        if (item.isSelected) {
           return false;
         } else {
           console.log(item.question_title);
@@ -733,6 +735,7 @@ const SurveyQuizScreen = props => {
                               </View>
                               <View style={[STYLE.sliderWrap]}>
                                 <RangeSlider
+                                  isSelected={item?.isSelected}
                                   value={item?.answer}
                                   min={item?.min_value}
                                   max={item?.max_value}
@@ -744,6 +747,19 @@ const SurveyQuizScreen = props => {
                                       index
                                     ].answer = low;
                                     setSurveyQuizList(newQuizList);
+                                  }}
+                                  onTouch={val => {
+                                    console.log('onTouch', val);
+                                    surveyQuizList[currentQuiz].options[
+                                      index
+                                    ].isSelected = val;
+
+                                    console.log(
+                                      'surveyQuizListSlider',
+                                      surveyQuizList[currentQuiz].options[
+                                        index
+                                      ],
+                                    );
                                   }}
                                 />
                               </View>
@@ -1008,7 +1024,9 @@ const SurveyQuizScreen = props => {
         isModalClose={val => {
           setQuizModal(val);
         }}
-        title={'Oops! It looks like you have not answered these questions...'}
+        title={
+          'Oops! It looks like you have not answered these questions that are still gray…'
+        }
         description={
           <React.Fragment>
             <View style={[STYLE.modalDescriptionWrap]}>
@@ -1040,6 +1058,7 @@ const SurveyQuizScreen = props => {
           }
           dispatch({type: 'RESUME_SURVEY_DATE', resumeSurveyDate: Date.now()});
           storeData('@resumeSurveyDate', Date.now());
+          postAnswerDB();
           // NavigationService.navigate('home-screen');
         }}
       />

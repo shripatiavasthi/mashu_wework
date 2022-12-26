@@ -24,6 +24,7 @@ export const initialState = {
   resumeSurveyDate: null,
   fetchLastSubmitted: false,
   refreshFCMToken: false,
+  dataUseStatus: false,
 };
 
 // * The reducer function that uses switch to check the type of action and returns data according to the state.
@@ -68,6 +69,7 @@ export const loginReducer = (prevState, action) => {
         resumeSurveyDate: action.resumeSurveyDate,
         fetchLastSubmitted: action.fetchLastSubmitted,
         refreshFCMToken: action.refreshFCMToken,
+        dataUseStatus: action.dataUseStatus,
       };
       break;
 
@@ -198,6 +200,13 @@ export const loginReducer = (prevState, action) => {
       return {
         ...prevState,
         refreshFCMToken: action.refreshFCMToken,
+      };
+      break;
+
+    case 'DATA_USE_STATUS':
+      return {
+        ...prevState,
+        dataUseStatus: action.dataUseStatus,
       };
       break;
   }

@@ -75,6 +75,9 @@ const LoginScreen = () => {
     // * Calling api on press and returning appropriate data accordingly.
     // loginAPI(userData)
     const authorize = async () => {
+      let username = '';
+      let authToken = '';
+      let dataStatus = null;
       try {
         const response = await USER_API.LOGIN(data);
         if (response) {
@@ -94,17 +97,44 @@ const LoginScreen = () => {
               .then(res => console.log('Username stored in local-storage'))
               .catch(err => console.log(err));
 
-            dispatch({
-              type: 'LOGIN',
-              username: data.username,
-              authToken: data.access_token,
-            });
+            username = data.username;
+            authToken = data.access_token;
 
             setLoading(false);
           } else {
             setErrorMessage(data.message);
             setLoading(false);
           }
+          const res = await USER_API.GET_DATA_USE_STATUS(data.access_token);
+          console.log('USER_API.GET_DATA_USE_STATUS');
+          if (res) {
+            let dataUseResponse = res.data;
+
+            console.log('checkForDataUseStatus:', dataUseResponse);
+            if (dataUseResponse.status === 'success') {
+              dataStatus = dataUseResponse?.data_status;
+              // dispatch({
+              //   type: 'DATA_USE_STATUS',
+              //   dataUseStatus: dataUseResponse?.data_status,
+              // });
+              storeData('@dataUseStatus', dataUseResponse?.data_status);
+            } else {
+              dispatch({
+                type: 'DATA_USE_STATUS',
+                dataUseStatus: false,
+              });
+              storeData('@dataUseStatus', false);
+            }
+          }
+          dispatch({
+            type: 'DATA_USE_STATUS',
+            dataUseStatus: dataStatus,
+          });
+          dispatch({
+            type: 'LOGIN',
+            username: username,
+            authToken: authToken,
+          });
         }
       } catch (err) {
         console.log(err);

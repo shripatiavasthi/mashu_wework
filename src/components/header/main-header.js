@@ -19,6 +19,7 @@ import {GLOBAL_IMAGES, GLOBAL_ICON} from '../../assets/images/global-images';
 import HomeSvg from '../../assets/images/imports/icons/home.svg';
 import NotificationSvg from '../../assets/images/imports/icons/notification.svg';
 import ProfileCircleSvg from '../../assets/images/imports/icons/profile-circle.svg';
+import DataUseSvg from '../../assets/images/imports/icons/data-use-icon.svg';
 
 // components
 import {SessionModal} from '../index';
@@ -45,6 +46,7 @@ const MainHeader = props => {
 
   const [homeModal, setHomeModal] = useState(false);
   const [notificationModal, setNotificationModal] = useState(false);
+  const [dataUseModal, setDataUseModal] = useState(false);
   const [logoutModal, setLogoutModal] = useState(false);
   const [isSurveyActive, setIsSurevyActive] = useState(props.inSurvey);
 
@@ -101,6 +103,7 @@ const MainHeader = props => {
         resumeSurveyDate: null,
         fetchLastSubmitted: false,
         refreshFCMToken: !loginState.refreshFCMToken,
+        dataUseStatus: false,
       });
       console.log('Done.');
     };
@@ -126,6 +129,18 @@ const MainHeader = props => {
         console.log('SUCCESS'),
       );
       NavigationService.navigate('notify-list-screen');
+    }
+  };
+
+  // dataUseRedirect app
+  const handleDataUseRedirect = () => {
+    if (isSurveyActive) {
+      setDataUseModal(true);
+    } else {
+      NavigationService.navigate('data-use-screen', {
+        status: true,
+        label: 'Back To The Home',
+      });
     }
   };
 
@@ -187,8 +202,21 @@ const MainHeader = props => {
             </View>
           )}
 
+          <View style={[STYLE.dataUseActionWrap]}>
+            <View style={[STYLE.dataUseBtnWrap]}>
+              <IconButton
+                icon={({color, size}) => (
+                  <DataUseSvg width={size} height={size} />
+                )}
+                size={26}
+                onPress={() => handleDataUseRedirect()}
+              />
+              <Text style={[STYLE.dataUseBtnText]}>Data Use</Text>
+            </View>
+          </View>
+
           <View style={[STYLE.notifyActionWrap]}>
-            <View style={[STYLE.notifyBtnWrap]}>
+            <View style={[STYLE.logoutBtnWrap]}>
               <IconButton
                 icon={({color, size}) => (
                   <ProfileCircleSvg width={size} height={size} />
@@ -232,6 +260,26 @@ const MainHeader = props => {
             btnRightOnPress={() => {
               setNotificationModal(false);
               NavigationService.navigate('notify-list-screen');
+            }}
+          />
+          <SessionModal
+            isModalOpen={dataUseModal}
+            isModalClose={val => {
+              setDataUseModal(val);
+            }}
+            title="Do you want redirect in-between of survey to data use screen?"
+            btnLeftLabel="No"
+            btnRightLabel="Yes"
+            isSingleBtn={false}
+            btnLeftOnPress={() => {
+              setDataUseModal(false);
+            }}
+            btnRightOnPress={() => {
+              setDataUseModal(false);
+              NavigationService.navigate('data-use-screen', {
+                status: true,
+                label: 'Back To The Home',
+              });
             }}
           />
           <SessionModal

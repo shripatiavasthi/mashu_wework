@@ -55,6 +55,8 @@ import {COLORS} from './src/assets/styles/imports/variables';
 //no internet
 import NoInternet from './src/components/no-internet';
 import {useNetInfo} from '@react-native-community/netinfo';
+import DataPrivacy from './src/components/data-privacy/data-privacy';
+import {getPixelSizeForLayoutSize} from 'react-native/Libraries/Utilities/PixelRatio';
 
 const App = () => {
   const netInfo = useNetInfo();
@@ -338,6 +340,23 @@ const App = () => {
         console.log('AUTH ERROR');
       });
   };
+  const getDataUseStatus = async token => {
+    const res = await USER_API.GET_DATA_USE_STATUS(token);
+    console.log('USER_API.GET_DATA_USE_STATUS checkForAuthToken', token, res);
+    if (res) {
+      let dataUseResponse = res.data;
+
+      console.log('checkForDataUseStatus:', dataUseResponse);
+      if (dataUseResponse.status === 'success') {
+        dispatch({
+          type: 'DATA_USE_STATUS',
+          dataUseStatus: dataUseResponse.data_status,
+        });
+        setAuth(false);
+        storeData('@dataUseStatus', dataUseResponse?.data_status);
+      }
+    }
+  };
 
   // function to check if user has authToken or not.
   const checkForAuthToken = async () => {
@@ -345,10 +364,9 @@ const App = () => {
       const data = await getData('@authToken');
       const user = await getData('@username');
       if (data != null && user != null) {
-        setAuth(false);
-        console.log('AUTH & USERNAME', user, data);
-
+        console.log('checkForAuthToken', user, data);
         dispatch({type: 'LOGIN', username: user, authToken: data});
+        getDataUseStatus(data);
       } else {
         setAuth(false);
       }
@@ -379,11 +397,16 @@ const App = () => {
     if (loginState.refreshFCMToken) {
       console.log(loginState.refreshFCMToken, 'loginState.refreshFCMToken');
       console.log('Inside refreshFCMToken if condition');
-
       requestUserPermission();
       dispatch({type: 'REFRESH_FCM_TOKEN', refreshFCMToken: false});
     }
   }, [loginState.refreshFCMToken]);
+
+  // useEffect(() => {
+  //   if (loginState.dataUseStatus) {
+  //     setAuth(false);
+  //   }
+  // }, [loginState.dataUseStatus]);
 
   return (
     <PaperProvider>
@@ -391,11 +414,14 @@ const App = () => {
         <AuthContext.Provider value={{loginState, dispatch}}>
           {
             // Check if user has authToken. If not then redirect to rootStack else appStack.
-
             auth ? (
               <Loader bgColor={COLORS.primaryColor} />
             ) : loginState.username != null && loginState.authToken != null ? (
-              <AppStack />
+              loginState?.dataUseStatus == false ? (
+                <DataPrivacy status={false} label={'Acknowledge'} />
+              ) : (
+                <AppStack />
+              )
             ) : (
               <RootStack />
             )
