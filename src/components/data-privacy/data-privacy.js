@@ -8,15 +8,22 @@ import {COLORS} from '../../assets/styles/imports/variables';
 // redux
 import {AuthContext} from '../../redux/store';
 
+// navigation
+import NavigationService from '../../navigation/navigation-service';
+
 // images
 import ArrowRightSvg from '../../assets/images/imports/icons/arrow-right.svg';
-import ArrowLeftSvg from '../../assets/images/imports/icons/arrow-left-white.svg';
+import ArrowLeftSvg from '../../assets/images/imports/icons/arrow-left.svg';
 import USER_API from '../../utils/helper/API/USER_API';
 import Btn from '../buttons/btn';
 import {useNavigation} from '@react-navigation/native';
-import navigationService from '../../navigation/navigation-service';
 import {GLOBAL_STYLE} from '../../assets/styles/global-style';
 import MainHeader from '../header/main-header';
+import {IconButton} from 'react-native-paper';
+import {
+  FONT_SIZE_20,
+  FONT_SIZE_24,
+} from '../../assets/styles/imports/typography';
 
 const DataPrivacy = props => {
   const {dispatch} = useContext(AuthContext);
@@ -78,11 +85,47 @@ const DataPrivacy = props => {
         style={[GLOBAL_STYLE.safeAreaView]}
         contentInsetAdjustmentBehavior="automatic"
         showsVerticalScrollIndicator={false}>
-        <View style={[GLOBAL_STYLE.container, STYLE.divider]}>
-          <View style={[STYLE.titleWrap]}>
-            <View style={[STYLE.titleWelcomeWrap]}>
-              <Text style={[STYLE.title]}>Welcome to GrittyWork!</Text>
-            </View>
+        <View style={[GLOBAL_STYLE.container, {marginVertical: 0}]}>
+          <View
+            style={[
+              STYLE.titleWrap,
+              status != false && {marginVertical: 0, marginBottom: 14},
+            ]}>
+            {status != false && (
+              <View
+                style={{
+                  marginLeft: -14,
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                }}>
+                <IconButton
+                  icon={({color, size}) => (
+                    <ArrowLeftSvg width={size} height={size} color={color} />
+                  )}
+                  color={COLORS.blackColor}
+                  size={24}
+                  onPress={() => {
+                    NavigationService.goBack();
+                  }}
+                />
+                <Text
+                  style={[
+                    STYLE.title,
+                    status != false && {fontSize: FONT_SIZE_20},
+                  ]}>
+                  Welcome to GrittyWork!
+                </Text>
+              </View>
+            )}
+            {status == false && (
+              <Text
+                style={[
+                  STYLE.title,
+                  status == false && {fontSize: FONT_SIZE_24},
+                ]}>
+                Welcome to GrittyWork!
+              </Text>
+            )}
           </View>
           <View style={[STYLE.titleWelcomeWrap]}>
             <Text style={[STYLE.titleLight]}>
@@ -102,28 +145,25 @@ const DataPrivacy = props => {
         <View style={{height: 100}}></View>
       </ScrollView>
 
-      <View style={[STYLE.btnWrap]}>
-        <Btn
-          label={label}
-          mode="contained"
-          color={COLORS.primaryColor}
-          labelColor={COLORS.whiteColor}
-          size="default"
-          contentStyle={{
-            flexDirection: status == true ? 'row' : 'row-reverse',
-          }}
-          icon={status == true ? <ArrowLeftSvg /> : <ArrowRightSvg />}
-          onPress={() => {
-            if (status == false) {
+      {status == false && (
+        <View style={[STYLE.btnWrap]}>
+          <Btn
+            label={label}
+            mode="contained"
+            color={COLORS.primaryColor}
+            labelColor={COLORS.whiteColor}
+            size="default"
+            contentStyle={{
+              flexDirection: 'row-reverse',
+            }}
+            icon={<ArrowRightSvg />}
+            onPress={() => {
               updateDataUseStatus(loginState.authToken);
               dispatch({type: 'DATA_USE_STATUS', dataUseStatus: true});
-            } else {
-              console.log('Acknowledged!');
-              navigationService.navigate('home-screen');
-            }
-          }}
-        />
-      </View>
+            }}
+          />
+        </View>
+      )}
     </SafeAreaView>
   );
 };

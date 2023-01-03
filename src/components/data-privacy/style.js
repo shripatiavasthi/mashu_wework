@@ -40,7 +40,6 @@ export const STYLE = StyleSheet.create({
     alignItems: 'center',
   },
   title: {
-    fontSize: FONT_SIZE_24,
     color: COLORS.blackColor,
     fontWeight: '800',
     textTransform: 'capitalize',

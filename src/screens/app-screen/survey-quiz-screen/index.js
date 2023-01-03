@@ -329,30 +329,26 @@ const SurveyQuizScreen = props => {
     } else {
       if (surveyQuizList[currentQuiz].question_type !== 'slider_group') {
         postAnswerDB();
-      }
-      storeSurveyList();
-      dispatch({type: 'SURVEY_STATUS', inProgress: true});
-      dispatch({type: 'CURRENT_QUIZ', currentQuiz: currentQuiz + 1});
-      currentQuiz >= loginState.quizCount &&
-        dispatch({type: 'QUIZ_COUNT', quizCount: currentQuiz + 1}); //! quizCount
-
-      currentQuiz >= loginState.quizCount &&
-        storeData('@currentQuiz', currentQuiz);
-      currentQuiz >= loginState.quizCount &&
-        storeData('@quizCount', currentQuiz); //! quizCount
-      storeData('@surveyStatus', true);
-      storeData('@currentSurveyJSON', surveyQuizList);
-      if (surveyQuizList[currentQuiz].question_type !== 'slider_group') {
-        setCurrentQuiz(currentQuiz + 1);
+        dispatch({type: 'SURVEY_STATUS', inProgress: true});
+        dispatch({type: 'CURRENT_QUIZ', currentQuiz: currentQuiz + 1});
         currentQuiz >= loginState.quizCount &&
-          dispatch({type: 'QUIZ_COUNT', quizCount: currentQuiz + 1});
+          dispatch({type: 'QUIZ_COUNT', quizCount: currentQuiz + 1}); //! quizCount
+
+        currentQuiz >= loginState.quizCount &&
+          storeData('@currentQuiz', currentQuiz);
+        currentQuiz >= loginState.quizCount &&
+          storeData('@quizCount', currentQuiz); //! quizCount
+        storeSurveyList();
+        storeData('@surveyStatus', true);
+        storeData('@currentSurveyJSON', surveyQuizList);
+        dispatch({type: 'RESUME_SURVEY_DATE', resumeSurveyDate: Date.now()});
+        storeData('@resumeSurveyDate', Date.now());
+
+        setError(true);
+        setCurrentQuiz(currentQuiz + 1);
         dispatch({type: 'RESUME_SURVEY_DATE', resumeSurveyDate: Date.now()});
         storeData('@resumeSurveyDate', Date.now());
       }
-      dispatch({type: 'RESUME_SURVEY_DATE', resumeSurveyDate: Date.now()});
-      storeData('@resumeSurveyDate', Date.now());
-
-      setError(true);
     }
   };
 
@@ -1053,6 +1049,24 @@ const SurveyQuizScreen = props => {
             setCurrentQuiz(currentQuiz + 1);
             currentQuiz >= loginState.quizCount &&
               dispatch({type: 'QUIZ_COUNT', quizCount: currentQuiz + 1});
+
+            dispatch({type: 'SURVEY_STATUS', inProgress: true});
+            dispatch({type: 'CURRENT_QUIZ', currentQuiz: currentQuiz + 1});
+
+            currentQuiz >= loginState.quizCount &&
+              storeData('@currentQuiz', currentQuiz);
+            currentQuiz >= loginState.quizCount &&
+              storeData('@quizCount', currentQuiz); //! quizCount
+            storeSurveyList();
+            storeData('@surveyStatus', true);
+            storeData('@currentSurveyJSON', surveyQuizList);
+            dispatch({
+              type: 'RESUME_SURVEY_DATE',
+              resumeSurveyDate: Date.now(),
+            });
+            storeData('@resumeSurveyDate', Date.now());
+
+            setError(true);
           } else {
             setQuizModal(false);
           }
