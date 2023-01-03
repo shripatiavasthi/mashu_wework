@@ -41,13 +41,23 @@ export const STYLE = StyleSheet.create({
   },
   notifyBtnWrap: {
     alignItems: 'center',
-    marginLeft: 8
+    marginLeft: 2,
   },
   notifyBtnText: {
     fontSize: FONT_SIZE_10,
     fontFamily: FONT_REGULAR,
     color: COLORS.textColor,
     marginTop: -10,
+  },
+  dataUseBtnText: {
+    fontSize: FONT_SIZE_10,
+    fontFamily: FONT_REGULAR,
+    color: COLORS.textColor,
+    marginTop: -10,
+  },
+  logoutBtnWrap: {
+    alignItems: 'center',
+    marginLeft: -6,
   },
   notifyCountWrap: {
     position: 'absolute',
@@ -66,6 +76,10 @@ export const STYLE = StyleSheet.create({
     fontSize: FONT_SIZE_10,
     lineHeight: FONT_SIZE_14,
     fontFamily: FONT_REGULAR,
+  },
+  dataUseBtnWrap: {
+    alignItems: 'center',
+    marginLeft: 2,
   },
   haeaderBackWrap: {
     marginLeft: -12,

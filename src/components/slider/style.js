@@ -9,7 +9,8 @@ import {
 export const STYLE = StyleSheet.create({
   sliderWrap: {
     position: 'relative',
-    marginTop: -24,
+    // marginTop: -24,
+    marginTop: 8,
   },
   slider: {
     // zIndex: 1
