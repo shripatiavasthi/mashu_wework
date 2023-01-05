@@ -81,60 +81,59 @@ const LoginScreen = () => {
       try {
         const response = await USER_API.LOGIN(data);
         if (response) {
-          let data = response.data;
-          console.log('API response data:', data);
+          let _data = response.data;
+          console.log('API response data:', _data);
 
-          if (data.status === 'success') {
+          if (_data.status === 'success') {
             console.log('Account has been found!');
 
             // store authToken in local-storage
-            storeData('@authToken', data.access_token)
+            storeData('@authToken', _data.access_token)
               .then(res => console.log('Auth-token stored in local-storage'))
               .catch(err => console.log(err));
 
             // store username in local-storage
-            storeData('@username', data.username)
+            storeData('@username', _data.username)
               .then(res => console.log('Username stored in local-storage'))
               .catch(err => console.log(err));
 
-            username = data.username;
-            authToken = data.access_token;
+            username = _data.username;
+            authToken = _data.access_token;
+            const res = await USER_API.GET_DATA_USE_STATUS(_data.access_token);
+            console.log('USER_API.GET_DATA_USE_STATUS');
+            if (res) {
+              let dataUseResponse = res.data;
 
+              console.log('checkForDataUseStatus:', dataUseResponse);
+              if (dataUseResponse.status === 'success') {
+                dataStatus = dataUseResponse?.data_status;
+                // dispatch({
+                //   type: 'DATA_USE_STATUS',
+                //   dataUseStatus: dataUseResponse?.data_status,
+                // });
+                storeData('@dataUseStatus', dataUseResponse?.data_status);
+              } else {
+                dispatch({
+                  type: 'DATA_USE_STATUS',
+                  dataUseStatus: false,
+                });
+                storeData('@dataUseStatus', false);
+              }
+            }
+            dispatch({
+              type: 'LOGIN',
+              username: username,
+              authToken: authToken,
+            });
+            dispatch({
+              type: 'DATA_USE_STATUS',
+              dataUseStatus: dataStatus,
+            });
             setLoading(false);
           } else {
-            setErrorMessage(data.message);
+            setErrorMessage(_data.message);
             setLoading(false);
           }
-          const res = await USER_API.GET_DATA_USE_STATUS(data.access_token);
-          console.log('USER_API.GET_DATA_USE_STATUS');
-          if (res) {
-            let dataUseResponse = res.data;
-
-            console.log('checkForDataUseStatus:', dataUseResponse);
-            if (dataUseResponse.status === 'success') {
-              dataStatus = dataUseResponse?.data_status;
-              // dispatch({
-              //   type: 'DATA_USE_STATUS',
-              //   dataUseStatus: dataUseResponse?.data_status,
-              // });
-              storeData('@dataUseStatus', dataUseResponse?.data_status);
-            } else {
-              dispatch({
-                type: 'DATA_USE_STATUS',
-                dataUseStatus: false,
-              });
-              storeData('@dataUseStatus', false);
-            }
-          }
-          dispatch({
-            type: 'DATA_USE_STATUS',
-            dataUseStatus: dataStatus,
-          });
-          dispatch({
-            type: 'LOGIN',
-            username: username,
-            authToken: authToken,
-          });
         }
       } catch (err) {
         console.log(err);
