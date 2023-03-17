@@ -708,9 +708,10 @@ const SurveyQuizScreen = props => {
                             'selected calendar props',
                           );
                           let newQuizList = [...surveyQuizList];
-                          newQuizList[currentQuiz].answer = moment(
-                            dateString.timestamp,
-                          ).format('YYYY-MM-DD');
+                          newQuizList[currentQuiz].answer = moment
+                            .utc(dateString.timestamp)
+                            .format('YYYY-MM-DD');
+
                           setSurveyQuizList(newQuizList);
                           setAnswer(dateString.timestamp);
                         }}
@@ -815,6 +816,7 @@ const SurveyQuizScreen = props => {
                               keyboardType={
                                 surveyQuizList[currentQuiz]?.keyboard_type
                               }
+                              returnKeyType={'done'}
                               style={[FORM_STYLE.inputText]}
                               theme={THEMES.inputTheme}
                               outlineColor={COLORS.textBorderColor}
@@ -867,6 +869,7 @@ const SurveyQuizScreen = props => {
                           keyboardType={
                             surveyQuizList[currentQuiz].keyboard_type
                           }
+                          returnKeyType={'done'}
                           style={[FORM_STYLE.inputText]}
                           theme={THEMES.inputTheme}
                           outlineColor={COLORS.textBorderColor}
