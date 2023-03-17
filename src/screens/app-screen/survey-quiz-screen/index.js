@@ -862,7 +862,7 @@ const SurveyQuizScreen = props => {
                             setSurveyQuizList(newQuizList);
                             setAnswer(value);
                           }}
-                          multiline={true}
+                          // multiline={true}
                           mode="outlined"
                           selectionColor={COLORS.primaryColor}
                           label={surveyQuizList[currentQuiz]?.placeholder}
