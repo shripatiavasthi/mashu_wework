@@ -307,8 +307,10 @@ const SurveyQuizScreen = props => {
   // next quiz action
   const nextQuiz = () => {
     if (surveyQuizList[currentQuiz].question_type === 'slider_group') {
-      if (tempArr == 0) {
+      console.log("tempArr.length", tempArr.length, tempArr);
+      if (tempArr.length == 0) {
         setQuizModal(false);
+        postAnswerDB();
         setCurrentQuiz(currentQuiz + 1);
         currentQuiz >= loginState.quizCount &&
           dispatch({type: 'QUIZ_COUNT', quizCount: currentQuiz + 1}); //! quizCount
