@@ -465,6 +465,7 @@ const HomeScreen = () => {
 
         console.log(_data.status, _data);
       }
+      setRefreshing(false);
     } catch (error) {}
   };
 
@@ -575,6 +576,7 @@ const HomeScreen = () => {
   useEffect(() => {
     console.log('****', 'date', date, '****');
     healthDataSetup();
+    fetchDate();
   }, []);
   useEffect(() => {
     fetchSurvey(loginState.authToken);
@@ -804,202 +806,210 @@ const HomeScreen = () => {
   //   Linking.openURL('app-settings:')
   // }
   // }
-  const onRefresh = React.useCallback(() => {
+  const onRefresh = React.useCallback(async () => {
     console.log('refresh start');
     setRefreshing(true);
 
     Platform.OS === 'android' ? androidHealthCheck() : iOSHealthCheck();
     postHealthData();
+    fetchDate();
   }, []);
 
   return (
     <SafeAreaView style={[GLOBAL_STYLE.safeAreaView, GLOBAL_STYLE.bgColor]}>
-      <MainHeader
-        statusBg={COLORS.whiteColor}
-        barStyle={'dark-content'}
-        homeAction={false}
-      />
       {isLoading ? (
         <Loader />
       ) : (
-        <React.Fragment>
-          <ScrollView
-            style={[GLOBAL_STYLE.safeAreaView]}
-            contentInsetAdjustmentBehavior="automatic"
-            showsVerticalScrollIndicator={false}
-            refreshControl={
-              <RefreshControl
-                refreshing={refreshing}
-                onRefresh={() => {
-                  onRefresh();
-                }}
-                colors={[COLORS.primaryColor]}
-              />
-            }>
-            <View style={[GLOBAL_STYLE.container, STYLE.divider]}>
-              <View style={[STYLE.titleWrap]}>
-                <View style={[STYLE.titleWelcomeWrap]}>
-                  <Text style={[STYLE.titleLight]}>Welcome </Text>
-                  <Text style={[STYLE.title]}> {loginState.username}</Text>
+        <>
+          <MainHeader
+            statusBg={COLORS.whiteColor}
+            barStyle={'dark-content'}
+            homeAction={false}
+          />
+          <React.Fragment>
+            <ScrollView
+              style={[GLOBAL_STYLE.safeAreaView]}
+              contentInsetAdjustmentBehavior="automatic"
+              showsVerticalScrollIndicator={false}
+              refreshControl={
+                <RefreshControl
+                  refreshing={refreshing}
+                  onRefresh={() => {
+                    onRefresh();
+                  }}
+                  colors={[COLORS.primaryColor]}
+                />
+              }>
+              <View style={[GLOBAL_STYLE.container, STYLE.divider]}>
+                <View style={[STYLE.titleWrap]}>
+                  <View style={[STYLE.titleWelcomeWrap]}>
+                    <Text style={[STYLE.titleLight]}>Welcome </Text>
+                    <Text style={[STYLE.title]}> {loginState.username}</Text>
+                  </View>
+                  <Text style={[STYLE.subTitle]}>
+                    {/* {moment(new Date()).format('dddd, MMM D, YYYY')} */}
+                    {moment
+                      .tz(new Date(), 'US/Mountain')
+                      .format('dddd, MMM D, YYYY')}
+                  </Text>
                 </View>
-                <Text style={[STYLE.subTitle]}>
-                  {/* {moment(new Date()).format('dddd, MMM D, YYYY')} */}
-                  {moment
-                    .tz(new Date(), 'US/Mountain')
-                    .format('dddd, MMM D, YYYY')}
-                </Text>
-              </View>
-              <View style={[STYLE.titleWrap, STYLE.titleInfo]}>
-                {/* {console.log(
+                <View style={[STYLE.titleWrap, STYLE.titleInfo]}>
+                  {/* {console.log(
                   'InfoModal Test: ',
                   steps < 1 || stepsData.length < 1,
                   steps,
                   stepsData.length,
                 )} */}
-                <Text style={[STYLE.title]}>Today</Text>
-                {(steps < 1 || stepsData.length < 1) && (
-                  <IconButton
-                    icon={({color, size}) => (
-                      <InfoSvg width={size} height={size} />
-                    )}
-                    size={20}
-                    onPress={() => {
-                      Platform.OS === 'android'
-                        ? setAndroidInfoModal(true)
-                        : setIosHealthkitInfoModal(true);
-                    }}
-                  />
-                )}
-              </View>
-              {!loginState.permissions ? (
-                <View style={[STYLE.healthCheckWrap]}>
-                  <View style={[STYLE.healthCheckPermissionWrap]}>
-                    {Platform.OS === 'android' ? (
-                      <RenderHTML
-                        contentWidth={width}
-                        source={{
-                          html: "<p style='color: #000000; font-size: 16px; font-weight: 400; font-family: 'Poppins-Regular''>Please provide the access to your Google Account to allow GrittyWork to view the activity information in <span style='font-weight: 800;'>Google Fit</span>. We never share your data with third parties. Keeping user data safe is GrittyWork's top priority.</p>",
-                        }}
-                      />
-                    ) : (
-                      <RenderHTML
-                        contentWidth={width}
-                        source={{
-                          html: "<p style='color: #000000; font-size: 16px; font-weight: 400; font-family: 'Poppins-Regular''>ALLOW GrittyWork to Read the Steps and Sleep Data from <span style='font-weight: 800;'>Apple Health</span>. We never share your data with third parties. Keeping user data safe is GrittyWork's top priority.</p>",
-                        }}
-                      />
-                    )}
-                  </View>
-                  <View style={[STYLE.healthCheckBtnWrap]}>
-                    <Btn
-                      label="Allow"
-                      mode="outlined"
-                      color={COLORS.primaryColor}
-                      labelColor={COLORS.primaryColor}
-                      size="small"
-                      style={{width: 112}}
+                  <Text style={[STYLE.title]}>Today</Text>
+                  {(steps < 1 || stepsData.length < 1) && (
+                    <IconButton
+                      icon={({color, size}) => (
+                        <InfoSvg width={size} height={size} />
+                      )}
+                      size={20}
                       onPress={() => {
                         Platform.OS === 'android'
-                          ? androidHealthCheck()
-                          : iOSHealthCheck();
+                          ? setAndroidInfoModal(true)
+                          : setIosHealthkitInfoModal(true);
                       }}
                     />
-                  </View>
-                </View>
-              ) : (
-                <View style={[STYLE.healthCheckWrap]}>
-                  {console.log(
-                    'HomeScreen',
-                    'currentQuiz',
-                    loginState.currentQuiz,
-                    '|',
-                    'quizCount',
-                    loginState.quizCount,
                   )}
-                  <HealthCheckStep stepCount={loginState.steps} />
-                  {console.log(hours, minutes)}
-                  {/* <HealthCheckSleep
+                </View>
+                {!loginState.permissions ? (
+                  <View style={[STYLE.healthCheckWrap]}>
+                    <View style={[STYLE.healthCheckPermissionWrap]}>
+                      {Platform.OS === 'android' ? (
+                        <RenderHTML
+                          contentWidth={width}
+                          source={{
+                            html: "<p style='color: #000000; font-size: 16px; font-weight: 400; font-family: 'Poppins-Regular''>Please provide the access to your Google Account to allow GrittyWork to view the activity information in <span style='font-weight: 800;'>Google Fit</span>. We never share your data with third parties. Keeping user data safe is GrittyWork's top priority.</p>",
+                          }}
+                        />
+                      ) : (
+                        <RenderHTML
+                          contentWidth={width}
+                          source={{
+                            html: "<p style='color: #000000; font-size: 16px; font-weight: 400; font-family: 'Poppins-Regular''>ALLOW GrittyWork to Read the Steps and Sleep Data from <span style='font-weight: 800;'>Apple Health</span>. We never share your data with third parties. Keeping user data safe is GrittyWork's top priority.</p>",
+                          }}
+                        />
+                      )}
+                    </View>
+                    <View style={[STYLE.healthCheckBtnWrap]}>
+                      <Btn
+                        label="Allow"
+                        mode="outlined"
+                        color={COLORS.primaryColor}
+                        labelColor={COLORS.primaryColor}
+                        size="small"
+                        style={{width: 112}}
+                        onPress={() => {
+                          Platform.OS === 'android'
+                            ? androidHealthCheck()
+                            : iOSHealthCheck();
+                        }}
+                      />
+                    </View>
+                  </View>
+                ) : (
+                  <View style={[STYLE.healthCheckWrap]}>
+                    {console.log(
+                      'HomeScreen',
+                      'currentQuiz',
+                      loginState.currentQuiz,
+                      '|',
+                      'quizCount',
+                      loginState.quizCount,
+                    )}
+                    <HealthCheckStep stepCount={loginState.steps} />
+                    {console.log(hours, minutes)}
+                    {/* <HealthCheckSleep
                     hour={hours}
                     minute={minutes}
                     sleepHour={24}
                   /> */}
-                </View>
-              )}
-            </View>
-            <View style={[GLOBAL_STYLE.container]}>
-              {loginState.inProgress && (
-                <View style={[STYLE.surveyWrap]}>
-                  {(date || loginState.resumeSurveyDate) && (
-                    <TouchableOpacity
-                      activeOpacity={0.5}
-                      onPress={() => {
-                        console.log();
-                        NavigationService.navigate('survey-quiz-screen', {
-                          currentQuiz: loginState.quizCount,
-                          surveyId: loginState.currentSurveyId,
-                        });
-                      }}>
-                      <SurveyPendingCard
-                        date={date != null ? date : loginState.resumeSurveyDate}
-                        length={loginState.surveyLength}
-                      />
-                    </TouchableOpacity>
-                  )}
-                </View>
-              )}
-              <View style={[STYLE.surveyWrap]}>
-                {loginState.lastSubmittedSurvey != null && (
-                  <SurveyStatusCard date={loginState.lastSubmittedSurvey} />
+                  </View>
                 )}
               </View>
-            </View>
-            <View style={{height: 100}}></View>
-          </ScrollView>
-          {loginState.inProgress === true ? (
-            <View style={[STYLE.btnWrap]}>
-              <Btn
-                label="   RESUME SURVEY   "
-                mode="contained"
-                color={COLORS.primaryColor}
-                labelColor={COLORS.whiteColor}
-                size="default"
-                contentStyle={{flexDirection: 'row-reverse'}}
-                icon={<ArrowRightSvg />}
-                onPress={() => {
-                  console.log(loginState.quizCount, loginState.currentSurveyId);
-                  NavigationService.navigate('survey-quiz-screen', {
-                    currentQuiz: loginState.quizCount,
-                    surveyId: loginState.currentSurveyId,
-                  });
-                }}
-              />
-            </View>
-          ) : (
-            <View style={[STYLE.btnWrap]}>
-              <Btn
-                label="START"
-                mode="contained"
-                color={COLORS.primaryColor}
-                labelColor={COLORS.whiteColor}
-                size="default"
-                contentStyle={{
-                  flexDirection: 'row-reverse',
-                }}
-                icon={<ArrowRightSvg />}
-                onPress={() => {
-                  dispatch({
-                    type: 'FETCH_LAST_SUBMITTED',
-                    fetchLastSubmitted: false,
-                  });
-                  console.log('ONPRESS', loginState.currentSurveyId);
-                  navigation.navigate('survey-quiz-screen', {
-                    id: loginState.currentSurveyId,
-                  });
-                }}
-              />
-            </View>
-          )}
-        </React.Fragment>
+              <View style={[GLOBAL_STYLE.container]}>
+                {loginState.inProgress && (
+                  <View style={[STYLE.surveyWrap]}>
+                    {(date || loginState.resumeSurveyDate) && (
+                      <TouchableOpacity
+                        activeOpacity={0.5}
+                        onPress={() => {
+                          console.log();
+                          NavigationService.navigate('survey-quiz-screen', {
+                            currentQuiz: loginState.quizCount,
+                            surveyId: loginState.currentSurveyId,
+                          });
+                        }}>
+                        <SurveyPendingCard
+                          date={
+                            date != null ? date : loginState.resumeSurveyDate
+                          }
+                          length={loginState.surveyLength}
+                        />
+                      </TouchableOpacity>
+                    )}
+                  </View>
+                )}
+                <View style={[STYLE.surveyWrap]}>
+                  {loginState.lastSubmittedSurvey != null && (
+                    <SurveyStatusCard date={loginState.lastSubmittedSurvey} />
+                  )}
+                </View>
+              </View>
+              <View style={{height: 100}}></View>
+            </ScrollView>
+            {loginState.inProgress === true ? (
+              <View style={[STYLE.btnWrap]}>
+                <Btn
+                  label="   RESUME SURVEY   "
+                  mode="contained"
+                  color={COLORS.primaryColor}
+                  labelColor={COLORS.whiteColor}
+                  size="default"
+                  contentStyle={{flexDirection: 'row-reverse'}}
+                  icon={<ArrowRightSvg />}
+                  onPress={() => {
+                    console.log(
+                      loginState.quizCount,
+                      loginState.currentSurveyId,
+                    );
+                    NavigationService.navigate('survey-quiz-screen', {
+                      currentQuiz: loginState.quizCount,
+                      surveyId: loginState.currentSurveyId,
+                    });
+                  }}
+                />
+              </View>
+            ) : (
+              <View style={[STYLE.btnWrap]}>
+                <Btn
+                  label="START"
+                  mode="contained"
+                  color={COLORS.primaryColor}
+                  labelColor={COLORS.whiteColor}
+                  size="default"
+                  contentStyle={{
+                    flexDirection: 'row-reverse',
+                  }}
+                  icon={<ArrowRightSvg />}
+                  onPress={() => {
+                    dispatch({
+                      type: 'FETCH_LAST_SUBMITTED',
+                      fetchLastSubmitted: false,
+                    });
+                    console.log('ONPRESS', loginState.currentSurveyId);
+                    navigation.navigate('survey-quiz-screen', {
+                      id: loginState.currentSurveyId,
+                    });
+                  }}
+                />
+              </View>
+            )}
+          </React.Fragment>
+        </>
       )}
       <SessionModal
         isModalOpen={healthModal}

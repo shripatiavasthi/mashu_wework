@@ -94,6 +94,8 @@ const SurveyQuizScreen = props => {
 
   const [buttonLabel, setButtonLabel] = useState('Next');
 
+  const [isLoading, setIsLoading] = useState(false);
+
   const fetchQuestions = async surveyId => {
     const res = await SURVEY_QUESTION_API.SURVEY_QUESTION(
       surveyId,
@@ -307,7 +309,7 @@ const SurveyQuizScreen = props => {
   // next quiz action
   const nextQuiz = () => {
     if (surveyQuizList[currentQuiz].question_type === 'slider_group') {
-      console.log("tempArr.length", tempArr.length, tempArr);
+      console.log('tempArr.length', tempArr.length, tempArr);
       if (tempArr.length == 0) {
         setQuizModal(false);
         postAnswerDB();
@@ -401,6 +403,7 @@ const SurveyQuizScreen = props => {
 
   const postAnswerDB = async () => {
     try {
+      setIsLoading(true);
       let is_completed = false;
       if (surveyQuizList.length - 1 === currentQuiz) {
         is_completed = true;
@@ -432,6 +435,7 @@ const SurveyQuizScreen = props => {
 
           let _data = res.data;
           console.log(_data);
+          setIsLoading(false);
         } else if (
           surveyQuizList[currentQuiz].question_type === 'slider_group'
         ) {
@@ -456,6 +460,7 @@ const SurveyQuizScreen = props => {
 
           let _data = res.data;
           console.log(_data);
+          setIsLoading(false);
         } else {
           console.log('IS_COMPLETE _STATUS:', is_completed);
 
@@ -479,6 +484,7 @@ const SurveyQuizScreen = props => {
 
           let _data = res.data;
           console.log(_data);
+          setIsLoading(false);
         }
       } else {
         // If answerId is null then post answer
@@ -519,8 +525,9 @@ const SurveyQuizScreen = props => {
             };
             const response = await ANSWER_API.POST_ANSWER(data, authToken);
             let _res = response.data;
-            storeData('@answerId', _res.answer_id);
             dispatch({type: 'ANSWER_ID', answerId: _res.answer_id});
+            storeData('@answerId', _res.answer_id);
+            setIsLoading(false);
           } else if (
             surveyQuizList[currentQuiz].question_type === 'slider_group'
           ) {
@@ -542,8 +549,9 @@ const SurveyQuizScreen = props => {
               let _data = response.data;
               ansId = _data.answer_id;
             }
-            storeData('@answerId', ansId);
             dispatch({type: 'ANSWER_ID', answerId: ansId});
+            storeData('@answerId', ansId);
+            setIsLoading(false);
           } else {
             let data = {
               surveyId: loginState.currentSurveyId,
@@ -563,13 +571,15 @@ const SurveyQuizScreen = props => {
 
             console.log('Text, Calendar, tab : ', response.data);
             let _data = response.data;
-            storeData('@answerId', _data.answer_id);
             dispatch({type: 'ANSWER_ID', answerId: _data.answer_id});
+            storeData('@answerId', _data.answer_id);
+            setIsLoading(false);
           }
         }
       }
     } catch (error) {
       console.log('Error: ', error);
+      setIsLoading(false);
     }
   };
 
@@ -628,16 +638,18 @@ const SurveyQuizScreen = props => {
 
   return (
     <SafeAreaView style={[GLOBAL_STYLE.safeAreaView, GLOBAL_STYLE.bgColor]}>
-      <MainHeader
-        statusBg={COLORS.whiteColor}
-        barStyle={'dark-content'}
-        homeAction={true}
-        inSurvey={true}
-      />
       {loading ? (
         <Loader />
+      ) : isLoading ? (
+        <Loader text="Saving your response..." />
       ) : (
         <React.Fragment>
+          <MainHeader
+            statusBg={COLORS.whiteColor}
+            barStyle={'dark-content'}
+            homeAction={true}
+            inSurvey={true}
+          />
           <View style={[GLOBAL_STYLE.container]}>
             {currentQuiz != 0 && (
               <View style={[STYLE.progressWrap]}>
