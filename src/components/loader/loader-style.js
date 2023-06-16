@@ -20,4 +20,18 @@ export const LOADER_STYLE = StyleSheet.create({
     color: COLORS.textColor,
     marginTop: 10,
   },
+  overlay: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    width: '100%',
+    height: '100%',
+    backgroundColor: 'rgba(0,0,0,0.4)',
+    zIndex: 2,
+  },
+  loaderWrap: {
+    padding: 24,
+    backgroundColor: COLORS.whiteColor,
+    borderRadius: 16,
+  },
 });
