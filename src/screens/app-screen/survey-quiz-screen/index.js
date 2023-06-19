@@ -73,6 +73,7 @@ import {ONLY_NUMBER_REGEX} from '../../../utils/helper/regex';
 import ANSWER_API from '../../../utils/helper/API/ANSWER_API';
 import CACHE_DATAAPI from '../../../utils/helper/API/CACHE_DATA_API';
 import CACHE_DATA_API from '../../../utils/helper/API/CACHE_DATA_API';
+import {LOADER_STYLE} from '../../../components/loader/loader-style';
 
 const SurveyQuizScreen = props => {
   const {width} = useWindowDimensions();
@@ -93,6 +94,8 @@ const SurveyQuizScreen = props => {
   const [surveyModal, setSurveyModal] = useState(false);
 
   const [buttonLabel, setButtonLabel] = useState('Next');
+
+  const [serverResponse, setServerResponse] = useState(false);
 
   const fetchQuestions = async surveyId => {
     const res = await SURVEY_QUESTION_API.SURVEY_QUESTION(
@@ -305,12 +308,12 @@ const SurveyQuizScreen = props => {
   };
 
   // next quiz action
-  const nextQuiz = () => {
+  const nextQuiz = async () => {
     if (surveyQuizList[currentQuiz].question_type === 'slider_group') {
-      console.log("tempArr.length", tempArr.length, tempArr);
+      console.log('tempArr.length', tempArr.length, tempArr);
       if (tempArr.length == 0) {
         setQuizModal(false);
-        postAnswerDB();
+        await postAnswerDB();
         setCurrentQuiz(currentQuiz + 1);
         currentQuiz >= loginState.quizCount &&
           dispatch({type: 'QUIZ_COUNT', quizCount: currentQuiz + 1}); //! quizCount
@@ -330,7 +333,8 @@ const SurveyQuizScreen = props => {
       // NavigationService.navigate('survey-complete-screen');
     } else {
       if (surveyQuizList[currentQuiz].question_type !== 'slider_group') {
-        postAnswerDB();
+        storeSurveyList();
+        await postAnswerDB();
         dispatch({type: 'SURVEY_STATUS', inProgress: true});
         dispatch({type: 'CURRENT_QUIZ', currentQuiz: currentQuiz + 1});
         currentQuiz >= loginState.quizCount &&
@@ -340,7 +344,6 @@ const SurveyQuizScreen = props => {
           storeData('@currentQuiz', currentQuiz);
         currentQuiz >= loginState.quizCount &&
           storeData('@quizCount', currentQuiz); //! quizCount
-        storeSurveyList();
         storeData('@surveyStatus', true);
         storeData('@currentSurveyJSON', surveyQuizList);
         dispatch({type: 'RESUME_SURVEY_DATE', resumeSurveyDate: Date.now()});
@@ -401,6 +404,7 @@ const SurveyQuizScreen = props => {
 
   const postAnswerDB = async () => {
     try {
+      setServerResponse(true);
       let is_completed = false;
       if (surveyQuizList.length - 1 === currentQuiz) {
         is_completed = true;
@@ -432,6 +436,7 @@ const SurveyQuizScreen = props => {
 
           let _data = res.data;
           console.log(_data);
+          setServerResponse(false);
         } else if (
           surveyQuizList[currentQuiz].question_type === 'slider_group'
         ) {
@@ -456,6 +461,7 @@ const SurveyQuizScreen = props => {
 
           let _data = res.data;
           console.log(_data);
+          setServerResponse(false);
         } else {
           console.log('IS_COMPLETE _STATUS:', is_completed);
 
@@ -479,6 +485,7 @@ const SurveyQuizScreen = props => {
 
           let _data = res.data;
           console.log(_data);
+          setServerResponse(false);
         }
       } else {
         // If answerId is null then post answer
@@ -519,8 +526,9 @@ const SurveyQuizScreen = props => {
             };
             const response = await ANSWER_API.POST_ANSWER(data, authToken);
             let _res = response.data;
-            storeData('@answerId', _res.answer_id);
             dispatch({type: 'ANSWER_ID', answerId: _res.answer_id});
+            storeData('@answerId', _res.answer_id);
+            setServerResponse(false);
           } else if (
             surveyQuizList[currentQuiz].question_type === 'slider_group'
           ) {
@@ -542,8 +550,9 @@ const SurveyQuizScreen = props => {
               let _data = response.data;
               ansId = _data.answer_id;
             }
-            storeData('@answerId', ansId);
             dispatch({type: 'ANSWER_ID', answerId: ansId});
+            storeData('@answerId', ansId);
+            setServerResponse(false);
           } else {
             let data = {
               surveyId: loginState.currentSurveyId,
@@ -563,13 +572,15 @@ const SurveyQuizScreen = props => {
 
             console.log('Text, Calendar, tab : ', response.data);
             let _data = response.data;
-            storeData('@answerId', _data.answer_id);
             dispatch({type: 'ANSWER_ID', answerId: _data.answer_id});
+            storeData('@answerId', _data.answer_id);
+            setServerResponse(false);
           }
         }
       }
     } catch (error) {
       console.log('Error: ', error);
+      setServerResponse(false);
     }
   };
 
@@ -628,16 +639,16 @@ const SurveyQuizScreen = props => {
 
   return (
     <SafeAreaView style={[GLOBAL_STYLE.safeAreaView, GLOBAL_STYLE.bgColor]}>
-      <MainHeader
-        statusBg={COLORS.whiteColor}
-        barStyle={'dark-content'}
-        homeAction={true}
-        inSurvey={true}
-      />
       {loading ? (
         <Loader />
       ) : (
         <React.Fragment>
+          <MainHeader
+            statusBg={COLORS.whiteColor}
+            barStyle={'dark-content'}
+            homeAction={true}
+            inSurvey={true}
+          />
           <View style={[GLOBAL_STYLE.container]}>
             {currentQuiz != 0 && (
               <View style={[STYLE.progressWrap]}>
@@ -1018,6 +1029,10 @@ const SurveyQuizScreen = props => {
               />
             </View>
           </View>
+
+          {serverResponse && (
+            <Loader text="Saving your response..." isOverlay={true} />
+          )}
         </React.Fragment>
       )}
       <SessionModal
@@ -1048,9 +1063,11 @@ const SurveyQuizScreen = props => {
         btnLeftOnPress={() => {
           setQuizModal(false);
         }}
-        btnRightOnPress={() => {
+        btnRightOnPress={async () => {
           setQuizModal(false);
           if (tempArr.length > 0) {
+            storeSurveyList();
+            await postAnswerDB();
             setCurrentQuiz(currentQuiz + 1);
             currentQuiz >= loginState.quizCount &&
               dispatch({type: 'QUIZ_COUNT', quizCount: currentQuiz + 1});
@@ -1062,7 +1079,6 @@ const SurveyQuizScreen = props => {
               storeData('@currentQuiz', currentQuiz);
             currentQuiz >= loginState.quizCount &&
               storeData('@quizCount', currentQuiz); //! quizCount
-            storeSurveyList();
             storeData('@surveyStatus', true);
             storeData('@currentSurveyJSON', surveyQuizList);
             dispatch({
@@ -1073,11 +1089,11 @@ const SurveyQuizScreen = props => {
 
             setError(true);
           } else {
+            await postAnswerDB(); // ! issue persist then uncomment this
             setQuizModal(false);
           }
           dispatch({type: 'RESUME_SURVEY_DATE', resumeSurveyDate: Date.now()});
           storeData('@resumeSurveyDate', Date.now());
-          postAnswerDB();
           // NavigationService.navigate('home-screen');
         }}
       />
@@ -1093,10 +1109,10 @@ const SurveyQuizScreen = props => {
         btnLeftOnPress={() => {
           setSurveyModal(false);
         }}
-        btnRightOnPress={() => {
+        btnRightOnPress={async () => {
           setSurveyModal(false);
-          postAnswerDB();
           storeSurveyList();
+          await postAnswerDB();
           dispatch({type: 'SURVEY_COMPLETE_STATUS', isCompleted: true});
           dispatch({type: 'QUIZ_COUNT', quizCount: 0});
           dispatch({type: 'SURVEY_STATUS', inProgress: false});
