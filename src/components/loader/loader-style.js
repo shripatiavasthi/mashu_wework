@@ -1,4 +1,4 @@
-import {StyleSheet, Text, View, Dimensions} from 'react-native';
+import {StyleSheet, Text, View, Dimensions, Platform} from 'react-native';
 
 // styles
 import {COLORS} from '../../assets/styles/imports/variables';
@@ -25,7 +25,8 @@ export const LOADER_STYLE = StyleSheet.create({
     top: 0,
     left: 0,
     width: '100%',
-    height: Dimensions.get('window').height,
+    height:
+      Platform.OS === 'android' ? '100%' : Dimensions.get('window').height,
     backgroundColor: 'rgba(0,0,0,0.4)',
     zIndex: 6,
   },
