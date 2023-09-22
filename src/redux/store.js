@@ -5,7 +5,7 @@ export const initialState = {
   username: null,
   authToken: null,
   fcmToken: null,
-  permissions: false,
+  // permissions: false,
   inProgress: false,
   isCompleted: false,
   currentQuiz: 0,
@@ -16,11 +16,11 @@ export const initialState = {
   surveyLength: 20,
   cacheDataId: null,
   cacheSListDate: null,
-  steps: 0,
-  sleep: 0,
+  // steps: 0,
+  // sleep: 0,
   notificationUpdate: null,
   badgeStatus: false,
-  userHealthId: null,
+  // userHealthId: null,
   resumeSurveyDate: null,
   fetchLastSubmitted: false,
   refreshFCMToken: false,
@@ -50,7 +50,7 @@ export const loginReducer = (prevState, action) => {
         username: action.username,
         authToken: action.authToken,
         fcmToken: action.fcmToken,
-        permissions: action.permissions,
+        // permissions: action.permissions,
         inProgress: action.inProgress,
         isCompleted: action.isCompleted,
         currentQuiz: action.currentQuiz,
@@ -65,7 +65,7 @@ export const loginReducer = (prevState, action) => {
         sleep: action.sleep,
         notificationUpdate: action.notificationUpdate,
         badgeStatus: action.badgeStatus,
-        userHealthId: action.userHealthId,
+        // userHealthId: action.userHealthId,
         resumeSurveyDate: action.resumeSurveyDate,
         fetchLastSubmitted: action.fetchLastSubmitted,
         refreshFCMToken: action.refreshFCMToken,
@@ -73,12 +73,12 @@ export const loginReducer = (prevState, action) => {
       };
       break;
 
-    case 'HEALTH_CHECK_PERMISSIONS':
-      return {
-        ...prevState,
-        permissions: action.permissions,
-      };
-      break;
+    // case 'HEALTH_CHECK_PERMISSIONS':
+    //   return {
+    //     ...prevState,
+    //     permissions: action.permissions,
+    //   };
+    //   break;
 
     case 'SURVEY_STATUS':
       return {
@@ -168,12 +168,12 @@ export const loginReducer = (prevState, action) => {
       };
       break;
 
-    case 'USER_HEALTH_ID':
-      return {
-        ...prevState,
-        userHealthId: action.userHealthId,
-      };
-      break;
+    // case 'USER_HEALTH_ID':
+    //   return {
+    //     ...prevState,
+    //     userHealthId: action.userHealthId,
+    //   };
+    //   break;
 
     case 'RESUME_SURVEY_DATE':
       return {

@@ -19,11 +19,11 @@ import {TextInput, Button, IconButton} from 'react-native-paper';
 import moment from 'moment-timezone';
 import RenderHTML from 'react-native-render-html';
 import messaging from '@react-native-firebase/messaging';
-import GoogleFit, {Scopes} from 'react-native-google-fit';
-import AppleHealthKit, {
-  HealthValue,
-  HealthKitPermissions,
-} from 'react-native-health';
+// import GoogleFit, {Scopes} from 'react-native-google-fit';
+// import AppleHealthKit, {
+//   HealthValue,
+//   HealthKitPermissions,
+// } from 'react-native-health';
 
 // splash screen
 // import SplashScreen from 'react-native-splash-screen';
@@ -81,303 +81,303 @@ const HomeScreen = () => {
 
   const [isLoading, setIsLoading] = useState(true);
 
-  const [healthModal, setHealthModal] = useState(false);
+  // const [healthModal, setHealthModal] = useState(false);
 
-  const [steps, setSteps] = useState(0);
+  // const [steps, setSteps] = useState(0);
 
-  const [stepsData, setStepsData] = useState([]);
+  // const [stepsData, setStepsData] = useState([]);
 
-  const [iosHealthkitInfoModal, setIosHealthkitInfoModal] = useState(false);
-  const [androidInfoModal, setAndroidInfoModal] = useState(false);
-  const [androidModalButton, setAndroidModalButton] = useState(true);
+  // const [iosHealthkitInfoModal, setIosHealthkitInfoModal] = useState(false);
+  // const [androidInfoModal, setAndroidInfoModal] = useState(false);
+  // const [androidModalButton, setAndroidModalButton] = useState(true);
 
-  const [appState, setAppState] = useState(AppState.currentState);
+  // const [appState, setAppState] = useState(AppState.currentState);
 
   const [refreshing, setRefreshing] = useState(false);
 
-  function msToTime(duration) {
-    var milliseconds = Math.floor((duration % 1000) / 100),
-      second = Math.floor((duration / 1000) % 60),
-      minute = Math.floor((duration / (1000 * 60)) % 60),
-      hour = Math.floor((duration / (1000 * 60 * 60)) % 24);
+  // function msToTime(duration) {
+  //   var milliseconds = Math.floor((duration % 1000) / 100),
+  //     second = Math.floor((duration / 1000) % 60),
+  //     minute = Math.floor((duration / (1000 * 60)) % 60),
+  //     hour = Math.floor((duration / (1000 * 60 * 60)) % 24);
 
-    hour = hour < 10 ? '0' + hour : hour;
-    minute = minute < 10 ? '0' + minute : minute;
-    second = second < 10 ? '0' + second : second;
+  //   hour = hour < 10 ? '0' + hour : hour;
+  //   minute = minute < 10 ? '0' + minute : minute;
+  //   second = second < 10 ? '0' + second : second;
 
-    setHours(hour);
-    setMinutes(minute);
-  }
+  //   setHours(hour);
+  //   setMinutes(minute);
+  // }
 
-  const iOSHealthCheck = () => {
-    const permissions = {
-      permissions: {
-        read: [
-          AppleHealthKit.Constants.Permissions.StepCount,
-          AppleHealthKit.Constants.Permissions.SleepAnalysis,
-        ],
-      },
-    };
-    AppleHealthKit.initHealthKit(permissions, error => {
-      /* Called after we receive a response from the system */
-      console.log('Success!');
+  // const iOSHealthCheck = () => {
+  //   const permissions = {
+  //     permissions: {
+  //       read: [
+  //         AppleHealthKit.Constants.Permissions.StepCount,
+  //         AppleHealthKit.Constants.Permissions.SleepAnalysis,
+  //       ],
+  //     },
+  //   };
+  //   AppleHealthKit.initHealthKit(permissions, error => {
+  //     /* Called after we receive a response from the system */
+  //     console.log('Success!');
 
-      if (error) {
-        console.log(error);
-        dispatch({
-          type: 'HEALTH_CHECK_PERMISSIONS',
-          permissions: false,
-        });
-        storeData('@healthPermissions', false);
-        console.log('[ERROR] Cannot grant permissions!');
-      }
+  //     if (error) {
+  //       console.log(error);
+  //       dispatch({
+  //         type: 'HEALTH_CHECK_PERMISSIONS',
+  //         permissions: false,
+  //       });
+  //       storeData('@healthPermissions', false);
+  //       console.log('[ERROR] Cannot grant permissions!');
+  //     }
 
-      var today = new Date();
-      var lastWeekDate = new Date(
-        today.getFullYear(),
-        today.getMonth(),
-        today.getDate() - 1,
-      );
-      const options = {
-        startDate: lastWeekDate.toISOString(),
-        endDate: today.toISOString(),
-        period: 140,
-        limit: 10,
-      };
-      AppleHealthKit.getDailyStepCountSamples(options, (err, results) => {
-        if (err) {
-          dispatch({
-            type: 'HEALTH_CHECK_PERMISSIONS',
-            permissions: false,
-          });
-          storeData('@healthPermissions', false);
+  //     var today = new Date();
+  //     var lastWeekDate = new Date(
+  //       today.getFullYear(),
+  //       today.getMonth(),
+  //       today.getDate() - 1,
+  //     );
+  //     const options = {
+  //       startDate: lastWeekDate.toISOString(),
+  //       endDate: today.toISOString(),
+  //       period: 140,
+  //       limit: 10,
+  //     };
+  //     AppleHealthKit.getDailyStepCountSamples(options, (err, results) => {
+  //       if (err) {
+  //         dispatch({
+  //           type: 'HEALTH_CHECK_PERMISSIONS',
+  //           permissions: false,
+  //         });
+  //         storeData('@healthPermissions', false);
 
-          return;
-        }
+  //         return;
+  //       }
 
-        console.log(results);
-        setStepsData(results);
-        setSteps(results[0]?.value);
+  //       console.log(results);
+  //       setStepsData(results);
+  //       setSteps(results[0]?.value);
 
-        for (let index = 0; index < results.length; index++) {
-          let data = results[0];
+  //       for (let index = 0; index < results.length; index++) {
+  //         let data = results[0];
 
-          if (
-            data.endDate.substring(0, 10) ===
-            new Date().toISOString().substring(0, 10)
-          ) {
-            dispatch({
-              type: 'SET_STEPS_COUNT',
-              steps: Math.round(data.value),
-            });
-          } else {
-            dispatch({
-              type: 'SET_STEPS_COUNT',
-              steps: 0,
-            });
-          }
-        }
-      });
+  //         if (
+  //           data.endDate.substring(0, 10) ===
+  //           new Date().toISOString().substring(0, 10)
+  //         ) {
+  //           dispatch({
+  //             type: 'SET_STEPS_COUNT',
+  //             steps: Math.round(data.value),
+  //           });
+  //         } else {
+  //           dispatch({
+  //             type: 'SET_STEPS_COUNT',
+  //             steps: 0,
+  //           });
+  //         }
+  //       }
+  //     });
 
-      AppleHealthKit.getSleepSamples(options, (err, res) => {
-        console.log('RUNNING SLEEP FUNCTION');
-        if (err) {
-          dispatch({
-            type: 'HEALTH_CHECK_PERMISSIONS',
-            permissions: false,
-          });
-          storeData('@healthPermissions', false);
-          return;
-        }
-        console.log('sleepData: ', res);
-        var midnight = new Date();
-        midnight.setHours(0, 0, 0, 0);
-        var sleepTotal = 0;
-        for (var i = 0; i < res.length; i++) {
-          let endDateResult = `${res[i].endDate.slice(0, -5)}Z`;
-          let startDateResult = `${res[i].startDate.slice(0, -5)}Z`;
-          let parseEndDateResult = Date.parse(endDateResult);
-          let parseStartDateResult = Date.parse(startDateResult);
+  //     AppleHealthKit.getSleepSamples(options, (err, res) => {
+  //       console.log('RUNNING SLEEP FUNCTION');
+  //       if (err) {
+  //         dispatch({
+  //           type: 'HEALTH_CHECK_PERMISSIONS',
+  //           permissions: false,
+  //         });
+  //         storeData('@healthPermissions', false);
+  //         return;
+  //       }
+  //       console.log('sleepData: ', res);
+  //       var midnight = new Date();
+  //       midnight.setHours(0, 0, 0, 0);
+  //       var sleepTotal = 0;
+  //       for (var i = 0; i < res.length; i++) {
+  //         let endDateResult = `${res[i].endDate.slice(0, -5)}Z`;
+  //         let startDateResult = `${res[i].startDate.slice(0, -5)}Z`;
+  //         let parseEndDateResult = Date.parse(endDateResult);
+  //         let parseStartDateResult = Date.parse(startDateResult);
 
-          console.log('Hie', parseEndDateResult > Date.parse(midnight));
-          if (parseEndDateResult > Date.parse(midnight)) {
-            console.log('in 0');
-            if (parseStartDateResult > Date.parse(midnight)) {
-              sleepTotal += parseEndDateResult - parseStartDateResult;
-              console.log('in 1');
-            } else {
-              sleepTotal += parseEndDateResult - Date.parse(midnight);
-              console.log('in 2');
-            }
-            if (
-              i + 1 < res.length &&
-              parseStartDateResult <
-                Date.parse(`${res[i + 1].endDate.slice(0, -5)}Z`)
-            ) {
-              console.log('in 3');
-              sleepTotal -=
-                Date.parse(`${res[i + 1].endDate.slice(0, -5)}Z`) -
-                parseStartDateResult;
-            }
-          } else {
-            console.log('no data found.');
-          }
-        }
+  //         console.log('Hie', parseEndDateResult > Date.parse(midnight));
+  //         if (parseEndDateResult > Date.parse(midnight)) {
+  //           console.log('in 0');
+  //           if (parseStartDateResult > Date.parse(midnight)) {
+  //             sleepTotal += parseEndDateResult - parseStartDateResult;
+  //             console.log('in 1');
+  //           } else {
+  //             sleepTotal += parseEndDateResult - Date.parse(midnight);
+  //             console.log('in 2');
+  //           }
+  //           if (
+  //             i + 1 < res.length &&
+  //             parseStartDateResult <
+  //               Date.parse(`${res[i + 1].endDate.slice(0, -5)}Z`)
+  //           ) {
+  //             console.log('in 3');
+  //             sleepTotal -=
+  //               Date.parse(`${res[i + 1].endDate.slice(0, -5)}Z`) -
+  //               parseStartDateResult;
+  //           }
+  //         } else {
+  //           console.log('no data found.');
+  //         }
+  //       }
 
-        //setSleep(Math.round((sleepTotal / (1000 * 60 * 60)) * 100) / 100);
-        console.log('sleepTotal', sleepTotal);
+  //       //setSleep(Math.round((sleepTotal / (1000 * 60 * 60)) * 100) / 100);
+  //       console.log('sleepTotal', sleepTotal);
 
-        msToTime(sleepTotal);
+  //       msToTime(sleepTotal);
 
-        dispatch({type: 'SET_SLEEP_COUNT', sleep: sleepTotal});
-        dispatch({
-          type: 'HEALTH_CHECK_PERMISSIONS',
-          permissions: true,
-        });
-        storeData('@healthPermissions', true);
-        setIsLoading(false);
-        setRefreshing(false);
-      });
-    });
-  };
+  //       dispatch({type: 'SET_SLEEP_COUNT', sleep: sleepTotal});
+  //       dispatch({
+  //         type: 'HEALTH_CHECK_PERMISSIONS',
+  //         permissions: true,
+  //       });
+  //       storeData('@healthPermissions', true);
+  //       setIsLoading(false);
+  //       setRefreshing(false);
+  //     });
+  //   });
+  // };
 
-  const androidHealthCheck = () => {
-    const options = {
-      scopes: [Scopes.FITNESS_ACTIVITY_READ, Scopes.FITNESS_SLEEP_READ],
-    };
-    GoogleFit.authorize(options)
-      .then(authResult => {
-        if (authResult.success) {
-          // dispatch('AUTH_SUCCESS');
-          console.log('Auth Success');
-          dispatch({type: 'HEALTH_CHECK_PERMISSIONS', permissions: true});
-          storeData('@healthPermissions', true);
+  // const androidHealthCheck = () => {
+  //   const options = {
+  //     scopes: [Scopes.FITNESS_ACTIVITY_READ, Scopes.FITNESS_SLEEP_READ],
+  //   };
+  //   GoogleFit.authorize(options)
+  //     .then(authResult => {
+  //       if (authResult.success) {
+  //         // dispatch('AUTH_SUCCESS');
+  //         console.log('Auth Success');
+  //         dispatch({type: 'HEALTH_CHECK_PERMISSIONS', permissions: true});
+  //         storeData('@healthPermissions', true);
 
-          var today = new Date();
-          var lastWeekDate = new Date(
-            today.getFullYear(),
-            today.getMonth(),
-            today.getDate() - 7,
-          );
-          const opt = {
-            startDate: lastWeekDate.toISOString(), // required ISO8601Timestamp
-            endDate: today.toISOString(), // required ISO8601Timestamp
-            bucketUnit: 'DAY', // optional - default "DAY". Valid values: "NANOSECOND" | "MICROSECOND" | "MILLISECOND" | "SECOND" | "MINUTE" | "HOUR" | "DAY"
-            bucketInterval: 1, // optional - default 1.
-          };
-          let fetchStepsData = async opt => {
-            // const res = await GoogleFit.getDailySteps(opt);
-            // console.log('RESPONSE', res);
-            const res = await GoogleFit.getDailyStepCountSamples(opt);
-            console.log('androidHealthCheck', res[2]?.steps, res[2].steps);
-            setStepsData(res[2].steps);
-            console.log(res[2].steps.length, '***********************');
-            res[2].steps.length > 1 && setSteps(1);
+  //         var today = new Date();
+  //         var lastWeekDate = new Date(
+  //           today.getFullYear(),
+  //           today.getMonth(),
+  //           today.getDate() - 7,
+  //         );
+  //         const opt = {
+  //           startDate: lastWeekDate.toISOString(), // required ISO8601Timestamp
+  //           endDate: today.toISOString(), // required ISO8601Timestamp
+  //           bucketUnit: 'DAY', // optional - default "DAY". Valid values: "NANOSECOND" | "MICROSECOND" | "MILLISECOND" | "SECOND" | "MINUTE" | "HOUR" | "DAY"
+  //           bucketInterval: 1, // optional - default 1.
+  //         };
+  //         let fetchStepsData = async opt => {
+  //           // const res = await GoogleFit.getDailySteps(opt);
+  //           // console.log('RESPONSE', res);
+  //           const res = await GoogleFit.getDailyStepCountSamples(opt);
+  //           console.log('androidHealthCheck', res[2]?.steps, res[2].steps);
+  //           setStepsData(res[2].steps);
+  //           console.log(res[2].steps.length, '***********************');
+  //           res[2].steps.length > 1 && setSteps(1);
 
-            if (res.length !== 0) {
-              for (var i = 0; i < res.length; i++) {
-                if (
-                  res[i].source === 'com.google.android.gms:estimated_steps'
-                ) {
-                  let data = res[i].steps.reverse();
+  //           if (res.length !== 0) {
+  //             for (var i = 0; i < res.length; i++) {
+  //               if (
+  //                 res[i].source === 'com.google.android.gms:estimated_steps'
+  //               ) {
+  //                 let data = res[i].steps.reverse();
 
-                  console.log('Daily Steps: ', data[0]?.value);
-                  dispatch({
-                    type: 'SET_STEPS_COUNT',
-                    steps: data[0]?.value != undefined ? data[0]?.value : 0,
-                  });
-                  console.log('Done setting steps in redux');
-                  // setdailySteps(data[0].value);
-                }
-              }
-            } else {
-              console.log('Not Found');
-            }
-          };
-          // call fetchSteps
-          fetchStepsData(opt);
+  //                 console.log('Daily Steps: ', data[0]?.value);
+  //                 dispatch({
+  //                   type: 'SET_STEPS_COUNT',
+  //                   steps: data[0]?.value != undefined ? data[0]?.value : 0,
+  //                 });
+  //                 console.log('Done setting steps in redux');
+  //                 // setdailySteps(data[0].value);
+  //               }
+  //             }
+  //           } else {
+  //             console.log('Not Found');
+  //           }
+  //         };
+  //         // call fetchSteps
+  //         fetchStepsData(opt);
 
-          let fetchSleepData = async opt => {
-            var midnight = new Date();
-            midnight.setHours(0, 0, 0, 0);
-            let sleepTotal = 0;
-            const res = await GoogleFit.getSleepSamples(opt);
-            console.log(res);
-            // res.length > 0
-            //   ? console.log('RAW SLEEP DATA 💤 :', res)
-            //   : console.log('NO SLEEP DATA ☹️');
-            console.log(res);
+  //         let fetchSleepData = async opt => {
+  //           var midnight = new Date();
+  //           midnight.setHours(0, 0, 0, 0);
+  //           let sleepTotal = 0;
+  //           const res = await GoogleFit.getSleepSamples(opt);
+  //           console.log(res);
+  //           // res.length > 0
+  //           //   ? console.log('RAW SLEEP DATA 💤 :', res)
+  //           //   : console.log('NO SLEEP DATA ☹️');
+  //           console.log(res);
 
-            for (var i = 0; i < res.length; i++) {
-              console.log(new Date(res[i].endDate) > Date.parse(midnight));
-              if (new Date(res[i].endDate) > Date.parse(midnight)) {
-                if (new Date(res[i].startDate) > Date.parse(midnight)) {
-                  sleepTotal +=
-                    Date.parse(res[i].endDate) - Date.parse(res[i].startDate);
-                } else {
-                  sleepTotal +=
-                    Date.parse(res[i].endDate) - Date.parse(midnight);
-                }
-                if (
-                  i + 1 < res.length &&
-                  Date.parse(res[i].startDate) < Date.parse(res[i + 1].endDate)
-                ) {
-                  sleepTotal -=
-                    Date.parse(res[i + 1].endDate) -
-                    Date.parse(res[i].startDate);
-                }
-              }
-            }
+  //           for (var i = 0; i < res.length; i++) {
+  //             console.log(new Date(res[i].endDate) > Date.parse(midnight));
+  //             if (new Date(res[i].endDate) > Date.parse(midnight)) {
+  //               if (new Date(res[i].startDate) > Date.parse(midnight)) {
+  //                 sleepTotal +=
+  //                   Date.parse(res[i].endDate) - Date.parse(res[i].startDate);
+  //               } else {
+  //                 sleepTotal +=
+  //                   Date.parse(res[i].endDate) - Date.parse(midnight);
+  //               }
+  //               if (
+  //                 i + 1 < res.length &&
+  //                 Date.parse(res[i].startDate) < Date.parse(res[i + 1].endDate)
+  //               ) {
+  //                 sleepTotal -=
+  //                   Date.parse(res[i + 1].endDate) -
+  //                   Date.parse(res[i].startDate);
+  //               }
+  //             }
+  //           }
 
-            console.log(
-              Math.round((sleepTotal / (1000 * 60 * 60)) * 100) / 100,
-              'SLEEP TOTAL',
-            );
+  //           console.log(
+  //             Math.round((sleepTotal / (1000 * 60 * 60)) * 100) / 100,
+  //             'SLEEP TOTAL',
+  //           );
 
-            let sleepCount =
-              Math.round((sleepTotal / (1000 * 60 * 60)) * 100) / 100;
+  //           let sleepCount =
+  //             Math.round((sleepTotal / (1000 * 60 * 60)) * 100) / 100;
 
-            msToTime(sleepTotal);
+  //           msToTime(sleepTotal);
 
-            dispatch({type: 'SET_SLEEP_COUNT', sleep: sleepTotal});
-            setIsLoading(false);
-            setRefreshing(false);
-          };
+  //           dispatch({type: 'SET_SLEEP_COUNT', sleep: sleepTotal});
+  //           setIsLoading(false);
+  //           setRefreshing(false);
+  //         };
 
-          fetchSleepData(opt);
+  //         fetchSleepData(opt);
 
-          // if successfully authorized, fetch data
-        } else {
-          console.log('AUTH DENIED', authResult.message);
-          dispatch({type: 'HEALTH_CHECK_PERMISSIONS', permissions: false});
-          storeData('@healthPermissions', false);
-          setIsLoading(false);
-          // dispatch('AUTH_DENIED', authResult.message);
-        }
-      })
-      .catch(() => {
-        // dispatch('AUTH_ERROR');
-        setIsLoading(false);
+  //         // if successfully authorized, fetch data
+  //       } else {
+  //         console.log('AUTH DENIED', authResult.message);
+  //         dispatch({type: 'HEALTH_CHECK_PERMISSIONS', permissions: false});
+  //         storeData('@healthPermissions', false);
+  //         setIsLoading(false);
+  //         // dispatch('AUTH_DENIED', authResult.message);
+  //       }
+  //     })
+  //     .catch(() => {
+  //       // dispatch('AUTH_ERROR');
+  //       setIsLoading(false);
 
-        dispatch({
-          type: 'HEALTH_CHECK_PERMISSIONS',
-          permissions: false,
-        });
-        storeData('@healthPermissions', false);
+  //       dispatch({
+  //         type: 'HEALTH_CHECK_PERMISSIONS',
+  //         permissions: false,
+  //       });
+  //       storeData('@healthPermissions', false);
 
-        console.log('AUTH ERROR');
-      });
-  };
+  //       console.log('AUTH ERROR');
+  //     });
+  // };
 
-  const healthDataSetup = async () => {
-    setIsLoading(true);
-    if (loginState.permissions) {
-      setIsLoading(true);
-      Platform.OS === 'android' ? androidHealthCheck() : iOSHealthCheck();
-    } else {
-      setHealthModal(true);
-    }
-  };
+  // const healthDataSetup = async () => {
+  //   setIsLoading(true);
+  //   if (loginState.permissions) {
+  //     setIsLoading(true);
+  //     Platform.OS === 'android' ? androidHealthCheck() : iOSHealthCheck();
+  //   } else {
+  //     setHealthModal(true);
+  //   }
+  // };
 
   // Fetch last submitted survey
   const fetchDate = async () => {
@@ -409,65 +409,67 @@ const HomeScreen = () => {
           lastSubmittedSurvey: null,
         });
       }
+
+      setRefreshing(false);
     } catch (error) {
       console.log(error);
     }
   };
 
   // Post health data to db
-  const postHealthData = async () => {
-    try {
-      const res = await USER_HEALTH_API.GET_HEALTH_DATA(
-        loginState.username,
-        loginState.authToken,
-      );
-      let _data = res.data;
+  // const postHealthData = async () => {
+  //   try {
+  //     const res = await USER_HEALTH_API.GET_HEALTH_DATA(
+  //       loginState.username,
+  //       loginState.authToken,
+  //     );
+  //     let _data = res.data;
 
-      console.log('GET DATA FROM USERHEALTH DB RESPONSE: ', _data);
-      let _id = null;
-      if (_data.status === 'success') {
-        _id = _data.id;
-        storeData('@userHealthId', _data.id);
-        dispatch({type: 'USER_HEALTH_ID', userHealthId: _data.id});
-      } else {
-        _id = null;
-      }
+  //     console.log('GET DATA FROM USERHEALTH DB RESPONSE: ', _data);
+  //     let _id = null;
+  //     if (_data.status === 'success') {
+  //       _id = _data.id;
+  //       storeData('@userHealthId', _data.id);
+  //       dispatch({type: 'USER_HEALTH_ID', userHealthId: _data.id});
+  //     } else {
+  //       _id = null;
+  //     }
 
-      if (_id == null) {
-        console.log('NO ID GOT FROM DATABASE FOR HEALTH', _data);
-        let obj = {
-          noOfSteps: loginState.steps,
-          hoursOfSleep: `${hours}h ${minutes}m`,
-          username: loginState.username,
-        };
-        const res = await USER_HEALTH_API.POST_HEALTH_DATA(
-          obj,
-          loginState.authToken,
-        );
+  //     if (_id == null) {
+  //       console.log('NO ID GOT FROM DATABASE FOR HEALTH', _data);
+  //       let obj = {
+  //         noOfSteps: loginState.steps,
+  //         hoursOfSleep: `${hours}h ${minutes}m`,
+  //         username: loginState.username,
+  //       };
+  //       const res = await USER_HEALTH_API.POST_HEALTH_DATA(
+  //         obj,
+  //         loginState.authToken,
+  //       );
 
-        let _data = res.data;
-        console.log('NEW ENTRY CREATED: ', _data);
-        if (_data.status === 'success') {
-          storeData('@userHealthId', _data.id);
-          dispatch({type: 'USER_HEALTH_ID', userHealthId: _data.id});
-        }
-      } else {
-        let obj = {
-          dataId: loginState.userHealthId,
-          noOfSteps: loginState.steps,
-          hoursOfSleep: `${hours}h ${minutes}m`,
-        };
-        const res = await USER_HEALTH_API.UPDATE_HEALTH_DATA(
-          obj,
-          loginState.authToken,
-        );
-        let _data = res.data;
+  //       let _data = res.data;
+  //       console.log('NEW ENTRY CREATED: ', _data);
+  //       if (_data.status === 'success') {
+  //         storeData('@userHealthId', _data.id);
+  //         dispatch({type: 'USER_HEALTH_ID', userHealthId: _data.id});
+  //       }
+  //     } else {
+  //       let obj = {
+  //         dataId: loginState.userHealthId,
+  //         noOfSteps: loginState.steps,
+  //         hoursOfSleep: `${hours}h ${minutes}m`,
+  //       };
+  //       const res = await USER_HEALTH_API.UPDATE_HEALTH_DATA(
+  //         obj,
+  //         loginState.authToken,
+  //       );
+  //       let _data = res.data;
 
-        console.log(_data.status, _data);
-      }
-      setRefreshing(false);
-    } catch (error) {}
-  };
+  //       console.log(_data.status, _data);
+  //     }
+  //     setRefreshing(false);
+  //   } catch (error) {}
+  // };
 
   // Fetch pending survey's from database
   const fetchPendingSurveys = async () => {
@@ -575,7 +577,7 @@ const HomeScreen = () => {
 
   useEffect(() => {
     console.log('****', 'date', date, '****');
-    healthDataSetup();
+    // healthDataSetup();
     fetchDate();
   }, []);
   useEffect(() => {
@@ -696,14 +698,14 @@ const HomeScreen = () => {
       })
       .catch(err => console.log('Error: ', err));
 
-    getData('@userHealthId')
-      .then(res => {
-        if (res == null) {
-          res = null;
-        }
-        dispatch({type: 'USER_HEALTH_ID', userHealthId: res});
-      })
-      .catch(err => console.log('Error: ', err));
+    // getData('@userHealthId')
+    //   .then(res => {
+    //     if (res == null) {
+    //       res = null;
+    //     }
+    //     dispatch({type: 'USER_HEALTH_ID', userHealthId: res});
+    //   })
+    //   .catch(err => console.log('Error: ', err));
 
     getData('@resumeSurveyDate')
       .then(res => {
@@ -726,29 +728,30 @@ const HomeScreen = () => {
         }
       })
       .catch(err => console.log('Error:', err));
+    setIsLoading(false);
   }, []);
 
   useEffect(() => {
-    const appStateListener = AppState.addEventListener(
-      'change',
-      nextAppState => {
-        console.log('Next AppState is: ', nextAppState);
-        if (nextAppState === 'active') {
-          if (loginState.permissions) {
-            console.log(
-              'Permission has been granted. Running healthCheck in background',
-              nextAppState,
-            );
-            Platform.OS === 'android' ? androidHealthCheck() : iOSHealthCheck();
-            postHealthData();
-          }
-        }
-        setAppState(nextAppState);
-      },
-    );
-    return () => {
-      appStateListener?.remove();
-    };
+    // const appStateListener = AppState.addEventListener(
+    //   'change',
+    //   nextAppState => {
+    //     console.log('Next AppState is: ', nextAppState);
+    //     if (nextAppState === 'active') {
+    //       if (loginState.permissions) {
+    //         console.log(
+    //           'Permission has been granted. Running healthCheck in background',
+    //           nextAppState,
+    //         );
+    //         Platform.OS === 'android' ? androidHealthCheck() : iOSHealthCheck();
+    //         postHealthData();
+    //       }
+    //     }
+    //     setAppState(nextAppState);
+    //   },
+    // );
+    // return () => {
+    //   appStateListener?.remove();
+    // };
   }, []);
   const FBnotify = () => {
     messaging().onNotificationOpenedApp(msg => {
@@ -778,19 +781,20 @@ const HomeScreen = () => {
 
     // Function to update data in db
     // setIsLoading(false);
-    loginState.permissions && postHealthData();
-    {
-      console.log(
-        'HomeScreen',
-        'currentQuiz',
-        loginState.currentQuiz,
-        '|',
-        'quizCount',
-        loginState.quizCount,
-        loginState.cacheDataId,
-      );
-    }
-  }, [loginState.sleep, loginState.steps]);
+    // loginState.permissions && postHealthData();
+    // {
+    //   console.log(
+    //     'HomeScreen',
+    //     'currentQuiz',
+    //     loginState.currentQuiz,
+    //     '|',
+    //     'quizCount',
+    //     loginState.quizCount,
+    //     loginState.cacheDataId,
+    //   );
+    // }
+    // }, [loginState.sleep, loginState.steps]);
+  }, []);
 
   useEffect(() => {
     console.log('Changing Date');
@@ -810,9 +814,9 @@ const HomeScreen = () => {
     console.log('refresh start');
     setRefreshing(true);
 
-    Platform.OS === 'android' ? androidHealthCheck() : iOSHealthCheck();
-    postHealthData();
-    fetchDate();
+    // Platform.OS === 'android' ? androidHealthCheck() : iOSHealthCheck();
+    // postHealthData();
+    await fetchDate();
   }, []);
 
   return (
@@ -840,7 +844,8 @@ const HomeScreen = () => {
                   colors={[COLORS.primaryColor]}
                 />
               }>
-              <View style={[GLOBAL_STYLE.container, STYLE.divider]}>
+              {/* <View style={[GLOBAL_STYLE.container, STYLE.divider]}> */}
+              <View style={[GLOBAL_STYLE.container]}>
                 <View style={[STYLE.titleWrap]}>
                   <View style={[STYLE.titleWelcomeWrap]}>
                     <Text style={[STYLE.titleLight]}>Welcome </Text>
@@ -853,15 +858,15 @@ const HomeScreen = () => {
                       .format('dddd, MMM D, YYYY')}
                   </Text>
                 </View>
-                <View style={[STYLE.titleWrap, STYLE.titleInfo]}>
-                  {/* {console.log(
+                {/* <View style={[STYLE.titleWrap, STYLE.titleInfo]}> */}
+                {/* {console.log(
                   'InfoModal Test: ',
                   steps < 1 || stepsData.length < 1,
                   steps,
                   stepsData.length,
                 )} */}
-                  <Text style={[STYLE.title]}>Today</Text>
-                  {(steps < 1 || stepsData.length < 1) && (
+                {/* <Text style={[STYLE.title]}>Today</Text> */}
+                {/* {(steps < 1 || stepsData.length < 1) && (
                     <IconButton
                       icon={({color, size}) => (
                         <InfoSvg width={size} height={size} />
@@ -873,62 +878,8 @@ const HomeScreen = () => {
                           : setIosHealthkitInfoModal(true);
                       }}
                     />
-                  )}
-                </View>
-                {!loginState.permissions ? (
-                  <View style={[STYLE.healthCheckWrap]}>
-                    <View style={[STYLE.healthCheckPermissionWrap]}>
-                      {Platform.OS === 'android' ? (
-                        <RenderHTML
-                          contentWidth={width}
-                          source={{
-                            html: "<p style='color: #000000; font-size: 16px; font-weight: 400; font-family: 'Poppins-Regular''>Please provide the access to your Google Account to allow GrittyWork to view the activity information in <span style='font-weight: 800;'>Google Fit</span>. We never share your data with third parties. Keeping user data safe is GrittyWork's top priority.</p>",
-                          }}
-                        />
-                      ) : (
-                        <RenderHTML
-                          contentWidth={width}
-                          source={{
-                            html: "<p style='color: #000000; font-size: 16px; font-weight: 400; font-family: 'Poppins-Regular''>ALLOW GrittyWork to Read the Steps and Sleep Data from <span style='font-weight: 800;'>Apple Health</span>. We never share your data with third parties. Keeping user data safe is GrittyWork's top priority.</p>",
-                          }}
-                        />
-                      )}
-                    </View>
-                    <View style={[STYLE.healthCheckBtnWrap]}>
-                      <Btn
-                        label="Allow"
-                        mode="outlined"
-                        color={COLORS.primaryColor}
-                        labelColor={COLORS.primaryColor}
-                        size="small"
-                        style={{width: 112}}
-                        onPress={() => {
-                          Platform.OS === 'android'
-                            ? androidHealthCheck()
-                            : iOSHealthCheck();
-                        }}
-                      />
-                    </View>
-                  </View>
-                ) : (
-                  <View style={[STYLE.healthCheckWrap]}>
-                    {console.log(
-                      'HomeScreen',
-                      'currentQuiz',
-                      loginState.currentQuiz,
-                      '|',
-                      'quizCount',
-                      loginState.quizCount,
-                    )}
-                    <HealthCheckStep stepCount={loginState.steps} />
-                    {console.log(hours, minutes)}
-                    {/* <HealthCheckSleep
-                    hour={hours}
-                    minute={minutes}
-                    sleepHour={24}
-                  /> */}
-                  </View>
-                )}
+                  )} */}
+                {/* </View> */}
               </View>
               <View style={[GLOBAL_STYLE.container]}>
                 {loginState.inProgress && (
@@ -1011,7 +962,7 @@ const HomeScreen = () => {
           </React.Fragment>
         </>
       )}
-      <SessionModal
+      {/* <SessionModal
         isModalOpen={healthModal}
         isModalClose={val => {
           setHealthModal(val);
@@ -1096,7 +1047,7 @@ const HomeScreen = () => {
           setAndroidInfoModal(false);
           setAndroidModalButton(true);
         }}
-      />
+      /> */}
     </SafeAreaView>
   );
 };
