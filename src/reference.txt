@@ -53,25 +53,30 @@ React Native Range Slider
 https://github.com/githuboftigran/rn-range-slider
 
 
+To fix POST_NOTIFICATIONS in react-native version below 0.70, we need to make following changes in order to request for notifications permissions:
+
+/node_modules/react-native/Libraries/PermissionsAndroid/NativePermissionsAndroid.js
+...
+| 'android.permission.RECEIVE_WAP_PUSH'
+| 'android.permission.RECEIVE_MMS'
+| 'android.permission.WRITE_EXTERNAL_STORAGE'; <- removed this and
+| 'android.permission.WRITE_EXTERNAL_STORAGE' <- add these 2
+| 'android.permission.POST_NOTIFICATIONS'; <-
+...
 
 
-Common Update:
-Sidebar navigation: 1
 
-Agent Dashboard:
-User Profile view: 1
-User Edit Profile, Rating Details: 3
-Quick Quotes, Protection Plan, Lead Managament: 1
-Insurer, Product Performace: 1.5
-Right Side Bar Graph: 1.5
-Add and Edit user KYC: 2.5
+/node_modules/react-native/Libraries/PermissionsAndroid/PermissionsAndroid.js
+...
+RECEIVE_MMS: 'android.permission.RECEIVE_MMS',
+READ_EXTERNAL_STORAGE: 'android.permission.READ_EXTERNAL_STORAGE',
+WRITE_EXTERNAL_STORAGE: 'android.permission.WRITE_EXTERNAL_STORAGE',
+POST_NOTIFICATIONS: 'android.permission.POST_NOTIFICATIONS', <- add this
+...
+WRITE_CALL_LOG: string,
+WRITE_CONTACTS: string,
+WRITE_EXTERNAL_STORAGE: string,
+POST_NOTIFICATIONS: string, <- add this
+....
 
-Public Profile Desktop:
-2.5
-
-Mobile Responsive: 3
-
-
-Agent, Admin & Employee Dashboard: 12 days
-Agent Public Profile : 1.5 days
-Mobile Responsive: 4 days
+ReferenceLink: https://github.com/facebook/react-native/issues/34731#issuecomment-1448702345
