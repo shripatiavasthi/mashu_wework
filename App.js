@@ -17,6 +17,7 @@ import {
   useColorScheme,
   View,
 } from 'react-native';
+import {request, PERMISSIONS} from 'react-native-permissions';
 // import GoogleFit, {Scopes} from 'react-native-google-fit';
 // import AppleHealthKit, {
 //   HealthValue,
@@ -56,8 +57,6 @@ import {COLORS} from './src/assets/styles/imports/variables';
 import NoInternet from './src/components/no-internet';
 import {useNetInfo} from '@react-native-community/netinfo';
 import DataPrivacy from './src/components/data-privacy/data-privacy';
-
-import {PermissionsAndroid} from 'react-native';
 
 const App = () => {
   const netInfo = useNetInfo();
@@ -115,11 +114,9 @@ const App = () => {
 
     // For android devices running android 13 or API Version 33
     if (Platform.OS === 'android' && Platform.Version === 33)
-      PermissionsAndroid.request(
-        PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS,
-      );
+      await request(PERMISSIONS.ANDROID.POST_NOTIFICATIONS);
 
-    console.log('PERMISSIONS', PermissionsAndroid.PERMISSIONS);
+    console.log('PERMISSIONS', PERMISSIONS.ANDROID);
     const token = await messaging().getToken();
     const apnToken = await messaging().getAPNSToken();
     dispatch({type: 'FCM_TOKEN', fcmToken: token});
