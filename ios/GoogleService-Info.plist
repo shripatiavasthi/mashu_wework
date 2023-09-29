@@ -2,10 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>CLIENT_ID</key>
-	<string>872341771329-9cqkbm86krqggbviljh6h1vp58j6lbkv.apps.googleusercontent.com</string>
-	<key>REVERSED_CLIENT_ID</key>
-	<string>com.googleusercontent.apps.872341771329-9cqkbm86krqggbviljh6h1vp58j6lbkv</string>
+	<key>ANDROID_CLIENT_ID</key>
+	<string>872341771329-kid7mb7v316oraljj5eea7pihqnnnsud.apps.googleusercontent.com</string>
 	<key>API_KEY</key>
 	<string>AIzaSyCOj9h_otzNBzCyhqvf1bjvIaYV5rR5QuM</string>
 	<key>GCM_SENDER_ID</key>
@@ -13,7 +11,7 @@
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.infojini.grittywork</string>
+	<string>com.infojini.pilot.grittywork</string>
 	<key>PROJECT_ID</key>
 	<string>we-work-smart</string>
 	<key>STORAGE_BUCKET</key>
@@ -29,6 +27,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:872341771329:ios:d009777ede58e66f7ce2c0</string>
+	<string>1:872341771329:ios:bc882f4678ee3edd7ce2c0</string>
 </dict>
 </plist>

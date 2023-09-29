@@ -7,9 +7,9 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:872341771329:android:9b1f8c0c61a6b4d57ce2c0",
+        "mobilesdk_app_id": "1:872341771329:android:a9884cce1c0382327ce2c0",
         "android_client_info": {
-          "package_name": "com.infojini.grittywork"
+          "package_name": "com.infojini.pilot.grittywork"
         }
       },
       "oauth_client": [
@@ -29,6 +29,13 @@
             {
               "client_id": "872341771329-3d5tsckkah4cv8uhbo94af1rmgupf7k7.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "872341771329-9cqkbm86krqggbviljh6h1vp58j6lbkv.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.infojini.grittywork"
+              }
             }
           ]
         }

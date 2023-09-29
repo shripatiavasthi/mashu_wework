@@ -1,4 +1,4 @@
-package com.infojini.grittywork.newarchitecture.components;
+package com.infojini.pilot.grittywork.newarchitecture.components;
 
 import com.facebook.jni.HybridData;
 import com.facebook.proguard.annotations.DoNotStrip;

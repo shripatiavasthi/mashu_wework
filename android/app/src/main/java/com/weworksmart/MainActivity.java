@@ -1,4 +1,4 @@
-package com.infojini.grittywork;
+package com.infojini.pilot.grittywork;
 
 import android.os.Bundle; // here
 import com.facebook.react.ReactActivity;

@@ -537,7 +537,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.infojini.grittywork;
+				PRODUCT_BUNDLE_IDENTIFIER = com.infojini.pilot.grittywork;
 				PRODUCT_NAME = weworksmart;
 				PROVISIONING_PROFILE_SPECIFIER = grittyWorkDevProfile;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
@@ -575,7 +575,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.infojini.grittywork;
+				PRODUCT_BUNDLE_IDENTIFIER = com.infojini.pilot.grittywork;
 				PRODUCT_NAME = weworksmart;
 				PROVISIONING_PROFILE_SPECIFIER = grittyWorkDistributionProfile;
 				SWIFT_VERSION = 5.0;
