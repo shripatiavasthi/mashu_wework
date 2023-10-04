@@ -1,36 +1,26 @@
 {
   "project_info": {
-    "project_number": "872341771329",
-    "project_id": "we-work-smart",
-    "storage_bucket": "we-work-smart.appspot.com"
+    "project_number": "369409368554",
+    "project_id": "grittywork-7be6e",
+    "storage_bucket": "grittywork-7be6e.appspot.com"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:872341771329:android:9b1f8c0c61a6b4d57ce2c0",
+        "mobilesdk_app_id": "1:369409368554:android:41df98b2d4d84485bd1293",
         "android_client_info": {
-          "package_name": "com.infojini.grittywork"
+          "package_name": "com.uc.grittywork"
         }
       },
-      "oauth_client": [
-        {
-          "client_id": "872341771329-3d5tsckkah4cv8uhbo94af1rmgupf7k7.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
+      "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyBb9kviqXYTwgoc1kzsUvamm6o1Wn5hNfg"
+          "current_key": "AIzaSyArfqY7EzATSdUYBBEsZMa-JWNdjJ7gaPs"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "872341771329-3d5tsckkah4cv8uhbo94af1rmgupf7k7.apps.googleusercontent.com",
-              "client_type": 3
-            }
-          ]
+          "other_platform_oauth_client": []
         }
       }
     }

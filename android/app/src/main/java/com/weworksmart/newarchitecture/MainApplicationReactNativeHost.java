@@ -1,4 +1,4 @@
-package com.infojini.grittywork.newarchitecture;
+package com.uc.grittywork.newarchitecture;
 
 import android.app.Application;
 import androidx.annotation.NonNull;
@@ -19,9 +19,9 @@ import com.facebook.react.fabric.CoreComponentsRegistry;
 import com.facebook.react.fabric.EmptyReactNativeConfig;
 import com.facebook.react.fabric.FabricJSIModuleProvider;
 import com.facebook.react.uimanager.ViewManagerRegistry;
-import com.infojini.grittywork.BuildConfig;
-import com.infojini.grittywork.newarchitecture.components.MainComponentsRegistry;
-import com.infojini.grittywork.newarchitecture.modules.MainApplicationTurboModuleManagerDelegate;
+import com.uc.grittywork.BuildConfig;
+import com.uc.grittywork.newarchitecture.components.MainComponentsRegistry;
+import com.uc.grittywork.newarchitecture.modules.MainApplicationTurboModuleManagerDelegate;
 import java.util.ArrayList;
 import java.util.List;
 

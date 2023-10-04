@@ -2,22 +2,18 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>CLIENT_ID</key>
-	<string>872341771329-9cqkbm86krqggbviljh6h1vp58j6lbkv.apps.googleusercontent.com</string>
-	<key>REVERSED_CLIENT_ID</key>
-	<string>com.googleusercontent.apps.872341771329-9cqkbm86krqggbviljh6h1vp58j6lbkv</string>
 	<key>API_KEY</key>
-	<string>AIzaSyCOj9h_otzNBzCyhqvf1bjvIaYV5rR5QuM</string>
+	<string>AIzaSyBpGuW5qStMe7JmJTsZ9J_W9juoQNgGY6g</string>
 	<key>GCM_SENDER_ID</key>
-	<string>872341771329</string>
+	<string>369409368554</string>
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.infojini.grittywork</string>
+	<string>com.uc.grittywork</string>
 	<key>PROJECT_ID</key>
-	<string>we-work-smart</string>
+	<string>grittywork-7be6e</string>
 	<key>STORAGE_BUCKET</key>
-	<string>we-work-smart.appspot.com</string>
+	<string>grittywork-7be6e.appspot.com</string>
 	<key>IS_ADS_ENABLED</key>
 	<false></false>
 	<key>IS_ANALYTICS_ENABLED</key>
@@ -29,6 +25,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:872341771329:ios:d009777ede58e66f7ce2c0</string>
+	<string>1:369409368554:ios:88eb2838f8bc1088bd1293</string>
 </dict>
 </plist>
