@@ -169,7 +169,12 @@ const NotificationListScreen = () => {
                       description={
                         <View style={{marginTop: -26}}>
                           <RenderHTML
-                            tagsStyles={{p: {color: COLORS.blackColor}}}
+                            tagsStyles={{
+                              p: {
+                                color: COLORS.blackColor,
+                                margin: 0,
+                              },
+                            }}
                             contentWidth={width}
                             enableExperimentalMarginCollapsing
                             defaultTextProps={{numberOfLines: 3}}
