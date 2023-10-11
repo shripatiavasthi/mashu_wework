@@ -36,6 +36,7 @@ node_modules/
 android/.gradle
 android/build
 android/app/build
+android/app/release
 npm-debug.log
 yarn-error.log
 
