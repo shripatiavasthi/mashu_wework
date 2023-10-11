@@ -13,7 +13,7 @@
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
 		6E9C8671DD034744B70FEF4C /* Poppins-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B035375E8AA2433CAB575C98 /* Poppins-Regular.ttf */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
-		92CCD95928EC4CC70094181C /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 92CCD95828EC4CC70094181C /* GoogleService-Info.plist */; };
+		92C2E1CF2ACEB5DC00296AB1 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 92C2E1CE2ACEB5DC00296AB1 /* GoogleService-Info.plist */; };
 		9E393E4628D9DE3600E4AC63 /* libRangeSlider in Frameworks */ = {isa = PBXBuildFile; fileRef = 238C23E6B06F46FB86C06907 /* libRangeSlider */; };
 		D9C4594E8E6472A684304510 /* Pods_weworksmart.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 100FA3AD1F894188A8447F76 /* Pods_weworksmart.framework */; };
 		FA9DB0ECA3CF35067FEABD65 /* Pods_weworksmart_weworksmartTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C14C01E56325D463E4420458 /* Pods_weworksmart_weworksmartTests.framework */; };
@@ -47,7 +47,7 @@
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = weworksmart/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		89C6BE57DB24E9ADA2F236DE /* Pods-weworksmart-weworksmartTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-weworksmart-weworksmartTests.release.xcconfig"; path = "Target Support Files/Pods-weworksmart-weworksmartTests/Pods-weworksmart-weworksmartTests.release.xcconfig"; sourceTree = "<group>"; };
 		8B13EB398979438AA0D962C0 /* RangeSlider.xcodeproj */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = "wrapper.pb-project"; name = RangeSlider.xcodeproj; path = "../node_modules/react-native-range-slider/ios/RangeSlider.xcodeproj"; sourceTree = "<group>"; };
-		92CCD95828EC4CC70094181C /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		92C2E1CE2ACEB5DC00296AB1 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "weworksmart/GoogleService-Info.plist"; sourceTree = "<group>"; };
 		9E237E0928DD76B10032B01C /* HealthKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = HealthKit.framework; path = System/Library/Frameworks/HealthKit.framework; sourceTree = SDKROOT; };
 		9E80A36928E577F2000CDCD0 /* RNAppleHealthKit.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = RNAppleHealthKit.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		9EC9372228E47E4100D96421 /* weworksmartRelease.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = weworksmartRelease.entitlements; path = weworksmart/weworksmartRelease.entitlements; sourceTree = "<group>"; };
@@ -97,7 +97,7 @@
 		13B07FAE1A68108700A75B9A /* weworksmart */ = {
 			isa = PBXGroup;
 			children = (
-				92CCD95828EC4CC70094181C /* GoogleService-Info.plist */,
+				92C2E1CE2ACEB5DC00296AB1 /* GoogleService-Info.plist */,
 				9EC9372228E47E4100D96421 /* weworksmartRelease.entitlements */,
 				13B07FAF1A68108700A75B9A /* AppDelegate.h */,
 				13B07FB01A68108700A75B9A /* AppDelegate.mm */,
@@ -276,7 +276,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
-				92CCD95928EC4CC70094181C /* GoogleService-Info.plist in Resources */,
+				92C2E1CF2ACEB5DC00296AB1 /* GoogleService-Info.plist in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				6E9C8671DD034744B70FEF4C /* Poppins-Regular.ttf in Resources */,
 			);
@@ -516,9 +516,9 @@
 				CODE_SIGN_ENTITLEMENTS = weworksmart/weworksmart.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 20;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 96LZ4VQ529;
-				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 96LZ4VQ529;
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = V8A5KNQG4L;
 				ENABLE_BITCODE = NO;
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = arm64;
 				HEADER_SEARCH_PATHS = (
@@ -526,7 +526,7 @@
 					"$(SRCROOT)/..",
 				);
 				INFOPLIST_FILE = weworksmart/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Gritty Work";
+				INFOPLIST_KEY_CFBundleDisplayName = GrittyWork;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -541,7 +541,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.uc.grittywork;
 				PRODUCT_NAME = weworksmart;
 				PROVISIONING_PROFILE_SPECIFIER = grittyWorkDevProfile;
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = grittyWorkDevProfileNew;
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "uc-grittywork-development-profile";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
@@ -557,16 +557,16 @@
 				CODE_SIGN_ENTITLEMENTS = weworksmart/weworksmartRelease.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 20;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 96LZ4VQ529;
-				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 96LZ4VQ529;
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = V8A5KNQG4L;
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = arm64;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(SRCROOT)/..",
 				);
 				INFOPLIST_FILE = weworksmart/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Gritty Work";
+				INFOPLIST_KEY_CFBundleDisplayName = GrittyWork;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -581,7 +581,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.uc.grittywork;
 				PRODUCT_NAME = weworksmart;
 				PROVISIONING_PROFILE_SPECIFIER = grittyWorkDistributionProfile;
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = grittyWorkDistributionProfileNew;
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "uc-grittywork-distribution-profile";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
 			};
