@@ -1,0 +1,82 @@
+Design Link : 
+https://xd.adobe.com/view/84f7e1c6-f9c5-47be-9147-8719aa182f62-d1a4/
+
+https://xd.adobe.com/view/02281b2b-0e1a-4a82-a51e-0e3b2a728d02-577b/
+
+React Navigation
+https://reactnavigation.org/ 
+npm install react-native-screens react-native-safe-area-context
+npm install @react-navigation/stack
+
+React Native Paper
+https://reactnativepaper.com/
+npm install react-native-paper
+
+React Native Vector Icons
+https://www.npmjs.com/package/react-native-vector-icons
+npm i react-native-vector-icons
+react-native link react-native-vector-icons
+
+React Native Svg
+https://www.npmjs.com/package/react-native-svg
+npm i react-native-svg
+
+React Native Svg transformer
+https://www.npmjs.com/package/react-native-svg-transformer
+npm i react-native-svg-transformer
+
+Axios
+https://www.npmjs.com/package/axios
+npm i axios
+
+React Native Async Storage
+https://www.npmjs.com/package/@react-native-async-storage/async-storage
+npm i @react-native-async-storage/async-storage
+
+React Native Environment
+https://www.npmjs.com/package/react-native-dotenv
+npm i react-native-dotenv
+
+React Native Gesture
+https://www.npmjs.com/package/react-native-gesture-handler
+npm i react-native-gesture-handler
+
+React Native Render HTML
+https://www.npmjs.com/package/react-native-render-html
+npm i react-native-render-html
+
+React Native Calendar
+https://github.com/wix/react-native-calendars
+npm install --save react-native-calendars
+
+React Native Range Slider
+https://github.com/githuboftigran/rn-range-slider
+
+
+To fix POST_NOTIFICATIONS in react-native version below 0.70, we need to make following changes in order to request for notifications permissions:
+
+/node_modules/react-native/Libraries/PermissionsAndroid/NativePermissionsAndroid.js
+...
+| 'android.permission.RECEIVE_WAP_PUSH'
+| 'android.permission.RECEIVE_MMS'
+| 'android.permission.WRITE_EXTERNAL_STORAGE'; <- removed this and
+| 'android.permission.WRITE_EXTERNAL_STORAGE' <- add these 2
+| 'android.permission.POST_NOTIFICATIONS'; <-
+...
+
+
+
+/node_modules/react-native/Libraries/PermissionsAndroid/PermissionsAndroid.js
+...
+RECEIVE_MMS: 'android.permission.RECEIVE_MMS',
+READ_EXTERNAL_STORAGE: 'android.permission.READ_EXTERNAL_STORAGE',
+WRITE_EXTERNAL_STORAGE: 'android.permission.WRITE_EXTERNAL_STORAGE',
+POST_NOTIFICATIONS: 'android.permission.POST_NOTIFICATIONS', <- add this
+...
+WRITE_CALL_LOG: string,
+WRITE_CONTACTS: string,
+WRITE_EXTERNAL_STORAGE: string,
+POST_NOTIFICATIONS: string, <- add this
+....
+
+ReferenceLink: https://github.com/facebook/react-native/issues/34731#issuecomment-1448702345

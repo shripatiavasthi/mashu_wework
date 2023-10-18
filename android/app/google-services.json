@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "369409368554",
+    "project_id": "grittywork-7be6e",
+    "storage_bucket": "grittywork-7be6e.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:369409368554:android:41df98b2d4d84485bd1293",
+        "android_client_info": {
+          "package_name": "com.uc.grittywork"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyArfqY7EzATSdUYBBEsZMa-JWNdjJ7gaPs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
