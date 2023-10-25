@@ -516,7 +516,7 @@
 				CODE_SIGN_ENTITLEMENTS = weworksmart/weworksmart.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				DEVELOPMENT_TEAM = 96LZ4VQ529;
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = V8A5KNQG4L;
 				ENABLE_BITCODE = NO;
@@ -557,7 +557,7 @@
 				CODE_SIGN_ENTITLEMENTS = weworksmart/weworksmartRelease.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				DEVELOPMENT_TEAM = 96LZ4VQ529;
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = V8A5KNQG4L;
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = arm64;
