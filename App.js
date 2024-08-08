@@ -112,8 +112,8 @@ const App = () => {
   async function requestUserPermission() {
     const authStatus = await messaging().requestPermission();
 
-    // For android devices running android 13 or API Version 33
-    if (Platform.OS === 'android' && Platform.Version === 33)
+    // For android devices running android 13 or API Version 33 & android 14 or above
+    if (Platform.OS === 'android' && Platform.Version >= 33)
       await request(PERMISSIONS.ANDROID.POST_NOTIFICATIONS);
 
     console.log('PERMISSIONS', PERMISSIONS.ANDROID);
