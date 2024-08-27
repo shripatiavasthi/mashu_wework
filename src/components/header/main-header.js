@@ -20,7 +20,7 @@ import HomeSvg from '../../assets/images/imports/icons/home.svg';
 import NotificationSvg from '../../assets/images/imports/icons/notification.svg';
 import ProfileCircleSvg from '../../assets/images/imports/icons/profile-circle.svg';
 import DataUseSvg from '../../assets/images/imports/icons/data-use-icon.svg';
-
+import Menu from '../../assets/images/imports/icons/Menu.svg';
 // components
 import {SessionModal} from '../index';
 
@@ -225,6 +225,18 @@ const MainHeader = props => {
                 onPress={() => setLogoutModal(true)}
               />
               <Text style={[STYLE.notifyBtnText]}>Logout</Text>
+            </View>
+          </View>
+
+          {/* menu */}
+
+          <View style={[STYLE.notifyActionWrap]}>
+            <View style={[STYLE.logoutBtnWrap]}>
+              <IconButton
+                icon={({color, size}) => <Menu width={size} height={size} />}
+                size={26}
+                onPress={() => setLogoutModal(true)}
+              />
             </View>
           </View>
 

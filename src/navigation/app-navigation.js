@@ -15,6 +15,7 @@ import NotificationDetailsScreen from '../screens/app-screen/notification-screen
 // navigation
 import {navigationRef} from './navigation-service';
 import DataPrivacy from '../components/data-privacy/data-privacy';
+import DrawerNavigation from './drawer-navigation';
 
 const Stack = createStackNavigator();
 
@@ -25,7 +26,14 @@ const AppStack = props => {
 
   return (
     <NavigationContainer ref={navigationRef}>
-      <Stack.Navigator initialRouteName="home-screen">
+      <Stack.Navigator initialRouteName="Drawer">
+        <Stack.Screen
+          name="Drawer"
+          component={DrawerNavigation}
+          options={{
+            headerShown: false,
+          }}
+        />
         <Stack.Screen
           name="home-screen"
           component={HomeScreen}
