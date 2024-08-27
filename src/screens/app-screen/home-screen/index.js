@@ -13,6 +13,7 @@ import {
   ToastAndroid,
   RefreshControl,
   AppState,
+  StyleSheet,
 } from 'react-native';
 import {Svg, Image as ImageSvg, SvgUri} from 'react-native-svg';
 import {TextInput, Button, IconButton} from 'react-native-paper';
@@ -824,138 +825,169 @@ const HomeScreen = () => {
       {isLoading ? (
         <Loader />
       ) : (
-        <>
+        // <>
+        //   <MainHeader
+        //     statusBg={COLORS.whiteColor}
+        //     barStyle={'dark-content'}
+        //     homeAction={false}
+        //   />
+        //   <React.Fragment>
+        //     <ScrollView
+        //       style={[GLOBAL_STYLE.safeAreaView]}
+        //       contentInsetAdjustmentBehavior="automatic"
+        //       showsVerticalScrollIndicator={false}
+        //       refreshControl={
+        //         <RefreshControl
+        //           refreshing={refreshing}
+        //           onRefresh={() => {
+        //             onRefresh();
+        //           }}
+        //           colors={[COLORS.primaryColor]}
+        //         />
+        //       }>
+        //       {/* <View style={[GLOBAL_STYLE.container, STYLE.divider]}> */}
+        //       <View style={[GLOBAL_STYLE.container]}>
+        //         <View style={[STYLE.titleWrap]}>
+        //           <View style={[STYLE.titleWelcomeWrap]}>
+        //             <Text style={[STYLE.titleLight]}>Welcome </Text>
+        //             <Text style={[STYLE.title]}> {loginState.username}</Text>
+        //           </View>
+        //           <Text style={[STYLE.subTitle]}>
+        //             {/* {moment(new Date()).format('dddd, MMM D, YYYY')} */}
+        //             {moment
+        //               .tz(new Date(), 'US/Mountain')
+        //               .format('dddd, MMM D, YYYY')}
+        //           </Text>
+        //         </View>
+        //         {/* <View style={[STYLE.titleWrap, STYLE.titleInfo]}> */}
+        //         {/* {console.log(
+        //           'InfoModal Test: ',
+        //           steps < 1 || stepsData.length < 1,
+        //           steps,
+        //           stepsData.length,
+        //         )} */}
+        //         {/* <Text style={[STYLE.title]}>Today</Text> */}
+        //         {/* {(steps < 1 || stepsData.length < 1) && (
+        //             <IconButton
+        //               icon={({color, size}) => (
+        //                 <InfoSvg width={size} height={size} />
+        //               )}
+        //               size={20}
+        //               onPress={() => {
+        //                 Platform.OS === 'android'
+        //                   ? setAndroidInfoModal(true)
+        //                   : setIosHealthkitInfoModal(true);
+        //               }}
+        //             />
+        //           )} */}
+        //         {/* </View> */}
+        //       </View>
+        //       <View style={[GLOBAL_STYLE.container]}>
+        //         {loginState.inProgress && (
+        //           <View style={[STYLE.surveyWrap]}>
+        //             {(date || loginState.resumeSurveyDate) && (
+        //               <TouchableOpacity
+        //                 activeOpacity={0.5}
+        //                 onPress={() => {
+        //                   console.log();
+        //                   NavigationService.navigate('survey-quiz-screen', {
+        //                     currentQuiz: loginState.quizCount,
+        //                     surveyId: loginState.currentSurveyId,
+        //                   });
+        //                 }}>
+        //                 <SurveyPendingCard
+        //                   date={
+        //                     date != null ? date : loginState.resumeSurveyDate
+        //                   }
+        //                   length={loginState.surveyLength}
+        //                 />
+        //               </TouchableOpacity>
+        //             )}
+        //           </View>
+        //         )}
+        //         <View style={[STYLE.surveyWrap]}>
+        //           {loginState.lastSubmittedSurvey != null && (
+        //             <SurveyStatusCard date={loginState.lastSubmittedSurvey} />
+        //           )}
+        //         </View>
+        //       </View>
+        //       <View style={{height: 100}}></View>
+        //     </ScrollView>
+        //     {loginState.inProgress === true ? (
+        //       <View style={[STYLE.btnWrap]}>
+        //         <Btn
+        //           label="   RESUME SURVEY   "
+        //           mode="contained"
+        //           color={COLORS.primaryColor}
+        //           labelColor={COLORS.whiteColor}
+        //           size="default"
+        //           contentStyle={{flexDirection: 'row-reverse'}}
+        //           icon={<ArrowRightSvg />}
+        //           onPress={() => {
+        //             console.log(
+        //               loginState.quizCount,
+        //               loginState.currentSurveyId,
+        //             );
+        //             NavigationService.navigate('survey-quiz-screen', {
+        //               currentQuiz: loginState.quizCount,
+        //               surveyId: loginState.currentSurveyId,
+        //             });
+        //           }}
+        //         />
+        //       </View>
+        //     ) : (
+        //       <View style={[STYLE.btnWrap]}>
+        //         <Btn
+        //           label="START"
+        //           mode="contained"
+        //           color={COLORS.primaryColor}
+        //           labelColor={COLORS.whiteColor}
+        //           size="default"
+        //           contentStyle={{
+        //             flexDirection: 'row-reverse',
+        //           }}
+        //           icon={<ArrowRightSvg />}
+        //           onPress={() => {
+        //             dispatch({
+        //               type: 'FETCH_LAST_SUBMITTED',
+        //               fetchLastSubmitted: false,
+        //             });
+        //             console.log('ONPRESS', loginState.currentSurveyId);
+        //             navigation.navigate('survey-quiz-screen', {
+        //               id: loginState.currentSurveyId,
+        //             });
+        //           }}
+        //         />
+        //       </View>
+        //     )}
+        //   </React.Fragment>
+        // </>
 
-          <React.Fragment>
-            <ScrollView
-              style={[GLOBAL_STYLE.safeAreaView]}
-              contentInsetAdjustmentBehavior="automatic"
-              showsVerticalScrollIndicator={false}
-              refreshControl={
-                <RefreshControl
-                  refreshing={refreshing}
-                  onRefresh={() => {
-                    onRefresh();
-                  }}
-                  colors={[COLORS.primaryColor]}
-                />
-              }>
-              {/* <View style={[GLOBAL_STYLE.container, STYLE.divider]}> */}
-              <View style={[GLOBAL_STYLE.container]}>
-                <View style={[STYLE.titleWrap]}>
-                  <View style={[STYLE.titleWelcomeWrap]}>
-                    <Text style={[STYLE.titleLight]}>Welcome </Text>
-                    <Text style={[STYLE.title]}> {loginState.username}</Text>
-                  </View>
-                  <Text style={[STYLE.subTitle]}>
-                    {/* {moment(new Date()).format('dddd, MMM D, YYYY')} */}
-                    {moment
-                      .tz(new Date(), 'US/Mountain')
-                      .format('dddd, MMM D, YYYY')}
-                  </Text>
-                </View>
-                {/* <View style={[STYLE.titleWrap, STYLE.titleInfo]}> */}
-                {/* {console.log(
-                  'InfoModal Test: ',
-                  steps < 1 || stepsData.length < 1,
-                  steps,
-                  stepsData.length,
-                )} */}
-                {/* <Text style={[STYLE.title]}>Today</Text> */}
-                {/* {(steps < 1 || stepsData.length < 1) && (
-                    <IconButton
-                      icon={({color, size}) => (
-                        <InfoSvg width={size} height={size} />
-                      )}
-                      size={20}
-                      onPress={() => {
-                        Platform.OS === 'android'
-                          ? setAndroidInfoModal(true)
-                          : setIosHealthkitInfoModal(true);
-                      }}
-                    />
-                  )} */}
-                {/* </View> */}
+        <>
+          <View style={styles.container}>
+            <View
+              style={{
+                backgroundColor: '#F7F9F9',
+                height: 77,
+                flexDirection: 'column',
+                paddingHorizontal: 16,
+                paddingVertical: 12,
+                marginBottom: 16,
+              }}>
+              <View
+                style={{flexDirection: 'row', justifyContent: 'space-between'}}>
+                <Text style={styles.welcomeText}>Welcome back!</Text>
+                <Text style={styles.dateText}>Jul 23, 2024</Text>
               </View>
-              <View style={[GLOBAL_STYLE.container]}>
-                {loginState.inProgress && (
-                  <View style={[STYLE.surveyWrap]}>
-                    {(date || loginState.resumeSurveyDate) && (
-                      <TouchableOpacity
-                        activeOpacity={0.5}
-                        onPress={() => {
-                          console.log();
-                          NavigationService.navigate('survey-quiz-screen', {
-                            currentQuiz: loginState.quizCount,
-                            surveyId: loginState.currentSurveyId,
-                          });
-                        }}>
-                        <SurveyPendingCard
-                          date={
-                            date != null ? date : loginState.resumeSurveyDate
-                          }
-                          length={loginState.surveyLength}
-                        />
-                      </TouchableOpacity>
-                    )}
-                  </View>
-                )}
-                <View style={[STYLE.surveyWrap]}>
-                  {loginState.lastSubmittedSurvey != null && (
-                    <SurveyStatusCard date={loginState.lastSubmittedSurvey} />
-                  )}
-                </View>
-              </View>
-              <View style={{height: 100}}></View>
+              <Text style={styles.userName}>Anabella Angela</Text>
+            </View>
+
+            <ScrollView>
+              {surveyData.map(survey => (
+                <SurveyCard key={survey.id} survey={survey} />
+              ))}
             </ScrollView>
-            {loginState.inProgress === true ? (
-              <View style={[STYLE.btnWrap]}>
-                <Btn
-                  label="   RESUME SURVEY   "
-                  mode="contained"
-                  color={COLORS.primaryColor}
-                  labelColor={COLORS.whiteColor}
-                  size="default"
-                  contentStyle={{flexDirection: 'row-reverse'}}
-                  icon={<ArrowRightSvg />}
-                  onPress={() => {
-                    console.log(
-                      loginState.quizCount,
-                      loginState.currentSurveyId,
-                    );
-                    NavigationService.navigate('survey-quiz-screen', {
-                      currentQuiz: loginState.quizCount,
-                      surveyId: loginState.currentSurveyId,
-                    });
-                  }}
-                />
-              </View>
-            ) : (
-              <View style={[STYLE.btnWrap]}>
-                <Btn
-                  label="START"
-                  mode="contained"
-                  color={COLORS.primaryColor}
-                  labelColor={COLORS.whiteColor}
-                  size="default"
-                  contentStyle={{
-                    flexDirection: 'row-reverse',
-                  }}
-                  icon={<ArrowRightSvg />}
-                  onPress={() => {
-                    dispatch({
-                      type: 'FETCH_LAST_SUBMITTED',
-                      fetchLastSubmitted: false,
-                    });
-                    console.log('ONPRESS', loginState.currentSurveyId);
-                    navigation.navigate('survey-quiz-screen', {
-                      id: loginState.currentSurveyId,
-                    });
-                  }}
-                />
-              </View>
-            )}
-          </React.Fragment>
+          </View>
         </>
       )}
       {/* <SessionModal
@@ -1047,5 +1079,91 @@ const HomeScreen = () => {
     </SafeAreaView>
   );
 };
+
+// screens/HomeScreen.js
+
+import {Appbar} from 'react-native-paper';
+import SurveyCard from '../../../components/cards/SurveyCard';
+
+const surveyData = [
+  {
+    id: 1,
+    title: 'Survey Test 1',
+    startDate: 'Jun 15, 2024',
+    endDate: 'Jul 24, 2024',
+    questionsCompleted: 7,
+    totalQuestions: 25,
+    daysLeft: 2,
+    status: 'Resume',
+  },
+  {
+    id: 2,
+    title: 'Survey Test 2',
+    startDate: 'Jun 12, 2024',
+    endDate: 'Aug 31, 2024',
+    notStarted: 35,
+    daysLeft: 30,
+    status: 'Resume',
+  },
+  {
+    id: 3,
+    title: 'Survey Test 3',
+    startDate: 'Jul 10, 2024',
+    endDate: 'Jul 25, 2024',
+    questionsCompleted: 35,
+    totalQuestions: 35,
+    daysLeft: 3,
+    status: 'Start',
+  },
+  {
+    id: 4,
+    title: 'Survey Test 1',
+    startDate: 'Jun 15, 2024',
+    endDate: 'Jul 24, 2024',
+    questionsCompleted: 7,
+    totalQuestions: 25,
+    daysLeft: 2,
+    status: 'Resume',
+  },
+  {
+    id: 5,
+    title: 'Survey Test 2',
+    startDate: 'Jun 12, 2024',
+    endDate: 'Aug 31, 2024',
+    notStarted: 35,
+    daysLeft: 30,
+    status: 'Resume',
+  },
+  {
+    id: 6,
+    title: 'Survey Test 3',
+    startDate: 'Jul 10, 2024',
+    endDate: 'Jul 25, 2024',
+    questionsCompleted: 35,
+    totalQuestions: 35,
+    daysLeft: 3,
+    status: 'Start',
+  },
+];
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+  welcomeText: {
+    fontSize: 16,
+    color: '#414241',
+  },
+  userName: {
+    fontSize: 20,
+    fontWeight: '900',
+    color: '#414241',
+    lineHeight: 45,
+  },
+  dateText: {
+    fontSize: 14,
+    color: '#414241',
+  },
+});
 
 export default HomeScreen;

@@ -1,5 +1,4 @@
 import React from 'react';
-import HomeScreen from '../screens/app-screen/home-screen';
 import DataPrivacy from '../components/data-privacy/data-privacy';
 import {createStackNavigator} from '@react-navigation/stack';
 import DrawerScreen from '../screens/app-screen/drawer-screen';

@@ -9,7 +9,7 @@ export const HeaderProvider = ({children}) => {
   const [headerConfig, setHeaderConfig] = useState({
     statusBg: '#fff',
     barStyle: 'dark-content',
-    showHomeAction: true,
+    showHomeAction: false,
     showNotifyAction: true,
     showMenu: true,
     inSurvey: false,

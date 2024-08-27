@@ -16,7 +16,7 @@ export const STYLE = StyleSheet.create({
     backgroundColor: COLORS.whiteColor,
     height: 64,
     borderBottomColor: COLORS.greyColor,
-    borderBottomWidth: 2,
+    borderBottomWidth: 1,
     paddingHorizontal: 20,
     flexDirection: 'row',
     alignItems: 'center',

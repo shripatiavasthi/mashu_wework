@@ -1,16 +1,11 @@
 import React, {useContext, useState} from 'react';
-import {
-  View,
-  Image,
-  StatusBar,
-  SafeAreaView,
-} from 'react-native';
+import {View, Image, StatusBar, SafeAreaView} from 'react-native';
 import {IconButton, Text, Caption} from 'react-native-paper';
 import {useNavigation, useIsFocused} from '@react-navigation/native';
 import {STYLE} from './style';
 import {GLOBAL_IMAGES, GLOBAL_ICON} from '../../assets/images/global-images';
 import HomeSvg from '../../assets/images/imports/icons/home.svg';
-import NotificationSvg from '../../assets/images/imports/icons/notification.svg';
+import NotificationSvg from '../../assets/images/imports/icons/Bellicon.svg';
 import ProfileCircleSvg from '../../assets/images/imports/icons/profile-circle.svg';
 import DataUseSvg from '../../assets/images/imports/icons/data-use-icon.svg';
 import Menu from '../../assets/images/imports/icons/Menu.svg';
@@ -21,7 +16,7 @@ import messaging from '@react-native-firebase/messaging';
 
 import {useHeader} from './header-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { AuthContext } from '../../redux/store';
+import {AuthContext} from '../../redux/store';
 
 const MainHeader = React.memo(() => {
   const navigation = useNavigation();
@@ -166,11 +161,10 @@ const MainHeader = React.memo(() => {
                   size={26}
                   onPress={handleNotificationRedirect}
                 />
-                <Text style={[STYLE.notifyBtnText]}>Notifications</Text>
               </View>
             </View>
           )}
-          <View style={[STYLE.dataUseActionWrap]}>
+          {/* <View style={[STYLE.dataUseActionWrap]}>
             <View style={[STYLE.dataUseBtnWrap]}>
               <IconButton
                 icon={({color, size}) => (
@@ -181,8 +175,10 @@ const MainHeader = React.memo(() => {
               />
               <Text style={[STYLE.dataUseBtnText]}>Data Use</Text>
             </View>
-          </View>
-          <View style={[STYLE.notifyActionWrap]}>
+          </View> */}
+
+
+          {/* <View style={[STYLE.notifyActionWrap]}>
             <View style={[STYLE.logoutBtnWrap]}>
               <IconButton
                 icon={({color, size}) => (
@@ -193,7 +189,9 @@ const MainHeader = React.memo(() => {
               />
               <Text style={[STYLE.notifyBtnText]}>Logout</Text>
             </View>
-          </View>
+          </View> */}
+
+
           <View style={[STYLE.notifyActionWrap]}>
             <View style={[STYLE.logoutBtnWrap]}>
               <IconButton
