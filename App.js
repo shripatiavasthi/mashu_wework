@@ -44,7 +44,7 @@ import RootStack from './src/navigation/root-navigation';
 import {AuthContext, initialState, loginReducer} from './src/redux/store';
 
 // components
-import {Loader} from './src/components';
+import {Loader, MainHeader} from './src/components';
 
 // utils
 import {getData, storeData} from './src/utils/helper/localStorage';
@@ -57,6 +57,7 @@ import {COLORS} from './src/assets/styles/imports/variables';
 import NoInternet from './src/components/no-internet';
 import {useNetInfo} from '@react-native-community/netinfo';
 import DataPrivacy from './src/components/data-privacy/data-privacy';
+import {HeaderProvider} from './src/components/header/header-context';
 
 const App = () => {
   const netInfo = useNetInfo();
@@ -215,7 +216,9 @@ const App = () => {
               loginState?.dataUseStatus == false ? (
                 <DataPrivacy status={false} label={'Acknowledge'} />
               ) : (
-                <AppStack />
+                <HeaderProvider>
+                  <AppStack />
+                </HeaderProvider>
               )
             ) : (
               <RootStack />

@@ -61,7 +61,7 @@ const SurveyCompleteScreen = () => {
 
   return (
     <SafeAreaView style={[GLOBAL_STYLE.safeAreaView, GLOBAL_STYLE.bgColor]}>
-      <MainHeader statusBg={COLORS.whiteColor} barStyle={'dark-content'} />
+      {/* <MainHeader statusBg={COLORS.whiteColor} barStyle={'dark-content'} /> */}
       <ScrollView
         style={[GLOBAL_STYLE.safeAreaView]}
         contentInsetAdjustmentBehavior="automatic"

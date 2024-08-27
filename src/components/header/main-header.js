@@ -1,73 +1,79 @@
-import React, {useEffect, useState, useContext} from 'react';
+import React, {useContext, useState} from 'react';
 import {
   View,
   Image,
-  TouchableOpacity,
   StatusBar,
   SafeAreaView,
 } from 'react-native';
-import {SvgUri} from 'react-native-svg';
-
 import {IconButton, Text, Caption} from 'react-native-paper';
-
-// styles
+import {useNavigation, useIsFocused} from '@react-navigation/native';
 import {STYLE} from './style';
-import {COLORS} from '../../assets/styles/imports/variables';
-
-// images
 import {GLOBAL_IMAGES, GLOBAL_ICON} from '../../assets/images/global-images';
 import HomeSvg from '../../assets/images/imports/icons/home.svg';
 import NotificationSvg from '../../assets/images/imports/icons/notification.svg';
 import ProfileCircleSvg from '../../assets/images/imports/icons/profile-circle.svg';
 import DataUseSvg from '../../assets/images/imports/icons/data-use-icon.svg';
 import Menu from '../../assets/images/imports/icons/Menu.svg';
-// components
+import BackIcon from '../../assets/images/imports/icons/Back.svg';
 import {SessionModal} from '../index';
-
-// navigation
-import {
-  DrawerActions,
-  useNavigation,
-  useIsFocused,
-} from '@react-navigation/native';
 import NavigationService from '../../navigation/navigation-service';
-
-// redux
-import {AuthContext} from '../../redux/store';
-import {removeData, storeData} from '../../utils/helper/localStorage';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import messaging from '@react-native-firebase/messaging';
 
-const MainHeader = props => {
+import {useHeader} from './header-context';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { AuthContext } from '../../redux/store';
+
+const MainHeader = React.memo(() => {
   const navigation = useNavigation();
   const isFocused = useIsFocused();
   const {loginState} = useContext(AuthContext);
   const {dispatch} = useContext(AuthContext);
 
+  const {headerConfig} = useHeader();
+
   const [homeModal, setHomeModal] = useState(false);
   const [notificationModal, setNotificationModal] = useState(false);
   const [dataUseModal, setDataUseModal] = useState(false);
   const [logoutModal, setLogoutModal] = useState(false);
-  const [isSurveyActive, setIsSurevyActive] = useState(props.inSurvey);
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
-  const openDrawer = () => {
-    navigation.dispatch(DrawerActions.openDrawer());
+  const toggleDrawer = () => {
+    if (isDrawerOpen) {
+      navigation.goBack();
+    } else {
+      NavigationService.navigate('Drawer');
+      setIsDrawerOpen(true);
+    }
+    setIsDrawerOpen(!isDrawerOpen);
   };
 
-
-  const saveStatusToStorage = async (key, value) => {
-    try {
-      await storeData(key, value);
-      dispatch({type: 'UPDATE_BADGE_STATUS', badgeStatus: value});
-      console.log(
-        'Data set in local-storage & redux action has been dispatched!',
-      );
-    } catch (err) {
-      console.log(err);
+  const handleHomeRedirect = () => {
+    if (headerConfig.inSurvey) {
+      setHomeModal(true);
+    } else {
+      NavigationService.navigate('home-screen');
     }
   };
 
-  // logout app
+  const handleNotificationRedirect = () => {
+    if (headerConfig.inSurvey) {
+      setNotificationModal(true);
+    } else {
+      NavigationService.navigate('notify-list-screen');
+    }
+  };
+
+  const handleDataUseRedirect = () => {
+    if (headerConfig.inSurvey) {
+      setDataUseModal(true);
+    } else {
+      NavigationService.navigate('data-use-screen', {
+        status: true,
+        label: 'Back To The Home',
+      });
+    }
+  };
+
   const handleLogout = () => {
     setLogoutModal(false);
 
@@ -114,62 +120,29 @@ const MainHeader = props => {
     clearAll();
   };
 
-  // homeRedirect app
-  const handleHomeRedirect = () => {
-    if (isSurveyActive) {
-      setHomeModal(true);
-    } else {
-      NavigationService.navigate('home-screen');
-    }
-  };
-
-  // notificationRedirect app
-  const handleNotificationRedirect = () => {
-    if (isSurveyActive) {
-      setNotificationModal(true);
-    } else {
-      saveStatusToStorage('@badgeStatus', false).then(res =>
-        console.log('SUCCESS'),
-      );
-      NavigationService.navigate('notify-list-screen');
-    }
-  };
-
-  // dataUseRedirect app
-  const handleDataUseRedirect = () => {
-    if (isSurveyActive) {
-      setDataUseModal(true);
-    } else {
-      NavigationService.navigate('data-use-screen', {
-        status: true,
-        label: 'Back To The Home',
-      });
-    }
-  };
-
   return (
     <React.Fragment>
       {isFocused && (
         <View
           style={{
-            backgroundColor: props.statusBg,
+            backgroundColor: headerConfig.statusBg,
             height: StatusBar.currentHeight,
           }}>
           <SafeAreaView>
             <StatusBar
               translucent
-              backgroundColor={props.statusBg}
-              barStyle={props.barStyle}
+              backgroundColor={headerConfig.statusBg}
+              barStyle={headerConfig.barStyle}
             />
           </SafeAreaView>
         </View>
       )}
       <View style={[STYLE.headerWrap]}>
         <View style={[STYLE.headerLogoWrap]}>
-          <Image source={GLOBAL_IMAGES.logo} style={[STYLE.headerLogo]}></Image>
+          <Image source={GLOBAL_IMAGES.logo} style={[STYLE.headerLogo]} />
         </View>
         <View style={[STYLE.headerActionWrap]}>
-          {props.homeAction && (
+          {headerConfig.showHomeAction && (
             <View style={[STYLE.notifyActionWrap]}>
               <View style={[STYLE.notifyBtnWrap]}>
                 <IconButton
@@ -177,13 +150,13 @@ const MainHeader = props => {
                     <HomeSvg width={size} height={size} />
                   )}
                   size={26}
-                  onPress={() => handleHomeRedirect()}
+                  onPress={handleHomeRedirect}
                 />
                 <Text style={[STYLE.notifyBtnText]}>Home</Text>
               </View>
             </View>
           )}
-          {props.notiyAction && (
+          {headerConfig.showNotifyAction && (
             <View style={[STYLE.notifyActionWrap]}>
               <View style={[STYLE.notifyBtnWrap]}>
                 <IconButton
@@ -191,20 +164,12 @@ const MainHeader = props => {
                     <NotificationSvg width={size} height={size} />
                   )}
                   size={26}
-                  onPress={() => {
-                    handleNotificationRedirect();
-                  }}
+                  onPress={handleNotificationRedirect}
                 />
                 <Text style={[STYLE.notifyBtnText]}>Notifications</Text>
-                {loginState.badgeStatus && (
-                  <View style={[STYLE.notifyCountWrap]}>
-                    {/* <Caption style={[STYLE.notifyCount]}>2</Caption> */}
-                  </View>
-                )}
               </View>
             </View>
           )}
-
           <View style={[STYLE.dataUseActionWrap]}>
             <View style={[STYLE.dataUseBtnWrap]}>
               <IconButton
@@ -212,12 +177,11 @@ const MainHeader = props => {
                   <DataUseSvg width={size} height={size} />
                 )}
                 size={26}
-                onPress={() => handleDataUseRedirect()}
+                onPress={handleDataUseRedirect}
               />
               <Text style={[STYLE.dataUseBtnText]}>Data Use</Text>
             </View>
           </View>
-
           <View style={[STYLE.notifyActionWrap]}>
             <View style={[STYLE.logoutBtnWrap]}>
               <IconButton
@@ -230,31 +194,31 @@ const MainHeader = props => {
               <Text style={[STYLE.notifyBtnText]}>Logout</Text>
             </View>
           </View>
-
-          {/* menu */}
-
           <View style={[STYLE.notifyActionWrap]}>
             <View style={[STYLE.logoutBtnWrap]}>
               <IconButton
-                icon={({color, size}) => <Menu width={size} height={size} />}
+                icon={({color, size}) =>
+                  isDrawerOpen ? (
+                    <BackIcon width={size} height={size} />
+                  ) : (
+                    <Menu width={size} height={size} />
+                  )
+                }
                 size={26}
-                onPress={openDrawer}
+                onPress={toggleDrawer}
               />
             </View>
           </View>
 
+          {/* Modals */}
           <SessionModal
             isModalOpen={homeModal}
-            isModalClose={val => {
-              setHomeModal(val);
-            }}
+            isModalClose={val => setHomeModal(val)}
             title="Do you want to go back to the home screen?"
             btnLeftLabel="No"
             btnRightLabel="Yes"
             isSingleBtn={false}
-            btnLeftOnPress={() => {
-              setHomeModal(false);
-            }}
+            btnLeftOnPress={() => setHomeModal(false)}
             btnRightOnPress={() => {
               setHomeModal(false);
               NavigationService.navigate('home-screen');
@@ -262,16 +226,12 @@ const MainHeader = props => {
           />
           <SessionModal
             isModalOpen={notificationModal}
-            isModalClose={val => {
-              setNotificationModal(val);
-            }}
+            isModalClose={val => setNotificationModal(val)}
             title="Do you want redirect in-between of survey to notifications screen?"
             btnLeftLabel="No"
             btnRightLabel="Yes"
             isSingleBtn={false}
-            btnLeftOnPress={() => {
-              setNotificationModal(false);
-            }}
+            btnLeftOnPress={() => setNotificationModal(false)}
             btnRightOnPress={() => {
               setNotificationModal(false);
               NavigationService.navigate('notify-list-screen');
@@ -279,16 +239,12 @@ const MainHeader = props => {
           />
           <SessionModal
             isModalOpen={dataUseModal}
-            isModalClose={val => {
-              setDataUseModal(val);
-            }}
+            isModalClose={val => setDataUseModal(val)}
             title="Do you want redirect in-between of survey to data use screen?"
             btnLeftLabel="No"
             btnRightLabel="Yes"
             isSingleBtn={false}
-            btnLeftOnPress={() => {
-              setDataUseModal(false);
-            }}
+            btnLeftOnPress={() => setDataUseModal(false)}
             btnRightOnPress={() => {
               setDataUseModal(false);
               NavigationService.navigate('data-use-screen', {
@@ -299,30 +255,18 @@ const MainHeader = props => {
           />
           <SessionModal
             isModalOpen={logoutModal}
-            isModalClose={val => {
-              setLogoutModal(val);
-            }}
+            isModalClose={val => setLogoutModal(val)}
             title="Are you sure want to logout?"
             btnLeftLabel="No"
             btnRightLabel="Yes"
             isSingleBtn={false}
-            btnLeftOnPress={() => {
-              setLogoutModal(false);
-            }}
-            btnRightOnPress={() => {
-              handleLogout();
-            }}
+            btnLeftOnPress={() => setLogoutModal(false)}
+            btnRightOnPress={handleLogout}
           />
         </View>
       </View>
     </React.Fragment>
   );
-};
-
-MainHeader.defaultProps = {
-  homeAction: true,
-  notiyAction: true,
-  inSurvey: false,
-};
+});
 
 export default MainHeader;

@@ -1,26 +1,29 @@
 import React from 'react';
-import {createDrawerNavigator} from '@react-navigation/drawer';
 import HomeScreen from '../screens/app-screen/home-screen';
-import {Dimensions} from 'react-native';
 import DataPrivacy from '../components/data-privacy/data-privacy';
+import {createStackNavigator} from '@react-navigation/stack';
+import DrawerScreen from '../screens/app-screen/drawer-screen';
 
-const Drawer = createDrawerNavigator();
-const screenWidth = Dimensions.get('window').width;
+const Stack = createStackNavigator();
 
 const DrawerNavigation = () => {
   return (
-    <Drawer.Navigator
-      initialRouteName="Home"
-      screenOptions={{
-        drawerPosition: 'right',
-        headerShown: false,
-        drawerStyle: {
-          width: screenWidth,
-        },
-      }}>
-      <Drawer.Screen name="Home" component={HomeScreen} />
-      <Drawer.Screen name="data-use-screen" component={DataPrivacy} />
-    </Drawer.Navigator>
+    <Stack.Navigator>
+      <Stack.Screen
+        name="DrawerScreen"
+        component={DrawerScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="data-use-screen"
+        component={DataPrivacy}
+        options={{
+          headerShown: false,
+        }}
+      />
+    </Stack.Navigator>
   );
 };
 

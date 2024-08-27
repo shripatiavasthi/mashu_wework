@@ -16,9 +16,7 @@ import ArrowRightSvg from '../../assets/images/imports/icons/arrow-right.svg';
 import ArrowLeftSvg from '../../assets/images/imports/icons/arrow-left.svg';
 import USER_API from '../../utils/helper/API/USER_API';
 import Btn from '../buttons/btn';
-import {useNavigation} from '@react-navigation/native';
 import {GLOBAL_STYLE} from '../../assets/styles/global-style';
-import MainHeader from '../header/main-header';
 import {IconButton} from 'react-native-paper';
 import {
   FONT_SIZE_20,
@@ -74,13 +72,13 @@ const DataPrivacy = props => {
           </SafeAreaView>
         </View>
       )}
-      {status == true && (
+      {/* {status == true && (
         <MainHeader
           statusBg={COLORS.whiteColor}
           barStyle={'dark-content'}
           homeAction={true}
         />
-      )}
+      )} */}
       <ScrollView
         style={[GLOBAL_STYLE.safeAreaView]}
         contentInsetAdjustmentBehavior="automatic"

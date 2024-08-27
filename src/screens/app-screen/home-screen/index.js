@@ -825,11 +825,7 @@ const HomeScreen = () => {
         <Loader />
       ) : (
         <>
-          <MainHeader
-            statusBg={COLORS.whiteColor}
-            barStyle={'dark-content'}
-            homeAction={false}
-          />
+
           <React.Fragment>
             <ScrollView
               style={[GLOBAL_STYLE.safeAreaView]}

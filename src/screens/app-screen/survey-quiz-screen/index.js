@@ -643,12 +643,12 @@ const SurveyQuizScreen = props => {
         <Loader />
       ) : (
         <React.Fragment>
-          <MainHeader
+          {/* <MainHeader
             statusBg={COLORS.whiteColor}
             barStyle={'dark-content'}
             homeAction={true}
             inSurvey={true}
-          />
+          /> */}
           <View style={[GLOBAL_STYLE.container]}>
             {currentQuiz != 0 && (
               <View style={[STYLE.progressWrap]}>

@@ -82,11 +82,11 @@ const NotificationListScreen = () => {
 
   return (
     <SafeAreaView style={[GLOBAL_STYLE.safeAreaView, GLOBAL_STYLE.bgColor]}>
-      <MainHeader
+      {/* <MainHeader
         statusBg={COLORS.whiteColor}
         barStyle={'dark-content'}
         homeAction={true}
-      />
+      /> */}
       {isLoading ? (
         <Loader />
       ) : (
