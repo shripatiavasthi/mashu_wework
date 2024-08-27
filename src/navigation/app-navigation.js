@@ -35,13 +35,6 @@ const AppStack = props => {
           }}
         />
         <Stack.Screen
-          name="home-screen"
-          component={HomeScreen}
-          options={{
-            headerShown: false,
-          }}
-        />
-        <Stack.Screen
           name="survey-list-screen"
           component={SurveyListScreen}
           options={{

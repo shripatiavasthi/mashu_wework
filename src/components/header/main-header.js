@@ -50,7 +50,10 @@ const MainHeader = props => {
   const [logoutModal, setLogoutModal] = useState(false);
   const [isSurveyActive, setIsSurevyActive] = useState(props.inSurvey);
 
-  useEffect(() => {}, []);
+  const openDrawer = () => {
+    navigation.dispatch(DrawerActions.openDrawer());
+  };
+
 
   const saveStatusToStorage = async (key, value) => {
     try {
@@ -235,7 +238,7 @@ const MainHeader = props => {
               <IconButton
                 icon={({color, size}) => <Menu width={size} height={size} />}
                 size={26}
-                onPress={() => setLogoutModal(true)}
+                onPress={openDrawer}
               />
             </View>
           </View>
