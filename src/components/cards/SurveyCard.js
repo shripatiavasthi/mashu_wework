@@ -102,8 +102,9 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   title: {
-    fontSize: 18,
-    fontWeight: '600',
+    fontSize: 16,
+    fontWeight: '700',
+    fontFamily: 'lato',
     color: '#333333',
   },
   dateContainer: {
@@ -114,14 +115,16 @@ const styles = StyleSheet.create({
   },
   dateTextLabel: {
     fontSize: 14,
+    fontFamily: 'lato',
     color: '#757575',
     marginBottom: 4,
   },
   dateText: {
     fontSize: 14,
     color: '#414241',
+    fontFamily: 'lato',
     marginBottom: 4,
-    fontWeight: '500',
+    fontWeight: '600',
   },
   progressBar: {
     height: 6,
@@ -134,19 +137,23 @@ const styles = StyleSheet.create({
     color: '#414241',
   },
   progressTextBold: {
-    fontWeight: '500',
+    fontFamily:"lato",
+    fontWeight: '600',
   },
   notStartedContainer: {
     backgroundColor: '#E7EFFC',
     alignItems: 'center',
     justifyContent: 'center',
-    padding: 10,
+    padding: 8,
     borderRadius: 100,
     alignSelf: 'flex-start',
   },
   notStartedText: {
-    fontWeight: '600',
+    fontWeight: '700',
+    fontSize: 14,
     color: '#134596',
+    fontFamily: 'lato',
+    fontStyle: 'italic',
   },
   expiryContainer: {
     height: 24,
