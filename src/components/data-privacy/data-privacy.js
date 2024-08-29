@@ -22,6 +22,8 @@ import {
   FONT_SIZE_20,
   FONT_SIZE_24,
 } from '../../assets/styles/imports/typography';
+import {useHeader} from '../header/header-context';
+import {useFocusEffect} from '@react-navigation/native';
 
 const DataPrivacy = props => {
   const {dispatch} = useContext(AuthContext);
@@ -54,6 +56,17 @@ const DataPrivacy = props => {
     }
     console.log('DataPrivacyProps', props);
   }, []);
+
+  const {setHeaderConfig} = useHeader();
+
+  useFocusEffect(
+    React.useCallback(() => {
+      setHeaderConfig(prevConfig => ({
+        ...prevConfig,
+        showBack:true
+      }));
+    }, [setHeaderConfig]),
+  );
 
   return (
     <SafeAreaView style={[GLOBAL_STYLE.safeAreaView, GLOBAL_STYLE.bgColor]}>
@@ -92,11 +105,11 @@ const DataPrivacy = props => {
             {status != false && (
               <View
                 style={{
-                  marginLeft: -14,
+                  marginTop: 10,
                   flexDirection: 'row',
                   alignItems: 'center',
                 }}>
-                <IconButton
+                {/* <IconButton
                   icon={({color, size}) => (
                     <ArrowLeftSvg width={size} height={size} color={color} />
                   )}
@@ -105,7 +118,7 @@ const DataPrivacy = props => {
                   onPress={() => {
                     NavigationService.goBack();
                   }}
-                />
+                /> */}
                 <Text
                   style={[
                     STYLE.title,

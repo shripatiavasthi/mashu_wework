@@ -57,7 +57,11 @@ import NavigationService from '../../../navigation/navigation-service';
 import {AuthContext} from '../../../redux/store';
 
 // navigation
-import {useIsFocused, useNavigation} from '@react-navigation/native';
+import {
+  useFocusEffect,
+  useIsFocused,
+  useNavigation,
+} from '@react-navigation/native';
 
 // utils
 import {getData, storeData} from '../../../utils/helper/localStorage';
@@ -390,7 +394,6 @@ const HomeScreen = () => {
       );
       let data = res.data;
 
-      console.log('LSS:', data);
       if (data.status === 'success') {
         if (data.date != null) {
           dispatch({
@@ -554,17 +557,18 @@ const HomeScreen = () => {
       console.log(error);
     }
   };
+  const [surveyList, setSurveyList] = useState([]);
+
   const fetchSurvey = async token => {
     try {
       console.log('fetchSurvey Inside');
       const res = await SURVEY_API.SURVEY(token);
       let _data = res.data;
-      console.log('fetchSurvey Inside', _data);
+
       if (_data != null) {
         console.log('fetchSurvey Inside #2', _data.list[0]);
-        // setSurveyList(_data?.list);
-        console.log('fetchSurvey', _data.list);
-        // setIsLoading(false);
+        setSurveyList(_data.list); // Store the survey list in state
+        console.log('api', token);
         storeData('@currentSurveyId', _data?.list[0]?._id);
         dispatch({
           type: 'CURRENT_SURVEY_ID',
@@ -575,12 +579,12 @@ const HomeScreen = () => {
       console.log(error);
     }
   };
-
   useEffect(() => {
     console.log('****', 'date', date, '****');
     // healthDataSetup();
     fetchDate();
   }, []);
+
   useEffect(() => {
     fetchSurvey(loginState.authToken);
     fetchDate();
@@ -820,6 +824,19 @@ const HomeScreen = () => {
     await fetchDate();
   }, []);
 
+  const {setHeaderConfig} = useHeader();
+
+  useFocusEffect(
+    React.useCallback(() => {
+      setHeaderConfig(prevConfig => ({
+        ...prevConfig,
+        showLogo: true,
+        showBack:false,
+        isDrawerOpen:false,
+      }));
+    }, [setHeaderConfig]),
+  );
+
   return (
     <SafeAreaView style={[GLOBAL_STYLE.safeAreaView, GLOBAL_STYLE.bgColor]}>
       {isLoading ? (
@@ -961,30 +978,51 @@ const HomeScreen = () => {
         //       </View>
         //     )}
         //   </React.Fragment>
+
         // </>
 
         <>
           <View style={styles.container}>
-            <View
-              style={{
-                backgroundColor: '#F7F9F9',
-                height: 77,
-                flexDirection: 'column',
-                paddingHorizontal: 16,
-                paddingVertical: 12,
-                marginBottom: 16,
-              }}>
+            <ScrollView
+              style={[GLOBAL_STYLE.safeAreaView]}
+              contentInsetAdjustmentBehavior="automatic"
+              showsVerticalScrollIndicator={false}
+              refreshControl={
+                <RefreshControl
+                  refreshing={refreshing}
+                  onRefresh={() => {
+                    onRefresh();
+                  }}
+                />
+              }>
               <View
-                style={{flexDirection: 'row', justifyContent: 'space-between'}}>
-                <Text style={styles.welcomeText}>Welcome back!</Text>
-                <Text style={styles.dateText}>Jul 23, 2024</Text>
+                style={{
+                  backgroundColor: '#F7F9F9',
+                  height: 77,
+                  flexDirection: 'column',
+                  paddingHorizontal: 16,
+                  paddingVertical: 12,
+                  marginBottom: 16,
+                }}>
+                <View
+                  style={{
+                    flexDirection: 'row',
+                    justifyContent: 'space-between',
+                  }}>
+                  <Text style={styles.welcomeText}>Welcome back!</Text>
+                  <Text style={styles.dateText}>
+                    {moment.tz(new Date(), 'US/Mountain').format('MMM D, YYYY')}
+                  </Text>
+                </View>
+                <Text style={styles.userName}>{loginState.username}</Text>
               </View>
-              <Text style={styles.userName}>Anabella Angela</Text>
-            </View>
 
-            <ScrollView>
-              {surveyData.map(survey => (
-                <SurveyCard key={survey.id} survey={survey} />
+              {surveyList.map(survey => (
+                <SurveyCard
+                  key={survey._id}
+                  surveyList={surveyList}
+                  survey={survey}
+                />
               ))}
             </ScrollView>
           </View>
@@ -1084,65 +1122,25 @@ const HomeScreen = () => {
 
 import {Appbar} from 'react-native-paper';
 import SurveyCard from '../../../components/cards/SurveyCard';
+import {useHeader} from '../../../components/header/header-context';
 
 const surveyData = [
   {
-    id: 1,
-    title: 'Survey Test 1',
-    startDate: 'Jun 15, 2024',
-    endDate: 'Jul 24, 2024',
-    questionsCompleted: 7,
-    totalQuestions: 25,
-    daysLeft: 2,
-    status: 'Resume',
-  },
-  {
-    id: 2,
-    title: 'Survey Test 2',
-    startDate: 'Jun 12, 2024',
-    endDate: 'Aug 31, 2024',
-    notStarted: 35,
-    daysLeft: 30,
-    status: 'Resume',
-  },
-  {
-    id: 3,
-    title: 'Survey Test 3',
-    startDate: 'Jul 10, 2024',
-    endDate: 'Jul 25, 2024',
-    questionsCompleted: 35,
-    totalQuestions: 35,
-    daysLeft: 3,
-    status: 'Start',
-  },
-  {
-    id: 4,
-    title: 'Survey Test 1',
-    startDate: 'Jun 15, 2024',
-    endDate: 'Jul 24, 2024',
-    questionsCompleted: 7,
-    totalQuestions: 25,
-    daysLeft: 2,
-    status: 'Resume',
-  },
-  {
-    id: 5,
-    title: 'Survey Test 2',
-    startDate: 'Jun 12, 2024',
-    endDate: 'Aug 31, 2024',
-    notStarted: 35,
-    daysLeft: 30,
-    status: 'Resume',
-  },
-  {
-    id: 6,
-    title: 'Survey Test 3',
-    startDate: 'Jul 10, 2024',
-    endDate: 'Jul 25, 2024',
-    questionsCompleted: 35,
-    totalQuestions: 35,
-    daysLeft: 3,
-    status: 'Start',
+    _id: '66cc82b2fb97826cda8217d6',
+    survey_name: 'Testing 001',
+    is_active: true,
+    created_by: '634014a5bab6130c38ab5ca6',
+    modified_by: '634014a5bab6130c38ab5ca6',
+    status: 'active',
+    start_date: 1724849809184,
+    end_date: 1724968800001,
+    created_at: 1724678834698,
+    modified_at: 1724854153956,
+    is_pulsed_active: true,
+    __v: 0,
+    questions: 30,
+    answer: 10,
+    is_completed: false,
   },
 ];
 

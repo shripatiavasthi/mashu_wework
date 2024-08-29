@@ -12,7 +12,11 @@ export const HeaderProvider = ({children}) => {
     showHomeAction: false,
     showNotifyAction: true,
     showMenu: true,
+    showLogo: true,
     inSurvey: false,
+    showBack: false,
+    isDrawerOpen: false,
+    headerTitle: '',
   });
 
   return (

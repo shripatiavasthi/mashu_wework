@@ -7,7 +7,7 @@ import {GLOBAL_IMAGES, GLOBAL_ICON} from '../../assets/images/global-images';
 import HomeSvg from '../../assets/images/imports/icons/home.svg';
 import NotificationSvg from '../../assets/images/imports/icons/Bellicon.svg';
 import ProfileCircleSvg from '../../assets/images/imports/icons/profile-circle.svg';
-import DataUseSvg from '../../assets/images/imports/icons/data-use-icon.svg';
+import Back from '../../assets/images/imports/icons/BackCircle.svg';
 import Menu from '../../assets/images/imports/icons/Menu.svg';
 import BackIcon from '../../assets/images/imports/icons/Back.svg';
 import {SessionModal} from '../index';
@@ -17,6 +17,7 @@ import messaging from '@react-native-firebase/messaging';
 import {useHeader} from './header-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {AuthContext} from '../../redux/store';
+import ConfirmationDialog from '../modal/confirm-model';
 
 const MainHeader = React.memo(() => {
   const navigation = useNavigation();
@@ -32,15 +33,8 @@ const MainHeader = React.memo(() => {
   const [logoutModal, setLogoutModal] = useState(false);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
-  const toggleDrawer = () => {
-    if (isDrawerOpen) {
-      navigation.goBack();
-    } else {
-      NavigationService.navigate('Drawer');
-      setIsDrawerOpen(true);
-    }
-    setIsDrawerOpen(!isDrawerOpen);
-  };
+  const closeDrawer = () => NavigationService.goBack();
+  const openDrawer = () => NavigationService.navigate('Drawer');
 
   const handleHomeRedirect = () => {
     if (headerConfig.inSurvey) {
@@ -68,6 +62,8 @@ const MainHeader = React.memo(() => {
       });
     }
   };
+
+  const handleBack = () => NavigationService.goBack();
 
   const handleLogout = () => {
     setLogoutModal(false);
@@ -132,10 +128,21 @@ const MainHeader = React.memo(() => {
           </SafeAreaView>
         </View>
       )}
+
       <View style={[STYLE.headerWrap]}>
         <View style={[STYLE.headerLogoWrap]}>
-          <Image source={GLOBAL_IMAGES.logo} style={[STYLE.headerLogo]} />
+          {headerConfig.showLogo && (
+            <Image source={GLOBAL_IMAGES.logo} style={[STYLE.headerLogo]} />
+          )}
+          {headerConfig.showBack && (
+            <Back
+              icon={({color, size}) => <HomeSvg width={size} height={size} />}
+              size={24}
+              onPress={handleBack}
+            />
+          )}
         </View>
+
         <View style={[STYLE.headerActionWrap]}>
           {headerConfig.showHomeAction && (
             <View style={[STYLE.notifyActionWrap]}>
@@ -177,7 +184,6 @@ const MainHeader = React.memo(() => {
             </View>
           </View> */}
 
-
           {/* <View style={[STYLE.notifyActionWrap]}>
             <View style={[STYLE.logoutBtnWrap]}>
               <IconButton
@@ -191,23 +197,42 @@ const MainHeader = React.memo(() => {
             </View>
           </View> */}
 
-
           <View style={[STYLE.notifyActionWrap]}>
             <View style={[STYLE.logoutBtnWrap]}>
-              <IconButton
-                icon={({color, size}) =>
-                  isDrawerOpen ? (
+              {headerConfig.isDrawerOpen && (
+                <IconButton
+                  icon={({color, size}) => (
                     <BackIcon width={size} height={size} />
-                  ) : (
-                    <Menu width={size} height={size} />
-                  )
-                }
-                size={26}
-                onPress={toggleDrawer}
-              />
+                  )}
+                  size={26}
+                  onPress={closeDrawer}
+                />
+              )}
+
+              {!headerConfig.isDrawerOpen && (
+                <IconButton
+                  icon={({color, size}) => <Menu width={size} height={size} />}
+                  size={26}
+                  onPress={openDrawer}
+                />
+              )}
             </View>
           </View>
 
+          <ConfirmationDialog
+            visible={false}
+            title="Logout"
+            message="Are you sure you want to logout?"
+            confirmText="Yes, Logout"
+            cancelText="Cancel"
+          />
+          <ConfirmationDialog
+            visible={false}
+            title="Delete Account"
+            message="Are you sure you want to delete your account?"
+            confirmText="Yes, Delete"
+            cancelText="Cancel"
+          />
           {/* Modals */}
           <SessionModal
             isModalOpen={homeModal}

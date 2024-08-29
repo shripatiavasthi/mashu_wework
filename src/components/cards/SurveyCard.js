@@ -1,15 +1,20 @@
-// components/SurveyCard.js
 import React from 'react';
 import {View, StyleSheet, Text, TouchableOpacity} from 'react-native';
 import {Card, ProgressBar} from 'react-native-paper';
 import ResumeIcon from '../../assets/images/imports/icons/Resume.svg';
 import StartIcon from '../../assets/images/imports/icons/Start.svg';
+import moment from 'moment';
 
 const SurveyCard = ({survey}) => {
-  const progress = survey.questionsCompleted / survey.totalQuestions;
-  const isExpired = survey.daysLeft <= 3;
+  const progress = survey.answer / survey.questions;
 
-  const handleNotificationRedirect = () => {};
+  const startDate = moment(survey.start_date).format('MMM DD, YYYY');
+  const endDate = moment(survey.end_date).format('MMM DD, YYYY');
+
+  const currentTime = moment();
+  const endDateMoment = moment(survey.end_date);
+  const daysLeft = endDateMoment.diff(currentTime, 'days');
+  const isExpired = daysLeft <= 3;
 
   return (
     <View style={styles.container}>
@@ -18,21 +23,21 @@ const SurveyCard = ({survey}) => {
           <View
             style={{justifyContent: 'space-between', flexDirection: 'column'}}>
             <View style={styles.header}>
-              <Text style={styles.title}>{survey.title}</Text>
+              <Text style={styles.title}>{survey.survey_name}</Text>
             </View>
 
             <View style={styles.dateContainer}>
               <View style={styles.dateWrapper}>
                 <Text style={styles.dateTextLabel}>Start Date</Text>
-                <Text style={styles.dateText}>{survey.startDate}</Text>
+                <Text style={styles.dateText}>{startDate}</Text>
               </View>
               <View>
                 <Text style={styles.dateTextLabel}>End Date</Text>
-                <Text style={styles.dateText}>{survey.endDate}</Text>
+                <Text style={styles.dateText}>{endDate}</Text>
               </View>
             </View>
 
-            {!survey.notStarted ? (
+            {!survey.is_completed ? (
               <View>
                 <ProgressBar
                   progress={progress}
@@ -43,7 +48,7 @@ const SurveyCard = ({survey}) => {
                   <Text
                     style={
                       styles.progressTextBold
-                    }>{`${survey.questionsCompleted}/${survey.totalQuestions}`}</Text>{' '}
+                    }>{`${survey.answer}/${survey.questions}`}</Text>{' '}
                   Questions Completed
                 </Text>
               </View>
@@ -52,13 +57,13 @@ const SurveyCard = ({survey}) => {
                 <Text
                   style={
                     styles.notStartedText
-                  }>{`${survey.notStarted} Questions`}</Text>
+                  }>{`${survey.questions} Questions`}</Text>
               </View>
             )}
           </View>
         </View>
         <TouchableOpacity style={styles.button}>
-          {!survey.notStarted ? (
+          {!survey.is_completed ? (
             <ResumeIcon width={60} height={60} />
           ) : (
             <StartIcon width={60} height={60} />
@@ -67,10 +72,7 @@ const SurveyCard = ({survey}) => {
       </View>
       {isExpired && (
         <View style={styles.expiryContainer}>
-          <Text
-            style={
-              styles.expiryText
-            }>{`Expires in ${survey.daysLeft} days`}</Text>
+          <Text style={styles.expiryText}>{`Expires in ${daysLeft} days`}</Text>
         </View>
       )}
     </View>
@@ -137,8 +139,8 @@ const styles = StyleSheet.create({
     color: '#414241',
   },
   progressTextBold: {
-    fontFamily:"lato",
-    fontWeight: '600',
+    fontFamily: 'lato',
+    fontWeight: '700',
   },
   notStartedContainer: {
     backgroundColor: '#E7EFFC',

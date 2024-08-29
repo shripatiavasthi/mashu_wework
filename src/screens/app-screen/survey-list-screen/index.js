@@ -106,7 +106,7 @@ const SurveyListScreen = () => {
                             height: 200,
                             resizeMode: 'cover',
                             borderTopRightRadius: 16,
-                            borderTopLeftRadius: 16
+                            borderTopLeftRadius: 16,
                           }}
                         />
                       }

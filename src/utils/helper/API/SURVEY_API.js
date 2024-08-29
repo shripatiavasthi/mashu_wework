@@ -7,13 +7,13 @@ import {ENVIRONMENT} from '@env';
 import URL from '../../config/constants';
 console.log('Linked link:', ENVIRONMENT);
 console.log(URL);
-console.log('Link: in SURVEY:', `${URL['BASE_URL_' + ENVIRONMENT]}/survey/all`);
+console.log('Link: in SURVEY:', `${URL['BASE_URL_' + ENVIRONMENT]}/survey/new/all`);
 
 // * User Login.
 const surveyAPI = authToken =>
   axios({
     method: 'get',
-    url: `${URL['BASE_URL_' + ENVIRONMENT]}/survey/all`,
+    url: `${URL['BASE_URL_' + ENVIRONMENT]}/survey/new/all`,
     headers: {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${authToken}`,
