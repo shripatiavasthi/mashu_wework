@@ -7,75 +7,83 @@ import moment from 'moment';
 
 const SurveyCard = ({survey}) => {
   const progress = survey.answer / survey.questions;
-
+  console.log('survey', survey);
   const startDate = moment(survey.start_date).format('MMM DD, YYYY');
   const endDate = moment(survey.end_date).format('MMM DD, YYYY');
 
   const currentTime = moment();
   const endDateMoment = moment(survey.end_date);
   const daysLeft = endDateMoment.diff(currentTime, 'days');
-  const isExpired = daysLeft <= 3;
+  const isExpired = daysLeft <= 2;
 
   return (
-    <View style={styles.container}>
-      <View style={styles.card}>
-        <View style={styles.cardContent}>
-          <View
-            style={{justifyContent: 'space-between', flexDirection: 'column'}}>
-            <View style={styles.header}>
-              <Text style={styles.title}>{survey.survey_name}</Text>
-            </View>
-
-            <View style={styles.dateContainer}>
-              <View style={styles.dateWrapper}>
-                <Text style={styles.dateTextLabel}>Start Date</Text>
-                <Text style={styles.dateText}>{startDate}</Text>
+    !survey.is_completed && (
+      <View style={styles.container}>
+        <View style={styles.card}>
+          <View style={styles.cardContent}>
+            <View
+              style={{
+                justifyContent: 'space-between',
+                flexDirection: 'column',
+              }}>
+              <View style={styles.header}>
+                <Text style={styles.title}>{survey.survey_name}</Text>
               </View>
-              <View>
-                <Text style={styles.dateTextLabel}>End Date</Text>
-                <Text style={styles.dateText}>{endDate}</Text>
-              </View>
-            </View>
 
-            {!survey.is_completed ? (
-              <View>
-                <ProgressBar
-                  progress={progress}
-                  color="green"
-                  style={styles.progressBar}
-                />
-                <Text style={styles.progressText}>
+              <View style={styles.dateContainer}>
+                <View style={styles.dateWrapper}>
+                  <Text style={styles.dateTextLabel}>Start Date</Text>
+                  <Text style={styles.dateText}>{startDate}</Text>
+                </View>
+                <View>
+                  <Text style={styles.dateTextLabel}>End Date</Text>
+                  <Text style={styles.dateText}>{endDate}</Text>
+                </View>
+              </View>
+
+              {!survey.answer === 0 ? (
+                <View>
+                  <ProgressBar
+                    progress={progress}
+                    color="green"
+                    style={styles.progressBar}
+                  />
+                  <Text style={styles.progressText}>
+                    <Text
+                      style={
+                        styles.progressTextBold
+                      }>{`${survey.answer}/${survey.questions}`}</Text>{' '}
+                    Questions Completed
+                  </Text>
+                </View>
+              ) : (
+                <View style={styles.notStartedContainer}>
                   <Text
                     style={
-                      styles.progressTextBold
-                    }>{`${survey.answer}/${survey.questions}`}</Text>{' '}
-                  Questions Completed
-                </Text>
-              </View>
-            ) : (
-              <View style={styles.notStartedContainer}>
-                <Text
-                  style={
-                    styles.notStartedText
-                  }>{`${survey.questions} Questions`}</Text>
-              </View>
-            )}
+                      styles.notStartedText
+                    }>{`${survey.questions} Questions`}</Text>
+                </View>
+              )}
+            </View>
           </View>
+
+          <TouchableOpacity style={styles.button}>
+            {!survey.answer === 0 ? (
+              <ResumeIcon width={60} height={60} />
+            ) : (
+              <StartIcon width={60} height={60} />
+            )}
+          </TouchableOpacity>
         </View>
-        <TouchableOpacity style={styles.button}>
-          {!survey.is_completed ? (
-            <ResumeIcon width={60} height={60} />
-          ) : (
-            <StartIcon width={60} height={60} />
-          )}
-        </TouchableOpacity>
+
+        {isExpired && (
+          <View style={styles.expiryContainer}>
+            <Text
+              style={styles.expiryText}>{`Expires in ${daysLeft} days`}</Text>
+          </View>
+        )}
       </View>
-      {isExpired && (
-        <View style={styles.expiryContainer}>
-          <Text style={styles.expiryText}>{`Expires in ${daysLeft} days`}</Text>
-        </View>
-      )}
-    </View>
+    )
   );
 };
 
@@ -162,8 +170,8 @@ const styles = StyleSheet.create({
     backgroundColor: '#FDD3D3',
     justifyContent: 'center',
     alignItems: 'center',
-    borderBottomLeftRadius: 10,
-    borderBottomRightRadius: 10,
+    borderBottomLeftRadius: 8,
+    borderBottomRightRadius: 8,
   },
   expiryText: {
     fontSize: 12,

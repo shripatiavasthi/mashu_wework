@@ -31,7 +31,7 @@ const MainHeader = React.memo(() => {
   const [notificationModal, setNotificationModal] = useState(false);
   const [dataUseModal, setDataUseModal] = useState(false);
   const [logoutModal, setLogoutModal] = useState(false);
-  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+
 
   const closeDrawer = () => NavigationService.goBack();
   const openDrawer = () => NavigationService.navigate('Drawer');
@@ -111,6 +111,8 @@ const MainHeader = React.memo(() => {
     clearAll();
   };
 
+  const handledelete = () => {};
+
   return (
     <React.Fragment>
       {isFocused && (
@@ -134,13 +136,27 @@ const MainHeader = React.memo(() => {
           {headerConfig.showLogo && (
             <Image source={GLOBAL_IMAGES.logo} style={[STYLE.headerLogo]} />
           )}
-          {headerConfig.showBack && (
-            <Back
-              icon={({color, size}) => <HomeSvg width={size} height={size} />}
-              size={24}
-              onPress={handleBack}
-            />
-          )}
+          <View style={{flexDirection: 'row', alignItems: 'center'}}>
+            {headerConfig.showBack && (
+              <Back
+                icon={({color, size}) => <HomeSvg width={size} height={size} />}
+                size={24}
+                onPress={handleBack}
+              />
+            )}
+            {headerConfig.headerTitle.length > 1 && (
+              <Text
+                style={{
+                  fontSize: 16,
+                  fontWeight: '600',
+                  fontFamily: 'lato',
+                  color: '#414241',
+                  marginLeft: 10,
+                }}>
+                {headerConfig.headerTitle}
+              </Text>
+            )}
+          </View>
         </View>
 
         <View style={[STYLE.headerActionWrap]}>
@@ -197,42 +213,34 @@ const MainHeader = React.memo(() => {
             </View>
           </View> */}
 
-          <View style={[STYLE.notifyActionWrap]}>
-            <View style={[STYLE.logoutBtnWrap]}>
-              {headerConfig.isDrawerOpen && (
-                <IconButton
-                  icon={({color, size}) => (
-                    <BackIcon width={size} height={size} />
-                  )}
-                  size={26}
-                  onPress={closeDrawer}
-                />
-              )}
+          {headerConfig.showMenu && (
+            <View style={[STYLE.notifyActionWrap]}>
+              <View style={[STYLE.logoutBtnWrap]}>
+                {headerConfig.isDrawerOpen && (
+                  <IconButton
+                    icon={({color, size}) => (
+                      <BackIcon width={size} height={size} />
+                    )}
+                    size={26}
+                    onPress={closeDrawer}
+                  />
+                )}
 
-              {!headerConfig.isDrawerOpen && (
-                <IconButton
-                  icon={({color, size}) => <Menu width={size} height={size} />}
-                  size={26}
-                  onPress={openDrawer}
-                />
-              )}
+                {!headerConfig.isDrawerOpen && (
+                  <IconButton
+                    icon={({color, size}) => (
+                      <Menu width={size} height={size} />
+                    )}
+                    size={26}
+                    onPress={openDrawer}
+                  />
+                )}
+              </View>
             </View>
-          </View>
+          )}
 
-          <ConfirmationDialog
-            visible={false}
-            title="Logout"
-            message="Are you sure you want to logout?"
-            confirmText="Yes, Logout"
-            cancelText="Cancel"
-          />
-          <ConfirmationDialog
-            visible={false}
-            title="Delete Account"
-            message="Are you sure you want to delete your account?"
-            confirmText="Yes, Delete"
-            cancelText="Cancel"
-          />
+         
+          
           {/* Modals */}
           <SessionModal
             isModalOpen={homeModal}
@@ -276,8 +284,8 @@ const MainHeader = React.memo(() => {
               });
             }}
           />
-          <SessionModal
-            isModalOpen={logoutModal}
+          {/* <SessionModal
+            isModalOpen={''}
             isModalClose={val => setLogoutModal(val)}
             title="Are you sure want to logout?"
             btnLeftLabel="No"
@@ -285,7 +293,7 @@ const MainHeader = React.memo(() => {
             isSingleBtn={false}
             btnLeftOnPress={() => setLogoutModal(false)}
             btnRightOnPress={handleLogout}
-          />
+          /> */}
         </View>
       </View>
     </React.Fragment>

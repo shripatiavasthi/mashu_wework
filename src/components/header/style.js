@@ -26,10 +26,12 @@ export const STYLE = StyleSheet.create({
     backgroundColor: COLORS.primaryColor,
   },
   headerLogoWrap: {
-    width: 130,
+    alignItems: 'center',
+    justifyContent: 'center',
+
   },
   headerLogo: {
-    width: '100%',
+    width: 130,
     height: '100%',
     resizeMode: 'contain',
   },

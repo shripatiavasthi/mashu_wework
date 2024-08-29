@@ -3,19 +3,17 @@ import {Modal, View, Text, TouchableOpacity, StyleSheet} from 'react-native';
 import {BlurView} from '@react-native-community/blur';
 
 const ConfirmationDialog = ({
-  visible,
+  isModalOpen,
+  OnCancelPress,
   title,
   message,
-  onConfirm,
-  onCancel,
-  confirmText = 'Yes, Logout',
-  cancelText = 'Cancel',
+  confirmText,
+  cancelText,
+  handleSubmit,
   blurType = 'light',
 }) => {
-  if (!visible) return null;
-
   return (
-    <Modal transparent={true} animationType="fade" visible={visible}>
+    <Modal transparent={true} visible={isModalOpen}>
       <BlurView style={styles.absolute} blurAmount={1} blurType={blurType} />
       <View style={styles.container}>
         <View style={styles.dialogBox}>
@@ -24,12 +22,12 @@ const ConfirmationDialog = ({
           <View style={styles.buttonContainer}>
             <TouchableOpacity
               style={[styles.button, styles.cancelButton]}
-              onPress={onCancel}>
+              onPress={() => OnCancelPress(false)}>
               <Text style={styles.cancelText}>{cancelText}</Text>
             </TouchableOpacity>
             <TouchableOpacity
               style={[styles.button, styles.confirmButton]}
-              onPress={onConfirm}>
+              onPress={() => handleSubmit()}>
               <Text style={styles.confirmText}>{confirmText}</Text>
             </TouchableOpacity>
           </View>
@@ -38,7 +36,6 @@ const ConfirmationDialog = ({
     </Modal>
   );
 };
-
 const styles = StyleSheet.create({
   absolute: {
     position: 'absolute',
@@ -69,7 +66,7 @@ const styles = StyleSheet.create({
     fontFamily: 'lato',
     textAlign: 'center',
     color: '#414241',
-    height:27,
+    height: 27,
   },
   message: {
     fontSize: 16,
@@ -77,7 +74,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     fontFamily: 'lato',
     color: '#414241',
-    lineHeight:24,
+    lineHeight: 24,
     paddingHorizontal: 20,
   },
   buttonContainer: {

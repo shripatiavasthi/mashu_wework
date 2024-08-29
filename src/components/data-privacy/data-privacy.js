@@ -32,6 +32,19 @@ const DataPrivacy = props => {
   const [label, setLabel] = useState('');
   const [status, setStatus] = useState(null);
 
+  const {setHeaderConfig} = useHeader();
+
+  useFocusEffect(
+    React.useCallback(() => {
+      setHeaderConfig(prevConfig => ({
+        ...prevConfig,
+        showBack: true,
+        showMenu: false,
+        headerTitle: 'Data Privacy',
+      }));
+    }, [setHeaderConfig]),
+  );
+
   const updateDataUseStatus = async () => {
     try {
       const res = await USER_API.UPDATE_DATA_USE_STATUS(loginState.authToken);
@@ -56,17 +69,6 @@ const DataPrivacy = props => {
     }
     console.log('DataPrivacyProps', props);
   }, []);
-
-  const {setHeaderConfig} = useHeader();
-
-  useFocusEffect(
-    React.useCallback(() => {
-      setHeaderConfig(prevConfig => ({
-        ...prevConfig,
-        showBack:true
-      }));
-    }, [setHeaderConfig]),
-  );
 
   return (
     <SafeAreaView style={[GLOBAL_STYLE.safeAreaView, GLOBAL_STYLE.bgColor]}>

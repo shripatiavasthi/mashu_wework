@@ -208,23 +208,24 @@ const App = () => {
     <PaperProvider>
       <React.Fragment>
         <AuthContext.Provider value={{loginState, dispatch}}>
-          {
-            // Check if user has authToken. If not then redirect to rootStack else appStack.
-            auth ? (
-              <Loader bgColor={COLORS.primaryColor} />
-            ) : loginState.username != null && loginState.authToken != null ? (
-              loginState?.dataUseStatus == false ? (
-                <DataPrivacy status={false} label={'Acknowledge'} />
-              ) : (
-                <HeaderProvider>
+          <HeaderProvider>
+            {
+              // Check if user has authToken. If not then redirect to rootStack else appStack.
+              auth ? (
+                <Loader bgColor={COLORS.primaryColor} />
+              ) : loginState.username != null &&
+                loginState.authToken != null ? (
+                loginState?.dataUseStatus == false ? (
+                  <DataPrivacy status={false} label={'Acknowledge'} />
+                ) : (
                   <AppStack />
-                </HeaderProvider>
+                )
+              ) : (
+                <RootStack />
               )
-            ) : (
-              <RootStack />
-            )
-          }
-          {!isNetConnected && <NoInternet />}
+            }
+            {!isNetConnected && <NoInternet />}
+          </HeaderProvider>
         </AuthContext.Provider>
       </React.Fragment>
     </PaperProvider>

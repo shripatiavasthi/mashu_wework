@@ -1,5 +1,5 @@
 import {StyleSheet, Text, View} from 'react-native';
-import React, {useEffect} from 'react';
+import React, {useContext, useEffect, useState} from 'react';
 import ProfileHeader from './profile-header';
 import MenuItem from './menu-item';
 import EyeLensIcon from '../../../assets/images/imports/icons/eyelens.svg';
@@ -9,9 +9,17 @@ import CircleTick from '../../../assets/images/imports/icons/circletick.svg';
 import navigationService from '../../../navigation/navigation-service';
 import {useHeader} from '../../../components/header/header-context';
 import {useFocusEffect} from '@react-navigation/native';
+import ConfirmationDialog from '../../../components/modal/confirm-model';
+import {AuthContext} from '../../../redux/store';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import messaging from '@react-native-firebase/messaging';
 
 const DrawerScreen = () => {
+  const [logoutModal, setLogoutModal] = useState(false);
+  const [deleteModal, setDeleteModel] = useState(false);
   const {setHeaderConfig} = useHeader();
+  const {loginState} = useContext(AuthContext);
+  const {dispatch} = useContext(AuthContext);
 
   useFocusEffect(
     React.useCallback(() => {
@@ -21,6 +29,8 @@ const DrawerScreen = () => {
         showBack: false,
         isDrawerOpen: true,
         showNotifyAction: false,
+        showMenu: true,
+        headerTitle: '',
       }));
     }, [setHeaderConfig]),
   );
@@ -34,11 +44,55 @@ const DrawerScreen = () => {
   };
 
   const handleLogoutPress = () => {
-    // Handle logout
+    setLogoutModal(true);
   };
 
   const handleDeleteAccountPress = () => {
-    // Handle account deletion
+    setDeleteModel(true);
+  };
+
+  const handledelete = () => console.log("delete pressed");
+
+  const handleLogout = () => {
+    setLogoutModal(false);
+
+    const clearAll = async () => {
+      try {
+        await AsyncStorage.clear();
+        await messaging()
+          .deleteToken()
+          .then(() => {
+            console.log('Token Deleted.');
+          });
+      } catch (e) {
+        console.log(e);
+      }
+      dispatch({
+        type: 'LOGOUT',
+        username: null,
+        authToken: null,
+        fcmToken: null,
+        inProgress: false,
+        isCompleted: false,
+        currentQuiz: 0,
+        quizCount: 0,
+        currentSurveyId: null,
+        answerId: null,
+        lastSubmittedSurvey: null,
+        surveyLength: 20,
+        cacheDataId: null,
+        cacheSListDate: null,
+        notificationUpdate: null,
+        badgeStatus: false,
+        resumeSurveyDate: null,
+        fetchLastSubmitted: false,
+        refreshFCMToken: !loginState.refreshFCMToken,
+        dataUseStatus: false,
+      });
+      console.log('Done.');
+    };
+
+    clearAll();
   };
 
   return (
@@ -74,6 +128,25 @@ const DrawerScreen = () => {
         onPress={handleDeleteAccountPress}
         color="#D03238"
       />
+
+      <ConfirmationDialog
+        isModalOpen={logoutModal}
+        title="Logout"
+        message="Are you sure you want to logout?"
+        confirmText="Yes, Logout"
+        cancelText="Cancel"
+        handleSubmit={handleLogout}
+        OnCancelPress={() => setLogoutModal(false)}
+      />
+      <ConfirmationDialog
+        isModalOpen={deleteModal}
+        title="Delete Account"
+        message="Are you sure you want to delete your account?"
+        confirmText="Yes, Delete"
+        cancelText="Cancel"
+        handleSubmit={handledelete}
+        OnCancelPress={() => setDeleteModel(false)}
+      />
     </View>
   );
 };
@@ -92,7 +165,7 @@ const styles = StyleSheet.create({
     paddingLeft: 16,
     fontSize: 16,
     fontFamily: 'lato',
-    color: '##414241',
+    color: '#414241',
   },
 });
 export default DrawerScreen;
