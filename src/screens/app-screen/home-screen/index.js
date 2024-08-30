@@ -559,10 +559,11 @@ const HomeScreen = () => {
     }
   };
   const [surveyList, setSurveyList] = useState([]);
+  const [fetching, setFetching]=useState(false);
 
   const fetchSurvey = async token => {
     try {
-      setIsLoading(true);
+      setFetching(true);
       console.log('fetchSurvey Inside');
       const res = await SURVEY_API.SURVEY(token);
       let _data = res.data;
@@ -577,9 +578,9 @@ const HomeScreen = () => {
           currentSurveyId: _data?.list[0]?._id,
         });
       }
-      setIsLoading(false);
+      setFetching(false);
     } catch (error) {
-      setIsLoading(false);
+      setFetching(false)
       console.log(error);
     }
   };
@@ -991,7 +992,7 @@ const HomeScreen = () => {
 
       surveyList.length === 0 ||
         surveyList.every(survey => survey.is_completed) ? (
-        <>
+       !fetching && <>
           <View
             style={{
               backgroundColor: '#F7F9F9',
