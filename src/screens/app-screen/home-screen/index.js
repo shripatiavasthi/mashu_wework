@@ -562,6 +562,7 @@ const HomeScreen = () => {
 
   const fetchSurvey = async token => {
     try {
+      setIsLoading(true);
       console.log('fetchSurvey Inside');
       const res = await SURVEY_API.SURVEY(token);
       let _data = res.data;
@@ -576,7 +577,9 @@ const HomeScreen = () => {
           currentSurveyId: _data?.list[0]?._id,
         });
       }
+      setIsLoading(false);
     } catch (error) {
+      setIsLoading(false);
       console.log(error);
     }
   };
@@ -841,6 +844,8 @@ const HomeScreen = () => {
     }, [setHeaderConfig]),
   );
 
+  console.log('loginstate', loginState);
+
   return (
     <SafeAreaView style={[GLOBAL_STYLE.safeAreaView, GLOBAL_STYLE.bgColor]}>
       {isLoading ? (
@@ -1076,6 +1081,27 @@ const HomeScreen = () => {
                   key={survey._id}
                   surveyList={surveyList}
                   survey={survey}
+                  onStart={() => {
+                    console.log('ONPRESS', survey._id);
+                    dispatch({
+                      type: 'FETCH_LAST_SUBMITTED',
+                      fetchLastSubmitted: false,
+                    });
+                    
+                    navigation.navigate('survey-quiz-screen', {
+                      id: survey._id,
+                    });
+                  }}
+                  onResume={() => {
+                    console.log(
+                      loginState.quizCount,
+                      loginState.currentSurveyId,
+                    );
+                    NavigationService.navigate('survey-quiz-screen', {
+                      currentQuiz: loginState.quizCount,
+                      surveyId: survey._id,
+                    });
+                  }}
                 />
               ))}
             </ScrollView>
@@ -1177,6 +1203,7 @@ const HomeScreen = () => {
 import {Appbar} from 'react-native-paper';
 import SurveyCard from '../../../components/cards/SurveyCard';
 import {useHeader} from '../../../components/header/header-context';
+import {lightGreen100} from 'react-native-paper/lib/typescript/styles/colors';
 
 const surveyData = [
   {

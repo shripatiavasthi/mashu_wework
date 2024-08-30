@@ -216,7 +216,8 @@ const App = () => {
               ) : loginState.username != null &&
                 loginState.authToken != null ? (
                 loginState?.dataUseStatus == false ? (
-                  <DataPrivacy status={false} label={'Acknowledge'} />
+                  // <DataPrivacy status={false} label={'Acknowledge'} />
+                  <></>
                 ) : (
                   <AppStack />
                 )

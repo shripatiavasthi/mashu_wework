@@ -5,7 +5,7 @@ import ResumeIcon from '../../assets/images/imports/icons/Resume.svg';
 import StartIcon from '../../assets/images/imports/icons/Start.svg';
 import moment from 'moment';
 
-const SurveyCard = ({survey}) => {
+const SurveyCard = ({survey, onStart, onResume}) => {
   const progress = survey.answer / survey.questions;
   console.log('survey', survey);
   const startDate = moment(survey.start_date).format('MMM DD, YYYY');
@@ -15,6 +15,14 @@ const SurveyCard = ({survey}) => {
   const endDateMoment = moment(survey.end_date);
   const daysLeft = endDateMoment.diff(currentTime, 'days');
   const isExpired = daysLeft <= 2;
+
+  const handlePress = () => {
+    if (survey.answer === 0) {
+      onStart();
+    } else {
+      onResume();
+    }
+  };
 
   return (
     !survey.is_completed && (
@@ -67,7 +75,7 @@ const SurveyCard = ({survey}) => {
             </View>
           </View>
 
-          <TouchableOpacity style={styles.button}>
+          <TouchableOpacity style={styles.button} onPress={handlePress}>
             {!survey.answer === 0 ? (
               <ResumeIcon width={60} height={60} />
             ) : (

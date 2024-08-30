@@ -29,7 +29,9 @@ export const STYLE = StyleSheet.create({
     color: COLORS.blackColor,
     fontWeight: '800',
   },
-  notifyListWrap: {},
+  notifyListWrap: {
+    flex: 1,
+  },
   notifyTitle: {
     fontSize: FONT_SIZE_14,
     fontWeight: '800',
@@ -38,13 +40,16 @@ export const STYLE = StyleSheet.create({
     paddingBottom: 6,
   },
   notifySubTitle: {
-    fontSize: FONT_SIZE_14,
+    fontSize: 16,
     fontWeight: '600',
+    fontFamily: 'lato',
     color: COLORS.blackColor,
+    padding:16
   },
   noNotificationContainer: {
+    marginBottom: 100,
     justifyContent: 'center',
     alignItems: 'center',
-    marginTop: 32,
+    flex: 1,
   },
 });

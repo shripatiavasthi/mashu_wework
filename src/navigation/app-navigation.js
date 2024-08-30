@@ -24,7 +24,6 @@ const AppStack = props => {
   const {userName, userToken, userType, subjectMatter, gender} = props;
 
   useEffect(() => {}, []);
-
   return (
     <NavigationContainer ref={navigationRef}>
       <MainHeader />
