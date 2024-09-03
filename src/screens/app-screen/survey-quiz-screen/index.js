@@ -57,7 +57,7 @@ import NavigationService from '../../../navigation/navigation-service';
 import {AuthContext} from '../../../redux/store';
 
 // navigation
-import {useIsFocused} from '@react-navigation/native';
+import {useFocusEffect, useIsFocused} from '@react-navigation/native';
 
 // services
 import {SURVEY_QUIZ} from '../../../services/service';
@@ -74,6 +74,7 @@ import ANSWER_API from '../../../utils/helper/API/ANSWER_API';
 import CACHE_DATAAPI from '../../../utils/helper/API/CACHE_DATA_API';
 import CACHE_DATA_API from '../../../utils/helper/API/CACHE_DATA_API';
 import {LOADER_STYLE} from '../../../components/loader/loader-style';
+import {useHeader} from '../../../components/header/header-context';
 
 const SurveyQuizScreen = props => {
   const {width} = useWindowDimensions();
@@ -97,6 +98,23 @@ const SurveyQuizScreen = props => {
 
   const [serverResponse, setServerResponse] = useState(false);
 
+  const {setHeaderConfig} = useHeader();
+
+  useFocusEffect(
+    React.useCallback(() => {
+      setHeaderConfig(prevConfig => ({
+        ...prevConfig,
+        inSurvey: true,
+        showLogo: true,
+        showNotifyAction: true,
+        showBack: false,
+        headerTitle: '',
+        showMenu: true,
+        isDrawerOpen: false,
+      }));
+    }, [setHeaderConfig]),
+  );
+
   const fetchQuestions = async surveyId => {
     const res = await SURVEY_QUESTION_API.SURVEY_QUESTION(
       surveyId,
@@ -116,7 +134,7 @@ const SurveyQuizScreen = props => {
         }
       });
 
-      // console.log('tempList', tempList);
+      console.log('tempList', tempList.length);
       setSurveyQuizList(tempList);
       dispatch({type: 'SURVEY_LENGTH', surveyLength: tempList.length});
       storeData('@surveyLength', tempList.length);
@@ -539,8 +557,8 @@ const SurveyQuizScreen = props => {
       setServerResponse(false);
     }
   };
+  console.log('login state', loginState);
 
-  console.log('cur', surveyQuizList[currentQuiz]);
   // check scrollView reach bottom
   const isCloseToBottom = ({layoutMeasurement, contentOffset, contentSize}) => {
     const paddingToBottom = 150;
@@ -593,9 +611,9 @@ const SurveyQuizScreen = props => {
             {currentQuiz != 0 && (
               <View style={[STYLE.progressWrap]}>
                 <View style={[STYLE.progressTitleWrap]}>
-                  <Text style={[STYLE.progresstitle]}>{currentQuiz} </Text>
+                  <Text style={[STYLE.progresstitle]}>{currentQuiz}</Text>
                   <Text style={[STYLE.progressSubTitle]}>
-                    of {surveyQuizList.length - 1}
+                    of {surveyQuizList.length}
                   </Text>
                 </View>
                 <ProgressBar

@@ -98,6 +98,7 @@ const HomeScreen = () => {
         showBack: false,
         isDrawerOpen: false,
         headerTitle: '',
+        inSurvey: false,
       }));
     }, [setHeaderConfig]),
   );
@@ -578,7 +579,7 @@ const HomeScreen = () => {
   const fetchSurvey = async token => {
     try {
       setFetching(true);
-      console.log('fetchSurvey Inside');
+
       const res = await SURVEY_API.SURVEY(token);
       let _data = res.data;
 

@@ -24,8 +24,11 @@ const SurveyCard = ({survey, onStart, onResume}) => {
     }
   };
 
+  console.log('');
+
   return (
-    !survey.is_completed && (
+    !survey.is_completed &&
+    survey.questions !== survey.answer && (
       <View style={styles.container}>
         <View style={styles.card}>
           <View style={styles.cardContent}>

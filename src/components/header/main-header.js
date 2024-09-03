@@ -29,12 +29,17 @@ const MainHeader = React.memo(() => {
 
   const [homeModal, setHomeModal] = useState(false);
   const [notificationModal, setNotificationModal] = useState(false);
-  const [dataUseModal, setDataUseModal] = useState(false);
+  const [drawerUseModel, setDrawerUseModel] = useState(false);
   const [logoutModal, setLogoutModal] = useState(false);
 
-
   const closeDrawer = () => NavigationService.goBack();
-  const openDrawer = () => NavigationService.navigate('Drawer');
+  const openDrawer = () => {
+    if (headerConfig.inSurvey) {
+      setDrawerUseModel(true);
+    } else {
+      NavigationService.navigate('Drawer');
+    }
+  };
 
   const handleHomeRedirect = () => {
     if (headerConfig.inSurvey) {
@@ -54,7 +59,7 @@ const MainHeader = React.memo(() => {
 
   const handleDataUseRedirect = () => {
     if (headerConfig.inSurvey) {
-      setDataUseModal(true);
+      setDrawerUseModel(true);
     } else {
       NavigationService.navigate('data-use-screen', {
         status: true,
@@ -239,8 +244,6 @@ const MainHeader = React.memo(() => {
             </View>
           )}
 
-         
-          
           {/* Modals */}
           <SessionModal
             isModalOpen={homeModal}
@@ -269,16 +272,16 @@ const MainHeader = React.memo(() => {
             }}
           />
           <SessionModal
-            isModalOpen={dataUseModal}
-            isModalClose={val => setDataUseModal(val)}
-            title="Do you want redirect in-between of survey to data use screen?"
+            isModalOpen={drawerUseModel}
+            isModalClose={val => setDrawerUseModel(val)}
+            title="Do you want redirect in-between of survey to side navigation screens?"
             btnLeftLabel="No"
             btnRightLabel="Yes"
             isSingleBtn={false}
-            btnLeftOnPress={() => setDataUseModal(false)}
+            btnLeftOnPress={() => setDrawerUseModel(false)}
             btnRightOnPress={() => {
-              setDataUseModal(false);
-              NavigationService.navigate('data-use-screen', {
+              setDrawerUseModel(false);
+              NavigationService.navigate('Drawer', {
                 status: true,
                 label: 'Back To The Home',
               });
