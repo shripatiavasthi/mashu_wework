@@ -3,6 +3,7 @@ import React from 'react';
 // * Initial state of the redux.
 export const initialState = {
   username: null,
+  email: null,
   authToken: null,
   fcmToken: null,
   // permissions: false,

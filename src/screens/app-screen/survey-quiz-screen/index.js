@@ -107,7 +107,7 @@ const SurveyQuizScreen = props => {
       // console.log(res.data);
 
       let data = res.data;
-      console.log("survey ques",data);
+
       let tempList = data?.list?.map(item => {
         if (item.question_type === 'checkbox') {
           return {...item, answer: []};
@@ -126,20 +126,7 @@ const SurveyQuizScreen = props => {
 
   useEffect(() => {
     setLoading(true);
-    console.log(
-      '      setButtonLabel Finish',
-      surveyQuizList.length - 1,
-      surveyQuizList.length,
-    );
 
-    console.log(
-      'QuizScreen',
-      'currentQuiz',
-      loginState.currentQuiz,
-      '|',
-      'quizCount',
-      loginState.quizCount,
-    );
     if (props.route.params.id) {
       console.log('NEW SURVEY');
       let surveyId = props.route.params.id;
@@ -215,26 +202,6 @@ const SurveyQuizScreen = props => {
     }
   }, [currentQuiz]);
 
-  // useEffect(() => {
-  // console.log('⚠️SETERROR STATUS: ', error);
-  // check scroll indicator on sliderGroup
-  /* if (surveyQuizList[currentQuiz]?.question_type == 'slider_group') {
-      setScrollDownIndicatorStatus(true);
-    } else {
-      setScrollDownIndicatorStatus(false);
-    } */
-  // if (
-  //   surveyQuizList[currentQuiz]?.question_type === 'text' &&
-  //   surveyQuizList[currentQuiz]?.answer.length > 1
-  // ) {
-  //   console.log('Inside latest condition 🎉');
-  //   setError(false);
-  // } else {
-  //   setError(true);
-  // }
-  // }, [currentQuiz]);
-
-  // Store surveyList in db surveyId, username, date
   const storeSurveyList = async () => {
     console.log('storeSurveyList', loginState.cacheDataId);
     if (loginState.cacheDataId != null) {
@@ -322,15 +289,6 @@ const SurveyQuizScreen = props => {
     if (surveyQuizList.length - 1 == currentQuiz) {
       setButtonLabel('Finish');
       setSurveyModal(true);
-
-      // dispatch({type: 'SURVEY_COMPLETE_STATUS', isCompleted: true});
-      // postAnswerDB();
-      // storeSurveyList();
-      // removeData('@currentSurveyJSON');
-      // removeData('@cacheDataId');
-      // removeData('@cacheSurveyListDate');
-      // removeData('@currentSurveyId');
-      // NavigationService.navigate('survey-complete-screen');
     } else {
       if (surveyQuizList[currentQuiz].question_type !== 'slider_group') {
         storeSurveyList();
@@ -395,13 +353,6 @@ const SurveyQuizScreen = props => {
     }
   };
 
-  // useEffect(() => {
-  //   if(tempArr.length == 0) {
-  //     console.log("tempArr modalfalse")
-  //     setQuizModal(false)
-  //   }
-  // }, [tempArr])
-
   const postAnswerDB = async () => {
     try {
       setServerResponse(true);
@@ -427,8 +378,11 @@ const SurveyQuizScreen = props => {
             },
           ];
 
+          console.log('updating....');
+
           const res = await ANSWER_API.UPDATE_ANSWER(
-            loginState.answerId,
+            props.route.params.id,
+            surveyQuizList[currentQuiz]?._id,
             is_completed,
             dataArr,
             loginState.authToken,
@@ -453,7 +407,8 @@ const SurveyQuizScreen = props => {
           });
           console.log('DataArr', dataArr);
           const res = await ANSWER_API.UPDATE_ANSWER(
-            loginState.answerId,
+            props.route.params.id,
+            surveyQuizList[currentQuiz]?._id,
             is_completed,
             dataArr,
             loginState.authToken,
@@ -477,7 +432,8 @@ const SurveyQuizScreen = props => {
             },
           ];
           const res = await ANSWER_API.UPDATE_ANSWER(
-            loginState.answerId,
+            props.route.params.id,
+            surveyQuizList[currentQuiz]?._id,
             is_completed,
             data,
             loginState.authToken,
@@ -584,14 +540,11 @@ const SurveyQuizScreen = props => {
     }
   };
 
+  console.log('cur', surveyQuizList[currentQuiz]);
   // check scrollView reach bottom
   const isCloseToBottom = ({layoutMeasurement, contentOffset, contentSize}) => {
     const paddingToBottom = 150;
-    // console.log(layoutMeasurement.height , contentOffset.y , contentSize.height , paddingToBottom, "scrolltest calc")
-    // console.log(layoutMeasurement.height + contentOffset.y >= contentSize.height - paddingToBottom, "scrolltest")
-    // console.log(Math.ceil(contentSize.height) , Math.ceil(layoutMeasurement.height), Math.ceil(contentOffset.y), "calc")
-    // console.log((Math.ceil(contentSize.height) - Math.ceil(layoutMeasurement.height)) == Math.ceil(contentOffset.y), "calc")
-    // setShowScrollDownBtn(!(layoutMeasurement.height + contentOffset.y >= contentSize.height - paddingToBottom))
+
     if (
       Math.ceil(contentSize.height) - Math.ceil(layoutMeasurement.height) ==
       Math.ceil(contentOffset.y)
@@ -602,13 +555,6 @@ const SurveyQuizScreen = props => {
       console.log('not reached bottom calc');
       setShowScrollDownBtn(true);
     }
-
-    // if(layoutMeasurement.height + contentOffset.y >= contentSize.height - paddingToBottom) {
-    //   console.log("reached bottom")
-    // } else {
-    //   console.log("not reached bottom")
-    // }
-    // return (layoutMeasurement.height + contentOffset.y >= contentSize.height - paddingToBottom);
   };
 
   const scrollElementHeightPercent = 45;
@@ -643,12 +589,6 @@ const SurveyQuizScreen = props => {
         <Loader />
       ) : (
         <React.Fragment>
-          {/* <MainHeader
-            statusBg={COLORS.whiteColor}
-            barStyle={'dark-content'}
-            homeAction={true}
-            inSurvey={true}
-          /> */}
           <View style={[GLOBAL_STYLE.container]}>
             {currentQuiz != 0 && (
               <View style={[STYLE.progressWrap]}>
@@ -908,7 +848,7 @@ const SurveyQuizScreen = props => {
                             newQuizList[currentQuiz].options = _dataArr;
                             setSurveyQuizList(newQuizList);
                             setCheckboxAnswer(current => [...current, value]);
-                            console.log(_dataArr);
+                            console.log('_dataArr', _dataArr);
                           }}
                         />
                       </React.Fragment>
@@ -970,30 +910,6 @@ const SurveyQuizScreen = props => {
               </View>
             )}
           </View>
-          {/* {console.log(
-            showScrollIndicator,
-            showScrollDownBtn,
-            'scrolltest console',
-          )} */}
-          {/* {showScrollIndicator && showScrollDownBtn && ( */}
-          {/* // <View style={[GLOBAL_STYLE.scrollDownBtnWrap]}> */}
-          {/* <ScrollDownIndicator trigger={scrollDownIndicatorStatus} /> */}
-          {/* </View> */}
-          {/* // )} */}
-          {/* {
-            surveyQuizList[currentQuiz]?.question_type == "slider_group" && (
-              <View
-                style={[
-                  GLOBAL_STYLE.scrollDownBtnWrap,
-                  {
-                    opacity:
-                      scrollDownIndicatorStatus && !showScrollDownBtn ? 1 : 0,
-                  },
-                ]}>
-                <ScrollDownIndicator trigger={scrollDownIndicatorStatus} />
-              </View>
-            )
-          } */}
 
           <View style={[STYLE.btnWrap]}>
             <View style={[STYLE.btnContain]}>

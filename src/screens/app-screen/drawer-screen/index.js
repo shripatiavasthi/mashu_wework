@@ -95,11 +95,13 @@ const DrawerScreen = () => {
     clearAll();
   };
 
+
+  console.log(loginState)
   return (
     <View style={styles.container}>
       <ProfileHeader
-        name="Anabella Angela"
-        email="jennifer.taylor5894@example.com"
+        name={loginState.username}
+        email={loginState.email}
       />
 
       <MenuItem

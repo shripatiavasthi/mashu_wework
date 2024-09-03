@@ -86,7 +86,21 @@ const HomeScreen = () => {
   const [minutes, setMinutes] = useState(0);
 
   const [isLoading, setIsLoading] = useState(true);
+  const {setHeaderConfig} = useHeader();
 
+  useFocusEffect(
+    React.useCallback(() => {
+      setHeaderConfig(prevConfig => ({
+        ...prevConfig,
+        showNotifyAction: true,
+        showMenu: true,
+        showLogo: true,
+        showBack: false,
+        isDrawerOpen: false,
+        headerTitle: '',
+      }));
+    }, [setHeaderConfig]),
+  );
   // const [healthModal, setHealthModal] = useState(false);
 
   // const [steps, setSteps] = useState(0);
@@ -559,7 +573,7 @@ const HomeScreen = () => {
     }
   };
   const [surveyList, setSurveyList] = useState([]);
-  const [fetching, setFetching]=useState(false);
+  const [fetching, setFetching] = useState(false);
 
   const fetchSurvey = async token => {
     try {
@@ -580,7 +594,7 @@ const HomeScreen = () => {
       }
       setFetching(false);
     } catch (error) {
-      setFetching(false)
+      setFetching(false);
       console.log(error);
     }
   };
@@ -829,23 +843,7 @@ const HomeScreen = () => {
     await fetchDate();
   }, []);
 
-  const {setHeaderConfig} = useHeader();
 
-  useFocusEffect(
-    React.useCallback(() => {
-      setHeaderConfig(prevConfig => ({
-        ...prevConfig,
-        showNotifyAction: true,
-        showMenu: true,
-        showLogo: true,
-        showBack: false,
-        isDrawerOpen: false,
-        headerTitle: '',
-      }));
-    }, [setHeaderConfig]),
-  );
-
-  console.log('loginstate', loginState);
 
   return (
     <SafeAreaView style={[GLOBAL_STYLE.safeAreaView, GLOBAL_STYLE.bgColor]}>
@@ -992,54 +990,56 @@ const HomeScreen = () => {
 
       surveyList.length === 0 ||
         surveyList.every(survey => survey.is_completed) ? (
-       !fetching && <>
-          <View
-            style={{
-              backgroundColor: '#F7F9F9',
-              height: 77,
-              flexDirection: 'column',
-              paddingHorizontal: 16,
-              paddingVertical: 12,
-              marginBottom: 16,
-            }}>
+        !fetching && (
+          <>
             <View
               style={{
-                flexDirection: 'row',
-                justifyContent: 'space-between',
+                backgroundColor: '#F7F9F9',
+                height: 77,
+                flexDirection: 'column',
+                paddingHorizontal: 16,
+                paddingVertical: 12,
+                marginBottom: 16,
               }}>
-              <Text style={styles.welcomeText}>Welcome back!</Text>
-              <Text style={styles.dateText}>
-                {moment.tz(new Date(), 'US/Mountain').format('MMM D, YYYY')}
-              </Text>
-            </View>
-            <Text style={styles.userName}>{loginState.username}</Text>
-          </View>
-          <View
-            style={{
-              alignItems: 'center',
-              flex: 1,
-            }}>
-            <View style={{width: '56%', top: '20%', alignItems: 'center'}}>
-              <EmptySurveyIcon />
               <View
                 style={{
-                  justifyContent: 'center',
-                  alignItems: 'center',
-                  marginTop: 16,
+                  flexDirection: 'row',
+                  justifyContent: 'space-between',
                 }}>
-                <Text
-                  style={{
-                    fontFamily: 'lato',
-                    fontSize: 16,
-                    color: 'black',
-                    textAlign: 'center',
-                  }}>
-                  No surveys are assigned to you at the moment
+                <Text style={styles.welcomeText}>Welcome back!</Text>
+                <Text style={styles.dateText}>
+                  {moment.tz(new Date(), 'US/Mountain').format('MMM D, YYYY')}
                 </Text>
               </View>
+              <Text style={styles.userName}>{loginState.username}</Text>
             </View>
-          </View>
-        </>
+            <View
+              style={{
+                alignItems: 'center',
+                flex: 1,
+              }}>
+              <View style={{width: '56%', top: '20%', alignItems: 'center'}}>
+                <EmptySurveyIcon />
+                <View
+                  style={{
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    marginTop: 16,
+                  }}>
+                  <Text
+                    style={{
+                      fontFamily: 'lato',
+                      fontSize: 16,
+                      color: 'black',
+                      textAlign: 'center',
+                    }}>
+                    No surveys are assigned to you at the moment
+                  </Text>
+                </View>
+              </View>
+            </View>
+          </>
+        )
       ) : (
         <>
           <View style={styles.container}>
@@ -1088,7 +1088,7 @@ const HomeScreen = () => {
                       type: 'FETCH_LAST_SUBMITTED',
                       fetchLastSubmitted: false,
                     });
-                    
+
                     navigation.navigate('survey-quiz-screen', {
                       id: survey._id,
                     });

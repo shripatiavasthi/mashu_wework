@@ -139,7 +139,7 @@ const NotificationListScreen = () => {
 
     notificationList.length
   /> */}
-      {!isLoading ? (
+      {isLoading ? (
         <Loader />
       ) : (
         <View style={{flex: 1}}>

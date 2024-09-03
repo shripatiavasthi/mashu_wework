@@ -50,6 +50,47 @@ const updateAnswerAPI = (ansId, isCompleteStatus, payload, authToken) =>
     data: JSON.stringify(payload),
   });
 
+const updateAnswerNewAPI = async (
+  surveyId,
+  questionId,
+  is_complete,
+  answer,
+  authToken,
+) => {
+  try {
+    console.log(
+      `UpdatingAnswer`,
+      surveyId,
+      questionId,
+      is_complete,
+      answer,
+      authToken,
+    );
+
+    const resp = await axios({
+      method: 'put',
+      url: `${URL['BASE_URL_' + ENVIRONMENT]}/answer/update`,
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${authToken}`,
+      },
+
+      data: {
+        surveyId: surveyId,
+        questionId: questionId,
+        answer: JSON.stringify(answer),
+        is_complete: is_complete,
+      },
+    });
+
+    console.log('Updating Response:', resp.data);
+    return resp.data;
+  } catch (error) {
+    console.error('Error updating answer:', error);
+    throw error;
+  }
+};
+
 const getAnswerAPI = (username, surveyId, date, authToken) =>
   axios({
     method: 'get',
@@ -94,7 +135,7 @@ const getLastSubmittedSurveyAPI = (username, authToken) =>
 
 export default ANSWER_API = {
   POST_ANSWER: postAnswerAPI,
-  UPDATE_ANSWER: updateAnswerAPI,
+  UPDATE_ANSWER: updateAnswerNewAPI,
   GET_ANSWER: getAnswerAPI,
   GET_PENDING_SURVEYS: getPendingSurveyAPI,
   GET_LAST_SUBMITTED_SURVEY: getLastSubmittedSurveyAPI,

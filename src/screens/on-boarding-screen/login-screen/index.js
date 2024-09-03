@@ -70,7 +70,7 @@ const LoginScreen = () => {
     // ! Manually adding fcm_token to the user data
     data['fcm_token'] = loginState.fcmToken;
 
-    console.log('loginState.f', data);
+
 
     // * Calling api on press and returning appropriate data accordingly.
     // loginAPI(userData)
@@ -82,7 +82,7 @@ const LoginScreen = () => {
         const response = await USER_API.LOGIN(data);
         if (response) {
           let _data = response.data;
-          console.log('API response data:', _data);
+          console.log('API response datac:', _data);
 
           if (_data.status === 'success') {
             console.log('Account has been found!');

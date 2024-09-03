@@ -1,38 +1,18 @@
 // screens/CompletedSurveys.js
-import React from 'react';
+import React, {useContext, useEffect, useState} from 'react';
 import {StyleSheet, ScrollView} from 'react-native';
 import CompletedSurveyCard from './complete-surveyCard';
 import {useHeader} from '../../../components/header/header-context';
 import {useFocusEffect} from '@react-navigation/native';
+import SURVEY_API from '../../../utils/helper/API/SURVEY_API';
+import {AuthContext} from '../../../redux/store';
+import moment from 'moment';
+import {Loader} from '../../../components';
 
 const CompletedSurveys = () => {
-  const surveyData = [
-    {
-      title: 'Survey Test 1',
-      submittedOn: 'Jun 27, 2024 08:15 AM',
-      questionsAttempted: '22/25 Questions attempted',
-    },
-    {
-      title: 'Survey Test 2',
-      submittedOn: 'Jun 19, 2024 02:14 PM',
-      questionsAttempted: '35/40 Questions attempted',
-    },
-    {
-      title: 'Survey Test 3',
-      submittedOn: 'Jun 12, 2024 12:14 PM',
-      questionsAttempted: '35/35 Questions attempted',
-    },
-    {
-      title: 'Survey Test 4',
-      submittedOn: 'Jun 09, 2024 11:56 PM',
-      questionsAttempted: '40/40 Questions attempted',
-    },
-    {
-      title: 'Survey Test 5',
-      submittedOn: 'Jun 08, 2024 06:27 AM',
-      questionsAttempted: '32/50 Questions attempted',
-    },
-  ];
+  const {loginState} = useContext(AuthContext);
+  const [surveyList, setSurveyList] = useState([]);
+  const [loading, setLoading] = useState(false);
 
   const {setHeaderConfig} = useHeader();
 
@@ -47,14 +27,30 @@ const CompletedSurveys = () => {
     }, [setHeaderConfig]),
   );
 
+  useEffect(() => {
+    setLoading(true);
+    SURVEY_API.COMPLETED_SURVEY(loginState.authToken)
+      .then(response => {
+        console.log('Completed Survey Data:', response.data);
+        setSurveyList(response.data.list);
+        setLoading(false);
+      })
+      .catch(error => {
+        console.error('Error fetching completed survey:', error);
+        setLoading(false);
+      });
+  }, []);
+
+  if (loading) return <Loader />;
+
   return (
     <ScrollView style={styles.container}>
-      {surveyData.map((survey, index) => (
+      {surveyList.map((survey, index) => (
         <CompletedSurveyCard
           key={index}
-          title={survey.title}
-          submittedOn={survey.submittedOn}
-          questionsAttempted={survey.questionsAttempted}
+          title={survey.survey_name}
+          submittedOn={moment(survey.modified_at).format('MMM DD, YYYY')}
+          questionsAttempted={`${survey.answer}/${survey.questions} Questions attempted`}
         />
       ))}
     </ScrollView>
