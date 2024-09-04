@@ -200,8 +200,8 @@ const tagsStyles = {
   p: {
     margin: 0,
     padding: 0,
-    fontSize: 14,
-    lineHeight: 22,
+    fontSize: 15,
+    lineHeight: 24,
     color: '#666666',
     fontFamily: 'lato',
   },
