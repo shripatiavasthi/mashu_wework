@@ -1,39 +1,48 @@
 import React from 'react';
-import {View, Text, StyleSheet, Dimensions} from 'react-native';
-import {TouchableOpacity} from 'react-native-gesture-handler';
+import {
+  View,
+  Text,
+  StyleSheet,
+  Dimensions,
+  TouchableOpacity,
+  TouchableHighlight,
+} from 'react-native';
 import RenderHTML from 'react-native-render-html';
 
 const {width} = Dimensions.get('window');
 
 const NotificationItem = ({title, description, time, isRead, onPress}) => {
   return (
-    <TouchableOpacity
+    <TouchableHighlight
       style={[styles.container, isRead ? styles.read : styles.unread]}
-      onPress={onPress}>
-      <View style={styles.header}>
-        <Text style={styles.title} numberOfLines={1}>
-          {title}
-        </Text>
-        <Text style={styles.time}>{time}</Text>
+      onPress={onPress}
+      underlayColor="#D3E3FC">
+      <View>
+        <View style={styles.header}>
+          <Text style={styles.title} numberOfLines={1}>
+            {title}
+          </Text>
+          <Text style={styles.time}>{time}</Text>
+        </View>
+        <View style={styles.description}>
+          <RenderHTML
+            contentWidth={width}
+            source={{html: description}}
+            defaultTextProps={{numberOfLines: 1}}
+            tagsStyles={{
+              p: {
+                margin: 0,
+                padding: 0,
+                fontSize: 14,
+                lineHeight: 22,
+                color: '#666666',
+                fontFamily: 'lato',
+              },
+            }}
+          />
+        </View>
       </View>
-      <View style={styles.description}>
-        <RenderHTML
-          contentWidth={width}
-          source={{html: description}}
-          defaultTextProps={{numberOfLines: 1}}
-          tagsStyles={{
-            p: {
-              margin: 0,
-              padding: 0,
-              fontSize: 14,
-              lineHeight: 22,
-              color: '#666666',
-              fontFamily: 'lato',
-            },
-          }}
-        />
-      </View>
-    </TouchableOpacity>
+    </TouchableHighlight>
   );
 };
 
@@ -41,6 +50,7 @@ const styles = StyleSheet.create({
   container: {
     padding: 16,
     borderRadius: 5,
+    height: 90,
   },
   header: {
     flexDirection: 'row',

@@ -114,7 +114,7 @@ const NotificationListScreen = () => {
         title={item.title}
         description={item.description}
         time={formattedTime}
-        isRead={item.isRead}
+        isRead={true}
         onPress={() => navigation.navigate('notify-details-screen', {item})}
       />
     );

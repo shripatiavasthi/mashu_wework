@@ -172,14 +172,14 @@
 
 // NotificationDetail.js
 import {useFocusEffect} from '@react-navigation/native';
-import React from 'react';
-import {View, Text, StyleSheet, Dimensions} from 'react-native';
+import React, {useMemo} from 'react';
+import {View, Text, StyleSheet, useWindowDimensions} from 'react-native';
 import {useHeader} from '../../../components/header/header-context';
 import moment from 'moment/moment';
 import RenderHTML from 'react-native-render-html';
 
 const NotificationDetail = ({route}) => {
-  const {width} = Dimensions.get('window');
+  const {width} = useWindowDimensions();
   const {item} = route.params;
   const {setHeaderConfig} = useHeader();
 
@@ -191,27 +191,34 @@ const NotificationDetail = ({route}) => {
       }));
     }, [setHeaderConfig]),
   );
+
+  const formattedDate = useMemo(() => {
+    return moment
+      .tz(item.createdAt, 'US/Mountain')
+      .format('MMM D, YYYY  hh:mm A');
+  }, [item.createdAt]);
+
+  const tagsStyles = useMemo(
+    () => ({
+      p: {
+        margin: 0,
+        padding: 0,
+        fontSize: 14,
+        lineHeight: 22,
+        color: '#666666',
+        fontFamily: 'lato',
+      },
+    }),
+    [],
+  );
   return (
     <View style={styles.container}>
       <Text style={styles.title}>{item.title}</Text>
-      <Text style={styles.date}>
-        {moment
-          .tz(item.createdAt, 'US/Mountain')
-          .format('MMM D, YYYY  hh:mm A')}
-      </Text>
+      <Text style={styles.date}>{formattedDate}</Text>
       <RenderHTML
         contentWidth={width}
         source={{html: item.description}}
-        tagsStyles={{
-          p: {
-            margin: 0,
-            padding: 0,
-            fontSize: 14,
-            lineHeight: 22,
-            color: '#666666',
-            fontFamily: 'lato',
-          },
-        }}
+        tagsStyles={tagsStyles}
       />
     </View>
   );
