@@ -159,9 +159,17 @@ const App = () => {
     try {
       const data = await getData('@authToken');
       const user = await getData('@username');
+      const firstname = await getData('@firstname');
+      const lastname = await getData('@lastname');
       if (data != null && user != null) {
         console.log('checkForAuthToken', user, data);
-        dispatch({type: 'LOGIN', username: user, authToken: data});
+        dispatch({
+          type: 'LOGIN',
+          username: user,
+          authToken: data,
+          firstname: firstname,
+          lastname: lastname,
+        });
         getDataUseStatus(data);
       } else {
         setAuth(false);

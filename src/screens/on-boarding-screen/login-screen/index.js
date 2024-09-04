@@ -70,19 +70,19 @@ const LoginScreen = () => {
     // ! Manually adding fcm_token to the user data
     data['fcm_token'] = loginState.fcmToken;
 
-
-
     // * Calling api on press and returning appropriate data accordingly.
     // loginAPI(userData)
     const authorize = async () => {
       let username = '';
       let authToken = '';
+      let firstname = '';
+      let lastname = '';
       let dataStatus = null;
       try {
         const response = await USER_API.LOGIN(data);
         if (response) {
           let _data = response.data;
-          console.log('API response datac:', _data);
+          console.log('API response datac:', _data.first_name);
 
           if (_data.status === 'success') {
             console.log('Account has been found!');
@@ -97,8 +97,18 @@ const LoginScreen = () => {
               .then(res => console.log('Username stored in local-storage'))
               .catch(err => console.log(err));
 
+            storeData('@firstname', _data.first_name)
+              .then(res => console.log('first name stored in local-storage'))
+              .catch(err => console.log(err));
+
+            storeData('@lastname', _data.last_name)
+              .then(res => console.log('last name stored in local-storage'))
+              .catch(err => console.log(err));
+
             username = _data.username;
             authToken = _data.access_token;
+            firstname = _data.first_name;
+            lastname = _data.last_name;
             const res = await USER_API.GET_DATA_USE_STATUS(_data.access_token);
             console.log('USER_API.GET_DATA_USE_STATUS');
             if (res) {
@@ -124,6 +134,8 @@ const LoginScreen = () => {
               type: 'LOGIN',
               username: username,
               authToken: authToken,
+              firstname: firstname,
+              lastname: lastname,
             });
             dispatch({
               type: 'DATA_USE_STATUS',

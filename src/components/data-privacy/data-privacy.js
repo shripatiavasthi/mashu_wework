@@ -1,5 +1,12 @@
 import React, {useEffect, useContext, useState} from 'react';
-import {View, Text, SafeAreaView, ScrollView, StatusBar} from 'react-native';
+import {
+  View,
+  Text,
+  SafeAreaView,
+  ScrollView,
+  StatusBar,
+  useWindowDimensions,
+} from 'react-native';
 
 // styles
 import {STYLE} from './style';
@@ -24,6 +31,7 @@ import {
 } from '../../assets/styles/imports/typography';
 import {useHeader} from '../header/header-context';
 import {useFocusEffect} from '@react-navigation/native';
+import RenderHTML from 'react-native-render-html';
 
 const DataPrivacy = props => {
   const {dispatch} = useContext(AuthContext);
@@ -69,6 +77,19 @@ const DataPrivacy = props => {
     }
     console.log('DataPrivacyProps', props);
   }, []);
+
+  const {width} = useWindowDimensions();
+
+  const description = `<p>We value building better workplaces and value data transparency
+              and confidentiality. Thank you for using our app! We value you and
+              will make every effort to protect your privacy and
+              confidentiality. The only identifier that we collect in this
+              application is your email.<br><br>Your direct supervisor will not have
+              access to any data linked directly to you as this data will be
+              managed by The University of Colorado Division of Hospital
+              Medicine data and analytics team and will be kept confidential.
+              This data is not used for Third-Party Advertising or Marketing
+              Purposes.</p>`;
 
   return (
     <SafeAreaView style={[GLOBAL_STYLE.safeAreaView, GLOBAL_STYLE.bgColor]}>
@@ -141,18 +162,12 @@ const DataPrivacy = props => {
             )}
           </View>
           <View style={[STYLE.titleWelcomeWrap]}>
-            <Text style={[STYLE.titleLight]}>
-              We value building better workplaces and value data transparency
-              and confidentiality. Thank you for using our app! We value you and
-              will make every effort to protect your privacy and
-              confidentiality. The only identifier that we collect in this
-              application is your email. Your direct supervisor will not have
-              access to any data linked directly to you as this data will be
-              managed by The University of Colorado Division of Hospital
-              Medicine data and analytics team and will be kept confidential.
-              This data is not used for Third-Party Advertising or Marketing
-              Purposes.
-            </Text>
+            <Text style={[STYLE.titleLight]}></Text>
+            <RenderHTML
+              contentWidth={width}
+              source={{html: description}}
+              tagsStyles={tagsStyles}
+            />
           </View>
         </View>
         <View style={{height: 100}}></View>
@@ -179,6 +194,17 @@ const DataPrivacy = props => {
       )}
     </SafeAreaView>
   );
+};
+
+const tagsStyles = {
+  p: {
+    margin: 0,
+    padding: 0,
+    fontSize: 14,
+    lineHeight: 22,
+    color: '#666666',
+    fontFamily: 'lato',
+  },
 };
 
 export default DataPrivacy;

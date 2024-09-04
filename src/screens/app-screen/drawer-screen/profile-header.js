@@ -1,11 +1,16 @@
-import React from 'react';
+import React, {useContext} from 'react';
 import {View, Text, StyleSheet} from 'react-native';
+import {AuthContext} from '../../../redux/store';
 
-const ProfileHeader = ({name, email}) => {
+const ProfileHeader = () => {
+  const {loginState} = useContext(AuthContext);
   return (
     <View style={styles.container}>
-      <Text style={styles.name}>{name}</Text>
-      <Text style={styles.email}>{email}</Text>
+      <Text
+        style={
+          styles.name
+        }>{`${loginState.firstname} ${loginState.lastname}`}</Text>
+      <Text style={styles.email}>{loginState.username}</Text>
     </View>
   );
 };
@@ -22,11 +27,13 @@ const styles = StyleSheet.create({
     fontFamily: 'lato',
     color: '#414241',
     fontWeight: '900',
+    textTransform: 'capitalize',
   },
   email: {
     fontFamily: 'lato',
     fontSize: 14,
     color: '#414241',
+    marginTop: 5,
   },
 });
 

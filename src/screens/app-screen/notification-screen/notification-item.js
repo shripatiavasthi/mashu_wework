@@ -16,7 +16,7 @@ const NotificationItem = ({title, description, time, isRead, onPress}) => {
     <TouchableHighlight
       style={[styles.container, isRead ? styles.read : styles.unread]}
       onPress={onPress}
-      underlayColor="#D3E3FC">
+      underlayColor="#EDF4FE">
       <View>
         <View style={styles.header}>
           <Text style={styles.title} numberOfLines={1}>

@@ -20,6 +20,8 @@ import {TextInput, Button, IconButton} from 'react-native-paper';
 import moment from 'moment-timezone';
 import RenderHTML from 'react-native-render-html';
 import messaging from '@react-native-firebase/messaging';
+import SurveyCard from '../../../components/cards/SurveyCard';
+import {useHeader} from '../../../components/header/header-context';
 // import GoogleFit, {Scopes} from 'react-native-google-fit';
 // import AppleHealthKit, {
 //   HealthValue,
@@ -401,6 +403,7 @@ const HomeScreen = () => {
   // };
 
   // Fetch last submitted survey
+
   const fetchDate = async () => {
     console.log('FetchDate running once again');
     try {
@@ -844,8 +847,6 @@ const HomeScreen = () => {
     await fetchDate();
   }, []);
 
-
-
   return (
     <SafeAreaView style={[GLOBAL_STYLE.safeAreaView, GLOBAL_STYLE.bgColor]}>
       {isLoading ? (
@@ -1012,7 +1013,10 @@ const HomeScreen = () => {
                   {moment.tz(new Date(), 'US/Mountain').format('MMM D, YYYY')}
                 </Text>
               </View>
-              <Text style={styles.userName}>{loginState.username}</Text>
+              <Text
+                style={
+                  styles.userName
+                }>{`${loginState.firstname} ${loginState.lastname}`}</Text>
             </View>
             <View
               style={{
@@ -1075,7 +1079,7 @@ const HomeScreen = () => {
                     {moment.tz(new Date(), 'US/Mountain').format('MMM D, YYYY')}
                   </Text>
                 </View>
-                <Text style={styles.userName}>{loginState.username}</Text>
+                <Text style={styles.userName}>{`${loginState.firstname} ${loginState.lastname}`}</Text>
               </View>
 
               {surveyList.map(survey => (
@@ -1202,30 +1206,6 @@ const HomeScreen = () => {
 
 // screens/HomeScreen.js
 
-import {Appbar} from 'react-native-paper';
-import SurveyCard from '../../../components/cards/SurveyCard';
-import {useHeader} from '../../../components/header/header-context';
-import {lightGreen100} from 'react-native-paper/lib/typescript/styles/colors';
-
-const surveyData = [
-  {
-    _id: '66cc82b2fb97826cda8217d6',
-    survey_name: 'Testing 001',
-    is_active: true,
-    created_by: '634014a5bab6130c38ab5ca6',
-    modified_by: '634014a5bab6130c38ab5ca6',
-    status: 'active',
-    start_date: 1724849809184,
-    end_date: 1724968800001,
-    created_at: 1724678834698,
-    modified_at: 1724854153956,
-    is_pulsed_active: true,
-    __v: 0,
-    questions: 30,
-    answer: 10,
-    is_completed: false,
-  },
-];
 
 const styles = StyleSheet.create({
   container: {
@@ -1240,6 +1220,7 @@ const styles = StyleSheet.create({
     fontWeight: '900',
     color: '#414241',
     lineHeight: 45,
+    textTransform: 'capitalize',
   },
   dateText: {
     fontSize: 14,

@@ -6,6 +6,8 @@ export const initialState = {
   email: null,
   authToken: null,
   fcmToken: null,
+  firstname: null,
+  lastname: null,
   // permissions: false,
   inProgress: false,
   isCompleted: false,
@@ -36,6 +38,8 @@ export const loginReducer = (prevState, action) => {
         ...prevState,
         username: action.username,
         authToken: action.authToken,
+        firstname: action.firstname,
+        lastname: action.lastname,
       };
       break;
     case 'FCM_TOKEN':
