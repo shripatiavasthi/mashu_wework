@@ -50,7 +50,6 @@ const styles = StyleSheet.create({
   container: {
     padding: 16,
     borderRadius: 5,
-    height: 90,
   },
   header: {
     flexDirection: 'row',
@@ -73,6 +72,7 @@ const styles = StyleSheet.create({
   description: {
     marginTop: 5,
     fontSize: 14,
+    height: 20,
     lineHeight: 19,
     color: '#666666',
     fontFamily: 'lato',

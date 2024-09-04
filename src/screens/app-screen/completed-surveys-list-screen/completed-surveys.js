@@ -50,7 +50,9 @@ const CompletedSurveys = () => {
           key={index}
           title={survey.survey_name}
           submittedOn={moment(survey.modified_at).format('MMM DD, YYYY')}
-          questionsAttempted={`${survey.answer}/${survey.questions} Questions attempted`}
+          questionsAttempted={`${survey.answer}/${survey.questions} ${
+            survey.questions > 1 ? 'Questions' : 'Question'
+          } attempted`}
         />
       ))}
     </ScrollView>

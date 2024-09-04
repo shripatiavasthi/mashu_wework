@@ -63,8 +63,10 @@ const SurveyCard = ({survey, onStart, onResume}) => {
                     <Text
                       style={
                         styles.progressTextBold
-                      }>{`${survey.answer}/${survey.questions}`}</Text>{' '}
-                    Questions Completed
+                      }>{`${survey.answer}/${survey.questions}`}</Text>
+                    {`${
+                      survey.questions > 1 ? 'Questions' : 'Question'
+                    } Completed`}
                   </Text>
                 </View>
               ) : (

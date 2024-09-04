@@ -1,4 +1,4 @@
-import React, {Component, useState, useContext, useEffect} from 'react';
+import React, {useState, useContext, useEffect} from 'react';
 import {
   View,
   SafeAreaView,
@@ -9,8 +9,7 @@ import {
   KeyboardAvoidingView,
   Platform,
 } from 'react-native';
-import {Svg, Image as ImageSvg, SvgUri} from 'react-native-svg';
-import {TextInput, Button, IconButton, HelperText} from 'react-native-paper';
+import {TextInput, IconButton, HelperText} from 'react-native-paper';
 import {Formik} from 'formik';
 
 // splash screen
@@ -24,17 +23,13 @@ import THEMES from '../../../assets/styles/themes';
 import {STYLE} from './style';
 
 // images
-import {
-  GLOBAL_IMAGES,
-  GLOBAL_ILLUSTRATION,
-} from '../../../assets/images/global-images';
-import SurveySvg from '../../../assets/images/imports/illustration/survey.svg';
+import {GLOBAL_IMAGES} from '../../../assets/images/global-images';
 import ProfileSvg from '../../../assets/images/imports/icons/profile.svg';
 import LockSvg from '../../../assets/images/imports/icons/lock.svg';
 import UnLockSvg from '../../../assets/images/imports/icons/unlock.svg';
 
 // components
-import {Btn, RadioList, Loader} from '../../../components/index';
+import {Btn} from '../../../components/index';
 
 // navigation
 import NavigationService from '../../../navigation/navigation-service';
@@ -82,7 +77,7 @@ const LoginScreen = () => {
         const response = await USER_API.LOGIN(data);
         if (response) {
           let _data = response.data;
-          console.log('API response datac:', _data.first_name);
+          console.log('API response data:', _data);
 
           if (_data.status === 'success') {
             console.log('Account has been found!');
