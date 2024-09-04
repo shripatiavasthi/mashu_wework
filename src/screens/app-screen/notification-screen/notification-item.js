@@ -1,7 +1,9 @@
-// NotificationItem.js
 import React from 'react';
-import {View, Text, StyleSheet} from 'react-native';
+import {View, Text, StyleSheet, Dimensions} from 'react-native';
 import {TouchableOpacity} from 'react-native-gesture-handler';
+import RenderHTML from 'react-native-render-html';
+
+const {width} = Dimensions.get('window');
 
 const NotificationItem = ({title, description, time, isRead, onPress}) => {
   return (
@@ -14,9 +16,23 @@ const NotificationItem = ({title, description, time, isRead, onPress}) => {
         </Text>
         <Text style={styles.time}>{time}</Text>
       </View>
-      <Text style={styles.description} numberOfLines={2} ellipsizeMode="tail">
-        {description}
-      </Text>
+      <View style={styles.description}>
+        <RenderHTML
+          contentWidth={width}
+          source={{html: description}}
+          defaultTextProps={{numberOfLines: 1}}
+          tagsStyles={{
+            p: {
+              margin: 0,
+              padding: 0,
+              fontSize: 14,
+              lineHeight: 22,
+              color: '#666666',
+              fontFamily: 'lato',
+            },
+          }}
+        />
+      </View>
     </TouchableOpacity>
   );
 };
@@ -50,6 +66,9 @@ const styles = StyleSheet.create({
     lineHeight: 19,
     color: '#666666',
     fontFamily: 'lato',
+    overflow: 'hidden',
+    textOverflow: 'ellipsis',
+    whiteSpace: 'nowrap', // Ensure content doesn’t wrap
   },
   unread: {
     backgroundColor: '#EDF4FE',

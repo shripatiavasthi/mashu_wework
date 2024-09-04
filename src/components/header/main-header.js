@@ -1,4 +1,4 @@
-import React, {useContext, useState} from 'react';
+import React, {useContext, useEffect, useState} from 'react';
 import {View, Image, StatusBar, SafeAreaView} from 'react-native';
 import {IconButton, Text, Caption} from 'react-native-paper';
 import {useNavigation, useIsFocused} from '@react-navigation/native';
@@ -41,6 +41,15 @@ const MainHeader = React.memo(() => {
     }
   };
 
+  // useEffect(() => {
+  //   if (headerConfig.inSurvey) {
+  //     const previousRouteName =
+  //       navigation.getState().routes[navigation.getState().index - 1]?.name;
+  //     if (previousRouteName === 'home-screen') {
+  //       setHomeModal(true);
+  //     }
+  //   }
+  // }, [headerConfig.inSurvey, navigation]);
   const handleHomeRedirect = () => {
     if (headerConfig.inSurvey) {
       setHomeModal(true);

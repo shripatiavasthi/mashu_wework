@@ -173,10 +173,13 @@
 // NotificationDetail.js
 import {useFocusEffect} from '@react-navigation/native';
 import React from 'react';
-import {View, Text, StyleSheet} from 'react-native';
+import {View, Text, StyleSheet, Dimensions} from 'react-native';
 import {useHeader} from '../../../components/header/header-context';
+import moment from 'moment/moment';
+import RenderHTML from 'react-native-render-html';
 
 const NotificationDetail = ({route}) => {
+  const {width} = Dimensions.get('window');
   const {item} = route.params;
   const {setHeaderConfig} = useHeader();
 
@@ -192,9 +195,24 @@ const NotificationDetail = ({route}) => {
     <View style={styles.container}>
       <Text style={styles.title}>{item.title}</Text>
       <Text style={styles.date}>
-        {item.date} {item.time}
+        {moment
+          .tz(item.createdAt, 'US/Mountain')
+          .format('MMM D, YYYY  hh:mm A')}
       </Text>
-      <Text style={styles.description}>{item.description}</Text>
+      <RenderHTML
+        contentWidth={width}
+        source={{html: item.description}}
+        tagsStyles={{
+          p: {
+            margin: 0,
+            padding: 0,
+            fontSize: 14,
+            lineHeight: 22,
+            color: '#666666',
+            fontFamily: 'lato',
+          },
+        }}
+      />
     </View>
   );
 };
@@ -214,7 +232,7 @@ const styles = StyleSheet.create({
     color: '#414241',
     fontFamily: 'lato',
     fontSize: 13,
-    paddingVertical:20
+    paddingVertical: 20,
   },
   description: {
     fontSize: 16,

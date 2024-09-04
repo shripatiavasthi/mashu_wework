@@ -73,7 +73,6 @@ const NotificationListScreen = () => {
   const navigation = useNavigation();
 
   const fetchNotifications = async () => {
-    // setIsLoading(true);
     try {
       const res = await NOTIFICATION_API.NOTIFICATIONS(
         loginState.username,
@@ -81,7 +80,7 @@ const NotificationListScreen = () => {
       );
 
       let data = res.data;
-      console.log('dat', data);
+      console.log('notification data', data);
       if (data.status === 'success') {
         console.log(data?.list);
         setNotificationList(data?.list.reverse());
@@ -98,37 +97,28 @@ const NotificationListScreen = () => {
     fetchNotifications();
   }, [loginState.notificationUpdate]);
 
-  const notifications = [
-    {
-      id: '1',
-      title: 'Attention! Survey Test 1 is Expiring journey',
-      description:
-        'This is a friendly reminder that your Survey Test 1 is set to expire in just 2 days. Please take a moment to complete the survey before it expires.',
-      time: '12:14 PM',
-      date: 'Aug 21, 2024',
-      isRead: false,
-    },
-    {
-      id: '2',
-      title: 'Complete Your Survey Test 2!',
-      description:
-        'Your Survey Test 2 is currently in a resume state, and we encourage you to complete it to share your valuable insights.',
-      time: 'Aug 18',
-      date: '',
-      isRead: true,
-    },
-  ];
+  const renderItem = ({item}) => {
+    const now = moment.tz(Date.now(), 'US/Mountain');
+    const createdMoment = moment.tz(item.createdAt, 'US/Mountain');
+    const diffInHours = now.diff(createdMoment, 'hours');
+    let formattedTime;
 
-  const renderItem = ({item}) => (
-    <NotificationItem
-      title={item.title}
-      description={item.description}
-      time={item.time}
-      date={item.date}
-      isRead={item.isRead}
-      onPress={() => navigation.navigate('notify-details-screen', {item})}
-    />
-  );
+    if (diffInHours < 24) {
+      formattedTime = createdMoment.format('hh:mm A');
+    } else {
+      formattedTime = createdMoment.format('MMM DD');
+    }
+
+    return (
+      <NotificationItem
+        title={item.title}
+        description={item.description}
+        time={formattedTime}
+        isRead={item.isRead}
+        onPress={() => navigation.navigate('notify-details-screen', {item})}
+      />
+    );
+  };
 
   return (
     <SafeAreaView style={[GLOBAL_STYLE.safeAreaView, GLOBAL_STYLE.bgColor]}>
@@ -143,7 +133,7 @@ const NotificationListScreen = () => {
         <Loader />
       ) : (
         <View style={{flex: 1}}>
-          {notifications.length > 0 ? (
+          {notificationList.length > 0 ? (
             // <ScrollView
             //   style={[GLOBAL_STYLE.safeAreaView]}
             //   contentInsetAdjustmentBehavior="automatic"
@@ -209,9 +199,9 @@ const NotificationListScreen = () => {
             // </ScrollView>
 
             <FlatList
-              data={notifications}
+              data={notificationList}
               renderItem={renderItem}
-              keyExtractor={item => item.id}
+              keyExtractor={item => item._id}
               style={{flex: 1}}
               refreshControl={
                 <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
