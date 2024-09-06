@@ -7,7 +7,7 @@ import moment from 'moment';
 
 const SurveyCard = ({survey, onStart, onResume}) => {
   const progress = survey.answer / survey.questions;
-  console.log('survey', survey);
+  // console.log('survey', survey);
   const startDate = moment(survey.start_date).format('MMM DD, YYYY');
   const endDate = moment(survey.end_date).format('MMM DD, YYYY');
 

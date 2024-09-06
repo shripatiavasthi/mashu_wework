@@ -126,7 +126,7 @@ const SurveyQuizScreen = props => {
     if (res != null) {
       let data = res.data;
 
-      console.log('question list', res.data);
+      // console.log('question list', res.data);
 
       let tempList = data?.list?.map(item => {
         if (item.question_type === 'checkbox') {

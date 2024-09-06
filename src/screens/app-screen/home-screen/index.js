@@ -95,22 +95,6 @@ const HomeScreen = () => {
     }, [setHeaderConfig]),
   );
 
-  useFocusEffect(
-    React.useCallback(() => {
-      const fetchData = async () => {
-        try {
-          await fetchSurvey(loginState.authToken);
-        } catch (error) {
-          console.error('Error fetching survey:', error);
-        }
-      };
-
-      fetchData();
-
-      return () => {};
-    }, [loginState.authToken]),
-  );
-
   const [refreshing, setRefreshing] = useState(false);
 
   // Fetch last submitted survey
@@ -186,27 +170,27 @@ const HomeScreen = () => {
           dispatch({type: 'SURVEY_STATUS', inProgress: true});
           storeData('@surveyStatus', true);
 
-          let surveyId = data?.list[0].survey_id;
-          console.log('SURVEY_ID', surveyId);
+          // let surveyId = data?.list[0].survey_id;
+          // console.log('SURVEY_ID', surveyId);
 
-          // Store surveyId in local-storage & dispatch currentSurveyId
-          storeData('@currentSurveyId', surveyId);
-          dispatch({type: 'CURRENT_SURVEY_ID', currentSurveyId: surveyId});
+          // // Store surveyId in local-storage & dispatch currentSurveyId
+          // storeData('@currentSurveyId', surveyId);
+          // dispatch({type: 'CURRENT_SURVEY_ID', currentSurveyId: surveyId});
 
-          let ansId = data?.list[0]._id;
-          dispatch({type: 'ANSWER_ID', answerId: ansId});
-          storeData('@answerId', ansId);
-          const response = await SURVEY_QUESTION_API.SURVEY_QUESTION(
-            surveyId,
-            loginState.authToken,
-          );
-          const _data = response.data;
+          // let ansId = data?.list[0]._id;
+          // dispatch({type: 'ANSWER_ID', answerId: ansId});
+          // storeData('@answerId', ansId);
+          // const response = await SURVEY_QUESTION_API.SURVEY_QUESTION(
+          //   surveyId,
+          //   loginState.authToken,
+          // );
+          // const _data = response.data;
 
-          console.log('SURVEY_QUESTION_API.SURVEY_QUESTION', _data);
+          // console.log('SURVEY_QUESTION_API.SURVEY_QUESTION', _data);
 
-          if (_data.status === 'success') {
-            dispatch({type: 'SURVEY_LENGTH', surveyLength: _data.list.length});
-          }
+          // if (_data.status === 'success') {
+          //   dispatch({type: 'SURVEY_LENGTH', surveyLength: _data.list.length});
+          // }
         } else {
           console.log('No pending survey found 👍');
         }
@@ -227,15 +211,11 @@ const HomeScreen = () => {
 
       if (_data != null) {
         console.log('fetchSurvey Inside #2', _data.list[0]);
-        setSurveyList(_data.list); // Store the survey list in state
+        setSurveyList(_data.list);
         console.log('api', token);
-        storeData('@currentSurveyId', _data?.list[0]?._id);
-        dispatch({
-          type: 'CURRENT_SURVEY_ID',
-          currentSurveyId: _data?.list[0]?._id,
-        });
       }
       setFetching(false);
+      setIsLoading(false)
     } catch (error) {
       setFetching(false);
       console.log(error);
@@ -251,143 +231,6 @@ const HomeScreen = () => {
     fetchSurvey(loginState.authToken);
     fetchDate();
   }, [loginState.fetchLastSubmitted]);
-
-  useEffect(() => {
-    // storeData('@surveyJSON', SURVEY_QUIZ).then(res => console.log('DATA SET'));
-    getData('@currentSurveyId')
-      .then(res => {
-        if (res == null) {
-          res = '';
-        }
-
-        console.log('CURRENT SURVEY ID FROM LOCAL-STORAGE', res);
-        dispatch({type: 'CURRENT_SURVEY_ID', currentSurveyId: res});
-      })
-      .catch(err => console.log('Error: ', err));
-    getData('@answerId')
-      .then(res => {
-        if (res == null) {
-          res = null;
-        }
-
-        console.log('CURRENT ANSWER ID FROM LOCAL-STORAGE', res);
-        dispatch({type: 'ANSWER_ID', answerId: res});
-      })
-      .catch(err => console.log('Error: ', err));
-
-    getData('@surveyStatus')
-      .then(res => {
-        if (res == null) {
-          res = false;
-        }
-        dispatch({type: 'SURVEY_STATUS', inProgress: res});
-      })
-      .catch(err => console.log('Error: ', err));
-
-    getData('@quizCount')
-      .then(res => {
-        if (res == null) {
-          res = 0;
-        }
-
-        console.log('====================================');
-        console.log('@quizCount currentQuiz:', res);
-        console.log('====================================');
-        dispatch({type: 'CURRENT_QUIZ', currentQuiz: res + 1});
-      })
-      .catch(err => console.log('Error: ', err));
-
-    getData('@quizCount')
-      .then(res => {
-        if (res == null) {
-          res = 0;
-        }
-
-        console.log('====================================');
-        console.log('@quizCount quizCount:', res);
-        console.log('====================================');
-        dispatch({type: 'QUIZ_COUNT', quizCount: res + 1}); //! quizCount
-      })
-      .catch(err => console.log('Error: ', err));
-
-    getData('@surveyCompleteStatus')
-      .then(res => {
-        if (res == null) {
-          res = false;
-        }
-        dispatch({type: 'SURVEY_COMPLETE_STATUS', isCompleted: res});
-      })
-      .catch(err => console.log('Error: ', err));
-
-    getData('@lastSubmittedSurveyDate')
-      .then(res => {
-        if (res == null) {
-          res = null;
-        }
-        dispatch({type: 'LAST_SUBMITTED_SURVEY', lastSubmittedSurvey: res});
-      })
-      .catch(err => console.log('Error: ', err));
-
-    getData('@surveyLength')
-      .then(res => {
-        console.log('SURVEY LENGTH: ', res, loginState.currentQuiz);
-        if (res == null) {
-          res = 20;
-        }
-        dispatch({type: 'SURVEY_LENGTH', surveyLength: res});
-      })
-      .catch(err => console.log('Error: ', err));
-
-    getData('@cacheDataId')
-      .then(res => {
-        if (res == null) {
-          res = null;
-        }
-        dispatch({type: 'CACHE_DATA_ID', cacheDataId: res});
-      })
-      .catch(err => console.log('Error: ', err));
-
-    getData('@cacheSurveyListDate')
-      .then(res => {
-        if (res == null) {
-          res = null;
-        }
-        dispatch({type: 'CACHE_DATA_DATE', cacheSListDate: res});
-      })
-      .catch(err => console.log('Error: ', err));
-
-    getData('@badgeStatus')
-      .then(res => {
-        if (res == null) {
-          res = false;
-        }
-        dispatch({type: 'UPDATE_BADGE_STATUS', badgeStatus: res});
-      })
-      .catch(err => console.log('Error: ', err));
-
-    getData('@resumeSurveyDate')
-      .then(res => {
-        if (res == null) {
-          res = null;
-        }
-        dispatch({type: 'RESUME_SURVEY_DATE', resumeSurveyDate: res});
-      })
-      .catch(err => console.log('Error: ', err));
-
-    getData('@currentSurveyJSON')
-      .then(res => {
-        if (res == null) {
-          console.log(
-            'NO SURVEY JSON FOUND FROM LOCAL STORAGE...NOW RUNNING FUNCTION TO FETCH PENDING SURVEYS FROM CACHE DB',
-          );
-          fetchPendingSurveys();
-        } else {
-          console.log('SURVEY QUIZ LIST FOUND FROM LOCAL-STORAGE');
-        }
-      })
-      .catch(err => console.log('Error:', err));
-    setIsLoading(false);
-  }, []);
 
   useEffect(() => {}, []);
   const FBnotify = () => {
@@ -419,8 +262,10 @@ const HomeScreen = () => {
 
   useEffect(() => {
     console.log('Changing Date');
+    fetchSurvey(loginState.authToken);
     setDate(loginState.resumeSurveyDate);
-  }, [loginState.resumeSurveyDate]);
+  }, [loginState.resumeSurveyDate, isFocused]);
+
   const onRefresh = React.useCallback(async () => {
     console.log('refresh start');
     setRefreshing(true);
@@ -432,8 +277,7 @@ const HomeScreen = () => {
     <SafeAreaView style={[GLOBAL_STYLE.safeAreaView, GLOBAL_STYLE.bgColor]}>
       {isLoading ? (
         <Loader />
-      ) : 
-      surveyList.length === 0 ||
+      ) : surveyList.length === 0 ||
         surveyList.every(survey => survey.is_completed) ? (
         !fetching && (
           <>
