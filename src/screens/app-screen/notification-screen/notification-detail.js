@@ -228,6 +228,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     padding: 18,
+    backgroundColor:"white"
   },
   title: {
     fontWeight: '700',

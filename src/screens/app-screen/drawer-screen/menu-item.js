@@ -21,6 +21,7 @@ const styles = StyleSheet.create({
   title: {
     fontFamily: 'lato',
     fontSize: 16,
+    paddingVertical:3
   },
 });
 

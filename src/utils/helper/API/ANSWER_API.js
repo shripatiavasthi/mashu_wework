@@ -22,17 +22,27 @@ console.log(
 );
 
 // * User Login.
-const postAnswerAPI = (data, authToken) =>
-  axios({
-    method: 'post',
-    url: `${URL['BASE_URL_' + ENVIRONMENT]}/ans/create`,
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${authToken}`,
-    },
-    validateStatus: false,
-    data: JSON.stringify(data),
-  });
+const postAnswerAPI = async (data, authToken) => {
+  console.log('Posting answer:', data, authToken);
+
+  try {
+    const response = await axios({
+      method: 'post',
+      url: `${URL['BASE_URL_' + ENVIRONMENT]}/answer/create`,
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${authToken}`,
+      },
+      validateStatus: false,
+      data: JSON.stringify(data),
+    });
+    console.log('post ans response', response.data);
+    return response.data;
+  } catch (error) {
+    console.error('Request failed:', error);
+    throw new Error(`Request failed: ${error.message || 'Unknown error'}`);
+  }
+};
 
 // ansId=6315cdf05b37aca68a568525&ansCode=ans_code_2
 

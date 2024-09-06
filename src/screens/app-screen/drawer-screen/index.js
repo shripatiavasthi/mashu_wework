@@ -51,7 +51,7 @@ const DrawerScreen = () => {
     setDeleteModel(true);
   };
 
-  const handledelete = () => console.log("delete pressed");
+  const handledelete = () => console.log('delete pressed');
 
   const handleLogout = () => {
     setLogoutModal(false);
@@ -95,14 +95,10 @@ const DrawerScreen = () => {
     clearAll();
   };
 
-
-  console.log(loginState)
+  console.log(loginState);
   return (
     <View style={styles.container}>
-      <ProfileHeader
-        name={loginState.username}
-        email={loginState.email}
-      />
+      <ProfileHeader name={loginState.username} email={loginState.email} />
 
       <MenuItem
         Lefticon={<EyeLensIcon width={24} height={24} />}

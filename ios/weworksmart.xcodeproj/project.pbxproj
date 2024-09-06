@@ -17,6 +17,7 @@
 		9E393E4628D9DE3600E4AC63 /* libRangeSlider in Frameworks */ = {isa = PBXBuildFile; fileRef = 238C23E6B06F46FB86C06907 /* libRangeSlider */; };
 		D9C4594E8E6472A684304510 /* Pods_weworksmart.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 100FA3AD1F894188A8447F76 /* Pods_weworksmart.framework */; };
 		FA9DB0ECA3CF35067FEABD65 /* Pods_weworksmart_weworksmartTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C14C01E56325D463E4420458 /* Pods_weworksmart_weworksmartTests.framework */; };
+		5341175ABFF542779C41C81A /* lato.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 42EF74E6CC9749388F33E5C7 /* lato.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -54,6 +55,7 @@
 		B035375E8AA2433CAB575C98 /* Poppins-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Regular.ttf"; path = "../src/assets/fonts/Poppins-Regular.ttf"; sourceTree = "<group>"; };
 		C14C01E56325D463E4420458 /* Pods_weworksmart_weworksmartTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_weworksmart_weworksmartTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
+		42EF74E6CC9749388F33E5C7 /* lato.ttf */ = {isa = PBXFileReference; name = "lato.ttf"; path = "../src/assets/fonts/lato.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -159,6 +161,7 @@
 			isa = PBXGroup;
 			children = (
 				B035375E8AA2433CAB575C98 /* Poppins-Regular.ttf */,
+				42EF74E6CC9749388F33E5C7 /* lato.ttf */,
 			);
 			name = Resources;
 			sourceTree = "<group>";
@@ -279,6 +282,7 @@
 				92CCD95928EC4CC70094181C /* GoogleService-Info.plist in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				6E9C8671DD034744B70FEF4C /* Poppins-Regular.ttf in Resources */,
+				5341175ABFF542779C41C81A /* lato.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

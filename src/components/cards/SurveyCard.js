@@ -17,18 +17,17 @@ const SurveyCard = ({survey, onStart, onResume}) => {
   const isExpired = daysLeft <= 2;
 
   const handlePress = () => {
-    if (survey.answer === 0) {
-      onStart();
-    } else {
+    if (survey.answer > 0) {
       onResume();
+    } else {
+      onStart();
     }
   };
 
   console.log('');
 
   return (
-    !survey.is_completed &&
-    survey.questions !== survey.answer && (
+    (survey.status === 'pending' || survey.status === 'in-progress') && (
       <View style={styles.container}>
         <View style={styles.card}>
           <View style={styles.cardContent}>
@@ -52,7 +51,7 @@ const SurveyCard = ({survey, onStart, onResume}) => {
                 </View>
               </View>
 
-              {!survey.answer === 0 ? (
+              {survey.answer > 0 ? (
                 <View>
                   <ProgressBar
                     progress={progress}
@@ -63,7 +62,7 @@ const SurveyCard = ({survey, onStart, onResume}) => {
                     <Text
                       style={
                         styles.progressTextBold
-                      }>{`${survey.answer}/${survey.questions}`}</Text>
+                      }>{`${survey.answer}/${survey.questions} `}</Text>
                     {`${
                       survey.questions > 1 ? 'Questions' : 'Question'
                     } Completed`}
@@ -71,17 +70,16 @@ const SurveyCard = ({survey, onStart, onResume}) => {
                 </View>
               ) : (
                 <View style={styles.notStartedContainer}>
-                  <Text
-                    style={
-                      styles.notStartedText
-                    }>{`${survey.questions} Questions`}</Text>
+                  <Text style={styles.notStartedText}>{`${survey.questions} ${
+                    survey.questions > 1 ? 'Questions' : 'Question'
+                  }`}</Text>
                 </View>
               )}
             </View>
           </View>
 
           <TouchableOpacity style={styles.button} onPress={handlePress}>
-            {!survey.answer === 0 ? (
+            {survey.answer > 0 ? (
               <ResumeIcon width={60} height={60} />
             ) : (
               <StartIcon width={60} height={60} />

@@ -100,6 +100,8 @@ const SurveyQuizScreen = props => {
 
   const {setHeaderConfig} = useHeader();
 
+  const totalQuizCount = props.route.params.totalQuizCount;
+
   useFocusEffect(
     React.useCallback(() => {
       setHeaderConfig(prevConfig => ({
@@ -122,9 +124,9 @@ const SurveyQuizScreen = props => {
     );
 
     if (res != null) {
-      // console.log(res.data);
-
       let data = res.data;
+
+      console.log('question list', res.data);
 
       let tempList = data?.list?.map(item => {
         if (item.question_type === 'checkbox') {
@@ -148,28 +150,17 @@ const SurveyQuizScreen = props => {
     if (props.route.params.id) {
       console.log('NEW SURVEY');
       let surveyId = props.route.params.id;
+      dispatch({type: 'CURRENT_SURVEY_ID', currentSurveyId: surveyId});
       fetchQuestions(surveyId);
     } else {
       let surveyId = props.route.params.surveyId;
+      dispatch({type: 'CURRENT_SURVEY_ID', currentSurveyId: surveyId});
       let quiz = props.route.params.currentQuiz;
       console.log('RESUME SURVEY', quiz, surveyId);
-      getData('@currentSurveyJSON')
-        .then(res => {
-          if (res != null) {
-            console.log(
-              'SURVEY QUIZ LIST FOUND FROM LOCAL-STORAGE.. LOADING...',
-            );
-            setSurveyQuizList(res);
-            setCurrentQuiz(quiz);
-            setLoading(false);
-          } else {
-            console.log(
-              'SURVEY QUIZ LIST NOT FOUND FROM LOCAL-STORAGE..FETCHING DATA FROM CACHE-DATA',
-            );
-            fetchCachedData();
-          }
-        })
-        .catch(err => console.log('Error:', err));
+      fetchQuestions(surveyId);
+      if (quiz >= totalQuizCount)
+        setCurrentQuiz(Math.min(totalQuizCount - 1, quiz - 1));
+      else setCurrentQuiz(quiz);
 
       const fetchCachedData = async () => {
         let data = {
@@ -210,7 +201,7 @@ const SurveyQuizScreen = props => {
   }, []);
 
   useEffect(() => {
-    if (surveyQuizList.length - 1 == currentQuiz) {
+    if (totalQuizCount - 1 === currentQuiz) {
       console.log('====================================');
       console.log('      setButtonLabel Finish');
       console.log('====================================');
@@ -227,7 +218,7 @@ const SurveyQuizScreen = props => {
         dataId: loginState.cacheDataId,
         list: surveyQuizList,
         date: Date.now(),
-        currentQuiz: loginState.quizCount, //! quizCount
+        currentQuiz: loginState.quizCount,
       };
       console.log(data);
       const res = await CACHE_DATA_API.UPDATE_DATA(data, loginState.authToken);
@@ -239,7 +230,7 @@ const SurveyQuizScreen = props => {
         surveyId: loginState.currentSurveyId,
         username: loginState.username,
         date: Date.now(),
-        currentQuiz: loginState.quizCount, //! quizCount
+        currentQuiz: loginState.quizCount,
       };
       const res = await CACHE_DATA_API.POST_DATA(data, loginState.authToken);
 
@@ -265,6 +256,8 @@ const SurveyQuizScreen = props => {
       }
     }
   };
+
+  console.log('survey length', surveyQuizList.length);
 
   // previous quiz action
   const previousQuiz = () => {
@@ -299,9 +292,9 @@ const SurveyQuizScreen = props => {
       if (tempArr.length == 0) {
         setQuizModal(false);
         await postAnswerDB();
-        setCurrentQuiz(currentQuiz + 1);
+        setCurrentQuiz(Math.min(totalQuizCount, currentQuiz + 1));
         currentQuiz >= loginState.quizCount &&
-          dispatch({type: 'QUIZ_COUNT', quizCount: currentQuiz + 1}); //! quizCount
+          dispatch({type: 'QUIZ_COUNT', quizCount: currentQuiz + 1});
       } else setQuizModal(true);
     }
     if (surveyQuizList.length - 1 == currentQuiz) {
@@ -378,178 +371,186 @@ const SurveyQuizScreen = props => {
       if (surveyQuizList.length - 1 === currentQuiz) {
         is_completed = true;
       }
-      if (loginState.answerId != null) {
-        // if answerId is not null, then update answer
-        console.log('ANSWER ID FOUND ~ 🚀 Line 201');
+      // if (false) {
+      //   // loginState.answerId != null
+      //   // if answerId is not null, then update answer
+      //   console.log('ANSWER ID FOUND ~ 🚀 Line 201');
+      //   if (surveyQuizList[currentQuiz].question_type === 'checkbox') {
+      //     const filteredArr = surveyQuizList[currentQuiz]?.options
+      //       ?.filter(item => item.isSelected === true)
+      //       .map(item => item.option_text);
+
+      //     let dataString = filteredArr.toString();
+      //     console.log('DataArr Checkbox:', dataString);
+
+      //     const dataArr = [
+      //       {
+      //         ans: dataString,
+      //         ansCode: surveyQuizList[currentQuiz].ans_code,
+      //       },
+      //     ];
+
+      //     console.log('updating....');
+
+      //     const res = await ANSWER_API.UPDATE_ANSWER(
+      //       props.route.params.id,
+      //       surveyQuizList[currentQuiz]?._id,
+      //       is_completed,
+      //       dataArr,
+      //       loginState.authToken,
+      //     );
+
+      //     let _data = res.data;
+      //     console.log(_data);
+      //     setServerResponse(false);
+      //   } else if (
+      //     surveyQuizList[currentQuiz].question_type === 'slider_group'
+      //   ) {
+      //     const filteredArr = surveyQuizList[currentQuiz]?.options?.map(
+      //       item => item.answer,
+      //     );
+
+      //     let dataArr = filteredArr.map((item, index) => {
+      //       return {
+      //         // ...item,
+      //         ans: item,
+      //         ansCode: surveyQuizList[currentQuiz]?.options[index].ans_code,
+      //       };
+      //     });
+      //     console.log('DataArr', dataArr);
+      //     const res = await ANSWER_API.UPDATE_ANSWER(
+      //       props.route.params.id,
+      //       surveyQuizList[currentQuiz]?._id,
+      //       is_completed,
+      //       dataArr,
+      //       loginState.authToken,
+      //     );
+
+      //     let _data = res.data;
+      //     console.log(_data);
+      //     setServerResponse(false);
+      //   } else {
+      //     console.log('IS_COMPLETE _STATUS:', is_completed);
+
+      //     let data = [
+      //       {
+      //         ans:
+      //           surveyQuizList[currentQuiz].question_type === 'calendar'
+      //             ? moment(surveyQuizList[currentQuiz].answer).format(
+      //                 'MM-DD-YYYY',
+      //               )
+      //             : surveyQuizList[currentQuiz].answer,
+      //         ansCode: surveyQuizList[currentQuiz].ans_code,
+      //       },
+      //     ];
+      //     const res = await ANSWER_API.UPDATE_ANSWER(
+      //       props.route.params.id,
+      //       surveyQuizList[currentQuiz]?._id,
+      //       is_completed,
+      //       data,
+      //       loginState.authToken,
+      //     );
+
+      //     let _data = res.data;
+      //     console.log(_data);
+      //     setServerResponse(false);
+      //   }
+      // } else {
+      // If answerId is null then post answer
+      console.log('NO ANSWER ID FOUND ~ 🚀 Line 262');
+
+      let username = loginState.username;
+      let surveyId = loginState.currentSurveyId;
+      let authToken = loginState.authToken;
+      let date = Date.now();
+
+      const res = await ANSWER_API.GET_ANSWER(
+        username,
+        surveyId,
+        date,
+        loginState.authToken,
+      );
+
+      console.log(
+        'NO ANS ID FOUND .. CHECKING DATABASE FOR ANY GIVEN SURVEY...',
+        res.data,
+        loginState.authToken,
+      );
+      let _data = res.data;
+      console.log('search db', _data);
+      if (_data.answerId == null) {
         if (surveyQuizList[currentQuiz].question_type === 'checkbox') {
-          const filteredArr = surveyQuizList[currentQuiz]?.options
-            ?.filter(item => item.isSelected === true)
+          const filteredArr = surveyQuizList[currentQuiz].options
+            .filter(item => item.isSelected === true)
             .map(item => item.option_text);
 
-          let dataString = filteredArr.toString();
-          console.log('DataArr Checkbox:', dataString);
+          console.log('FilteredArr', filteredArr);
+          const dataString = filteredArr.toString();
 
-          const dataArr = [
-            {
-              ans: dataString,
-              ansCode: surveyQuizList[currentQuiz].ans_code,
-            },
-          ];
+          console.log('DataString', dataString);
+          let data = {
+            username: loginState.username,
+            surveyId: loginState.currentSurveyId,
+            questionId: surveyQuizList[currentQuiz]._id,
+            is_completed: is_completed,
+            answer: dataString,
+          };
+          const response = await ANSWER_API.POST_ANSWER(data, authToken);
+          let _res = response.data;
 
-          console.log('updating....');
-
-          const res = await ANSWER_API.UPDATE_ANSWER(
-            props.route.params.id,
-            surveyQuizList[currentQuiz]?._id,
-            is_completed,
-            dataArr,
-            loginState.authToken,
-          );
-
-          let _data = res.data;
-          console.log(_data);
+          console.log('check box submit', _res);
+          dispatch({type: 'ANSWER_ID', answerId: _res.answer_id});
+          storeData('@answerId', _res.answer_id);
           setServerResponse(false);
         } else if (
           surveyQuizList[currentQuiz].question_type === 'slider_group'
         ) {
-          const filteredArr = surveyQuizList[currentQuiz]?.options?.map(
-            item => item.answer,
-          );
+          let arr = surveyQuizList[currentQuiz].options;
 
-          let dataArr = filteredArr.map((item, index) => {
-            return {
-              // ...item,
-              ans: item,
-              ansCode: surveyQuizList[currentQuiz]?.options[index].ans_code,
-            };
-          });
-          console.log('DataArr', dataArr);
-          const res = await ANSWER_API.UPDATE_ANSWER(
-            props.route.params.id,
-            surveyQuizList[currentQuiz]?._id,
-            is_completed,
-            dataArr,
-            loginState.authToken,
-          );
+          let ansId = '';
 
-          let _data = res.data;
-          console.log(_data);
-          setServerResponse(false);
-        } else {
-          console.log('IS_COMPLETE _STATUS:', is_completed);
-
-          let data = [
-            {
-              ans:
-                surveyQuizList[currentQuiz].question_type === 'calendar'
-                  ? moment(surveyQuizList[currentQuiz].answer).format(
-                      'MM-DD-YYYY',
-                    )
-                  : surveyQuizList[currentQuiz].answer,
-              ansCode: surveyQuizList[currentQuiz].ans_code,
-            },
-          ];
-          const res = await ANSWER_API.UPDATE_ANSWER(
-            props.route.params.id,
-            surveyQuizList[currentQuiz]?._id,
-            is_completed,
-            data,
-            loginState.authToken,
-          );
-
-          let _data = res.data;
-          console.log(_data);
-          setServerResponse(false);
-        }
-      } else {
-        // If answerId is null then post answer
-        console.log('NO ANSWER ID FOUND ~ 🚀 Line 262');
-
-        let username = loginState.username;
-        let surveyId = loginState.currentSurveyId;
-        let date = Date.now();
-
-        const res = await ANSWER_API.GET_ANSWER(
-          username,
-          surveyId,
-          date,
-          loginState.authToken,
-        );
-
-        console.log(
-          'NO ANS ID FOUND .. CHECKING DATABASE FOR ANY GIVEN SURVEY...',
-          res.data,
-          loginState.authToken,
-        );
-        let _data = res.data;
-        if (_data.answerId == null) {
-          if (surveyQuizList[currentQuiz].question_type === 'checkbox') {
-            const filteredArr = surveyQuizList[currentQuiz].options
-              .filter(item => item.isSelected === true)
-              .map(item => item.option_text);
-
-            console.log('FilteredArr', filteredArr);
-            const dataString = filteredArr.toString();
-
-            console.log('DataString', dataString);
+          for (let index = 0; index < arr.length; index++) {
             let data = {
-              surveyId: loginState.surveyId,
               username: loginState.username,
-              ans_code: surveyQuizList[currentQuiz].ans_code,
-              ans: dataString,
-            };
-            const response = await ANSWER_API.POST_ANSWER(data, authToken);
-            let _res = response.data;
-            dispatch({type: 'ANSWER_ID', answerId: _res.answer_id});
-            storeData('@answerId', _res.answer_id);
-            setServerResponse(false);
-          } else if (
-            surveyQuizList[currentQuiz].question_type === 'slider_group'
-          ) {
-            let arr = surveyQuizList[currentQuiz].options;
-
-            let ansId = '';
-
-            for (let index = 0; index < arr.length; index++) {
-              let data = {
-                surveyId: loginState.surveyId,
-                username: loginState.username,
-                ans_code: surveyQuizList[currentQuiz].options[index].ans_code,
-                ans: surveyQuizList[currentQuiz].options[index].answer,
-              };
-              const response = await ANSWER_API.POST_ANSWER(
-                data,
-                loginState.authToken,
-              );
-              let _data = response.data;
-              ansId = _data.answer_id;
-            }
-            dispatch({type: 'ANSWER_ID', answerId: ansId});
-            storeData('@answerId', ansId);
-            setServerResponse(false);
-          } else {
-            let data = {
               surveyId: loginState.currentSurveyId,
-              username: loginState.username,
-              ans_code: surveyQuizList[currentQuiz].ans_code,
-              ans:
-                surveyQuizList[currentQuiz].question_type === 'calendar'
-                  ? moment(surveyQuizList[currentQuiz].answer).format(
-                      'MM-DD-YYYY',
-                    )
-                  : surveyQuizList[currentQuiz].answer,
+              questionId: surveyQuizList[currentQuiz]._id,
+              is_completed: is_completed,
+              answer: surveyQuizList[currentQuiz].options[index].answer,
             };
             const response = await ANSWER_API.POST_ANSWER(
               data,
               loginState.authToken,
             );
-
-            console.log('Text, Calendar, tab : ', response.data);
             let _data = response.data;
-            dispatch({type: 'ANSWER_ID', answerId: _data.answer_id});
-            storeData('@answerId', _data.answer_id);
-            setServerResponse(false);
+            ansId = _data.answer_id;
+            console.log('check box slider', _data);
           }
+          dispatch({type: 'ANSWER_ID', answerId: ansId});
+          storeData('@answerId', ansId);
+          setServerResponse(false);
+        } else {
+          let data = {
+            username: loginState.username,
+            surveyId: loginState.currentSurveyId,
+            questionId: surveyQuizList[currentQuiz]._id,
+            is_completed: is_completed,
+            answer:
+              surveyQuizList[currentQuiz].question_type === 'calendar'
+                ? moment(surveyQuizList[currentQuiz].answer).format(
+                    'MM-DD-YYYY',
+                  )
+                : surveyQuizList[currentQuiz].answer,
+          };
+          const response = await ANSWER_API.POST_ANSWER(
+            data,
+            loginState.authToken,
+          );
+
+          console.log('Text, Calendar, tab : ', response.data);
+          let _data = response.data;
+          dispatch({type: 'ANSWER_ID', answerId: _data.answer_id});
+          storeData('@answerId', _data.answer_id);
+          setServerResponse(false);
         }
       }
     } catch (error) {
@@ -611,13 +612,13 @@ const SurveyQuizScreen = props => {
             {currentQuiz != 0 && (
               <View style={[STYLE.progressWrap]}>
                 <View style={[STYLE.progressTitleWrap]}>
-                  <Text style={[STYLE.progresstitle]}>{currentQuiz}</Text>
+                  <Text style={[STYLE.progresstitle]}>{currentQuiz + 1}</Text>
                   <Text style={[STYLE.progressSubTitle]}>
                     of {surveyQuizList.length}
                   </Text>
                 </View>
                 <ProgressBar
-                  progress={currentQuiz / surveyQuizList.length}
+                  progress={(currentQuiz + 1) / surveyQuizList.length}
                   color={COLORS.redColor}
                   style={[STYLE.progressBar]}
                 />
@@ -876,7 +877,7 @@ const SurveyQuizScreen = props => {
                     {surveyQuizList[currentQuiz]?.question_type == 'tab' && (
                       <React.Fragment>
                         <Tabs
-                          showLabel={false}
+                          showLabel={true}
                           data={surveyQuizList[currentQuiz]?.options}
                           onChange={(value, _dataArr) => {
                             let newQuizList = [...surveyQuizList];
@@ -1002,7 +1003,7 @@ const SurveyQuizScreen = props => {
           if (tempArr.length > 0) {
             storeSurveyList();
             await postAnswerDB();
-            setCurrentQuiz(currentQuiz + 1);
+            setCurrentQuiz(Math.min(currentQuiz + 1, totalQuizCount - 1));
             currentQuiz >= loginState.quizCount &&
               dispatch({type: 'QUIZ_COUNT', quizCount: currentQuiz + 1});
 
@@ -1032,7 +1033,7 @@ const SurveyQuizScreen = props => {
         }}
       />
       <SessionModal
-        isModalOpen={surveyModal}
+        isModalOpen={!quizModal && !serverResponse && surveyModal}
         isModalClose={val => {
           setSurveyModal(val);
         }}
