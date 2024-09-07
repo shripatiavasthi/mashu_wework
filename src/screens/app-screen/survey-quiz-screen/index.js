@@ -81,7 +81,7 @@ const SurveyQuizScreen = props => {
   const {dispatch} = useContext(AuthContext);
   const {loginState} = useContext(AuthContext);
 
-  const [currentQuiz, setCurrentQuiz] = useState(0);
+  const [currentQuiz, setCurrentQuiz] = useState(-1);
   const [surveyQuizList, setSurveyQuizList] = useState([]);
 
   const [checkboxAnswer, setCheckboxAnswer] = useState([]);
@@ -634,7 +634,7 @@ const SurveyQuizScreen = props => {
       ) : (
         <React.Fragment>
           <View style={[GLOBAL_STYLE.container]}>
-            {currentQuiz != 0 && (
+            {currentQuiz != -1 && (
               <View style={[STYLE.progressWrap]}>
                 <View style={[STYLE.progressTitleWrap]}>
                   <Text style={[STYLE.progresstitle]}>{currentQuiz + 1}</Text>

@@ -1,5 +1,12 @@
 import React, {useContext, useEffect, useState} from 'react';
-import {View, Image, StatusBar, SafeAreaView} from 'react-native';
+import {
+  View,
+  Image,
+  StatusBar,
+  SafeAreaView,
+  TouchableHighlight,
+  TouchableOpacity,
+} from 'react-native';
 import {IconButton, Text, Caption} from 'react-native-paper';
 import {useNavigation, useIsFocused} from '@react-navigation/native';
 import {STYLE} from './style';
@@ -148,7 +155,9 @@ const MainHeader = React.memo(() => {
       <View style={[STYLE.headerWrap]}>
         <View style={[STYLE.headerLogoWrap]}>
           {headerConfig.showLogo && (
-            <Image source={GLOBAL_IMAGES.logo} style={[STYLE.headerLogo]} />
+            <TouchableOpacity onPress={handleHomeRedirect}>
+              <Image source={GLOBAL_IMAGES.logo} style={[STYLE.headerLogo]} />
+            </TouchableOpacity>
           )}
           <View style={{flexDirection: 'row', alignItems: 'center'}}>
             {headerConfig.showBack && (

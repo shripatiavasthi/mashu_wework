@@ -215,7 +215,7 @@ const HomeScreen = () => {
         console.log('api', token);
       }
       setFetching(false);
-      setIsLoading(false)
+      setIsLoading(false);
     } catch (error) {
       setFetching(false);
       console.log(error);
@@ -236,8 +236,13 @@ const HomeScreen = () => {
   const FBnotify = () => {
     messaging().onNotificationOpenedApp(msg => {
       if (msg) {
+        console.log('nififi', msg);
         navigation.navigate('notify-details-screen', {
-          data: msg,
+          item: {
+            title: msg.notification.title,
+            description: msg.notification.body,
+            createdAt: msg.sentTime,
+          },
           isRedirectFrom: 'notification-invoked',
         });
       }

@@ -187,6 +187,10 @@ const NotificationDetail = ({route}) => {
     React.useCallback(() => {
       setHeaderConfig(prevConfig => ({
         ...prevConfig,
+        showLogo: false,
+        showBack: true,
+        showNotifyAction: false,
+        showMenu: false,
         headerTitle: 'Notification Detail',
       }));
     }, [setHeaderConfig]),
@@ -194,9 +198,9 @@ const NotificationDetail = ({route}) => {
 
   const formattedDate = useMemo(() => {
     return moment
-      .tz(item.createdAt, 'US/Mountain')
+      .tz(item?.createdAt, 'US/Mountain')
       .format('MMM D, YYYY  hh:mm A');
-  }, [item.createdAt]);
+  }, [item?.createdAt]);
 
   const tagsStyles = useMemo(
     () => ({
@@ -213,11 +217,11 @@ const NotificationDetail = ({route}) => {
   );
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>{item.title}</Text>
+      <Text style={styles.title}>{item?.title}</Text>
       <Text style={styles.date}>{formattedDate}</Text>
       <RenderHTML
         contentWidth={width}
-        source={{html: item.description}}
+        source={{html: item?.description}}
         tagsStyles={tagsStyles}
       />
     </View>
@@ -228,7 +232,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     padding: 18,
-    backgroundColor:"white"
+    backgroundColor: 'white',
   },
   title: {
     fontWeight: '700',

@@ -58,6 +58,7 @@ import NoInternet from './src/components/no-internet';
 import {useNetInfo} from '@react-native-community/netinfo';
 import DataPrivacy from './src/components/data-privacy/data-privacy';
 import {HeaderProvider} from './src/components/header/header-context';
+import USER_API from './src/utils/helper/API/USER_API';
 
 const App = () => {
   const netInfo = useNetInfo();
@@ -114,7 +115,7 @@ const App = () => {
     const authStatus = await messaging().requestPermission();
 
     // For android devices running android 13 or API Version 33 & android 14 or above
-    if (Platform.OS === 'android' && Platform.Version >= 33)
+    if (Platform.OS === 'android')
       await request(PERMISSIONS.ANDROID.POST_NOTIFICATIONS);
 
     console.log('PERMISSIONS', PERMISSIONS.ANDROID);
