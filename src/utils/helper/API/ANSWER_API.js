@@ -101,12 +101,10 @@ const updateAnswerNewAPI = async (
   }
 };
 
-const getAnswerAPI = (username, surveyId, date, authToken) =>
+const getAnswerAPI = (surveyId, authToken) =>
   axios({
     method: 'get',
-    url: `${
-      URL['BASE_URL_' + ENVIRONMENT]
-    }/ans?username=${username}&surveyId=${surveyId}&date=${date}`,
+    url: `${URL['BASE_URL_' + ENVIRONMENT]}/answer/survey/${surveyId}`,
     headers: {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${authToken}`,

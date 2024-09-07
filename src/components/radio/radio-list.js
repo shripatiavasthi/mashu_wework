@@ -1,6 +1,5 @@
-import React, {useState} from 'react';
+import React, {useState, useEffect} from 'react';
 import {View} from 'react-native';
-
 import {List, Text} from 'react-native-paper';
 
 // styles
@@ -11,26 +10,32 @@ import {COLORS} from '../../assets/styles/imports/variables';
 import {Radio} from '../index';
 
 const RadioList = props => {
+  const [selectedValue, setSelectedValue] = useState(props.defaultValue);
+
+  useEffect(() => {
+    if (props.defaultValue) {
+      setSelectedValue(props.defaultValue);
+    }
+  }, [props.defaultValue, props.data]);
+
   // handle on change of check
   const handleChange = value => {
-    // let tempArr = dataArr.map(data => data.value == value);
+    setSelectedValue(value);
+
+    // Update the selection state of the radio items
     let _dataArr = [...props.data];
-    _dataArr.some(elems => {
-      if (elems.option_value === value) {
-        elems.isSelected = true;
-      } else {
-        elems.isSelected = false;
-      }
+    _dataArr.forEach(elems => {
+      elems.isSelected = elems.option_value === value;
     });
 
-    // console.log(_dataArr, "tempArr")
+    // Notify the parent component
     props.onChange(value, _dataArr);
-    // console.log(value, _dataArr, 'selected radio');
   };
 
   return (
     <View style={[RADIO_STYLE.listItemWrap]}>
       {props.data.map((item, index) => {
+        const isSelected = item.option_value === selectedValue;
         return (
           <List.Item
             key={index}
@@ -38,7 +43,7 @@ const RadioList = props => {
               <Text
                 style={[
                   RADIO_STYLE.listTitle,
-                  {...(item.isSelected && RADIO_STYLE.listTitleActive)},
+                  isSelected && RADIO_STYLE.listTitleActive,
                 ]}>
                 {item.option_text}
               </Text>
@@ -48,17 +53,14 @@ const RadioList = props => {
               <View style={[RADIO_STYLE.listLeftItem]}>
                 <Radio
                   color={COLORS.primaryColor}
-                  checked={item.isSelected}
+                  checked={isSelected}
                   onChange={() => {
                     handleChange(item.option_value);
                   }}
                 />
               </View>
             )}
-            style={[
-              RADIO_STYLE.list,
-              {...(item.isSelected && RADIO_STYLE.listActive)},
-            ]}
+            style={[RADIO_STYLE.list, isSelected && RADIO_STYLE.listActive]}
             onPress={() => {
               handleChange(item.option_value);
             }}
@@ -70,8 +72,10 @@ const RadioList = props => {
   );
 };
 
+// Add a defaultValue prop
 RadioList.defaultProps = {
   data: [],
+  defaultValue: null,
   onChange: () => {},
 };
 

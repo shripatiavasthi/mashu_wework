@@ -117,29 +117,60 @@ const SurveyQuizScreen = props => {
     }, [setHeaderConfig]),
   );
 
+  let tempList;
+
   const fetchQuestions = async surveyId => {
-    const res = await SURVEY_QUESTION_API.SURVEY_QUESTION(
-      surveyId,
-      loginState.authToken,
-    );
+    try {
+      const res = await SURVEY_QUESTION_API.SURVEY_QUESTION(
+        surveyId,
+        loginState.authToken,
+      );
+      if (res != null) {
+        let data = res.data;
+        tempList = data?.list?.map(item => ({
+          ...item,
+          answer: item.question_type === 'checkbox' ? [] : '',
+        }));
 
-    if (res != null) {
-      let data = res.data;
+        await fetchAnswers(surveyId);
+      }
+    } catch (error) {
+      console.error('Error fetching questions:', error);
+      setLoading(false);
+    }
+  };
 
-      // console.log('question list', res.data);
+  const fetchAnswers = async surveyId => {
+    try {
+      const res = await ANSWER_API.GET_ANSWER(surveyId, loginState.authToken);
+      if (res != null) {
+        let data = res.data;
 
-      let tempList = data?.list?.map(item => {
-        if (item.question_type === 'checkbox') {
-          return {...item, answer: []};
-        } else {
-          return {...item, answer: ''};
-        }
-      });
+        // Combine answers with questions in tempList
+        tempList = tempList.map(question => {
+          const answer = data?.answers.find(item => item._id === question._id);
 
-      console.log('tempList', tempList.length);
-      setSurveyQuizList(tempList);
-      dispatch({type: 'SURVEY_LENGTH', surveyLength: tempList.length});
-      storeData('@surveyLength', tempList.length);
+          if (answer) {
+            return {
+              ...question,
+              answer: answer.answer
+                ? answer.question_type === 'checkbox'
+                  ? answer.answer.split(',')
+                  : answer.answer
+                : '',
+            };
+          }
+          return question;
+        });
+
+        // Update state and UI
+        setSurveyQuizList(tempList);
+        dispatch({type: 'SURVEY_LENGTH', surveyLength: tempList.length});
+        storeData('@surveyLength', tempList.length);
+        setLoading(false);
+      }
+    } catch (error) {
+      console.error('Error fetching answers:', error);
       setLoading(false);
     }
   };
@@ -202,14 +233,13 @@ const SurveyQuizScreen = props => {
 
   useEffect(() => {
     if (totalQuizCount - 1 === currentQuiz) {
-      console.log('====================================');
-      console.log('      setButtonLabel Finish');
-      console.log('====================================');
       setButtonLabel('Finish');
     } else {
       setButtonLabel('Next');
     }
   }, [currentQuiz]);
+
+  console.log('current ques', surveyQuizList[currentQuiz]);
 
   const storeSurveyList = async () => {
     console.log('storeSurveyList', loginState.cacheDataId);
@@ -464,12 +494,7 @@ const SurveyQuizScreen = props => {
       let authToken = loginState.authToken;
       let date = Date.now();
 
-      const res = await ANSWER_API.GET_ANSWER(
-        username,
-        surveyId,
-        date,
-        loginState.authToken,
-      );
+      const res = await ANSWER_API.GET_ANSWER(surveyId, loginState.authToken);
 
       console.log(
         'NO ANS ID FOUND .. CHECKING DATABASE FOR ANY GIVEN SURVEY...',
@@ -669,9 +694,10 @@ const SurveyQuizScreen = props => {
                         initialDate={
                           surveyQuizList[currentQuiz].answer === ''
                             ? ''
-                            : moment(surveyQuizList[currentQuiz].answer).format(
-                                'YYYY-MM-DD',
-                              )
+                            : moment(
+                                surveyQuizList[currentQuiz].answer,
+                                'DD-MM-YYYY',
+                              ).format('YYYY-MM-DD')
                         }
                         selectedDate={(val, dateString) => {
                           console.log(
@@ -695,6 +721,7 @@ const SurveyQuizScreen = props => {
                       'slider_group' &&
                       surveyQuizList[currentQuiz]?.options.map(
                         (item, index) => {
+                          console.log('item: ' + item);
                           return (
                             <View style={[STYLE.rangeSliderWrap]} key={index}>
                               <View style={[STYLE.subTitleWrap]}>
@@ -705,9 +732,13 @@ const SurveyQuizScreen = props => {
                               <View style={[STYLE.sliderWrap]}>
                                 <RangeSlider
                                   isSelected={item?.isSelected}
-                                  value={item?.answer}
+                                  value={surveyQuizList[currentQuiz]?.answer}
                                   min={item?.min_value}
-                                  max={item?.max_value}
+                                  max={
+                                    item?.max_value === item?.min_value
+                                      ? item?.max_value + 1
+                                      : item?.max_value
+                                  }
                                   minLabel={item?.min_text}
                                   maxLabel={item?.max_text}
                                   onChange={(low, high) => {
@@ -835,7 +866,7 @@ const SurveyQuizScreen = props => {
                             setAnswer(value);
                           }}
                           // multiline={true}
-                          mode="outlined"
+                          mode="filled"
                           selectionColor={COLORS.primaryColor}
                           label={surveyQuizList[currentQuiz]?.placeholder}
                           keyboardType={
@@ -869,6 +900,7 @@ const SurveyQuizScreen = props => {
                             setCheckboxAnswer(current => [...current, value]);
                             console.log('_dataArr', _dataArr);
                           }}
+                          defaultSelected={surveyQuizList[currentQuiz]?.answer}
                         />
                       </React.Fragment>
                     )}
@@ -883,8 +915,9 @@ const SurveyQuizScreen = props => {
                             let newQuizList = [...surveyQuizList];
                             newQuizList[currentQuiz].answer = value;
                             setSurveyQuizList(newQuizList);
-                            // setAnswer(value);
+                            // setAnswer("Email");
                           }}
+                          defaultSelected={surveyQuizList[currentQuiz]?.answer}
                         />
                       </React.Fragment>
                     )}
@@ -899,8 +932,8 @@ const SurveyQuizScreen = props => {
                           newQuizList[currentQuiz].options = _dataArr;
                           newQuizList[currentQuiz].answer = value;
                           setSurveyQuizList(newQuizList);
-                          // setAnswer(value);
                         }}
+                        defaultValue={surveyQuizList[currentQuiz]?.answer}
                       />
                     )}
                   </View>

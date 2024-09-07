@@ -26,6 +26,7 @@ const RangeSlider = props => {
   const [max, setMax] = useState(props.max);
   const [floatingLabel, setFloatingLabel] = useState(false);
   const [thumbStatus, setThumbStatus] = useState(false);
+  const [selectedValue, setSelectedValue] = useState(props.value);
 
   const renderThumb = useCallback(
     () => <Thumb status={thumbStatus} />,
@@ -35,16 +36,23 @@ const RangeSlider = props => {
   const renderRailSelected = useCallback(() => <RailSelected />, []);
   const renderLabel = useCallback(value => <Label text={value} />, []);
   const renderNotch = useCallback(() => <Notch />, []);
+
+  useEffect(() => {
+    if (props.value) {
+      setSelectedValue(props.value);
+    }
+  }, [props.value]);
+
   const handleValueChange = useCallback((low, high) => {
     setLow(low);
     setHigh(high);
-
+    setSelectedValue(low);
     // console.log(low, high, 'value');
     props.onChange(low, high);
   }, []);
 
   useEffect(() => {
-    if (low <= props.value && props.isSelected) {
+    if (low <= selectedValue && props.isSelected) {
       handleOnSliderTouchStart();
     }
   }, []);
@@ -62,7 +70,7 @@ const RangeSlider = props => {
         min={min}
         max={max}
         step={1}
-        low={props.value}
+        low={selectedValue}
         disableRange={rangeDisabled}
         floatingLabel={floatingLabel}
         renderThumb={() => renderThumb(false)}

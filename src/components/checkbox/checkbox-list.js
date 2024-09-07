@@ -1,6 +1,5 @@
-import React, {useContext} from 'react';
+import React, {useContext, useEffect, useState} from 'react';
 import {View} from 'react-native';
-
 import {List, Text} from 'react-native-paper';
 
 // styles
@@ -15,26 +14,35 @@ import {AuthContext} from '../../redux/store';
 
 const CheckboxList = props => {
   const {loginState} = useContext(AuthContext);
+  const [data, setData] = useState(props.data);
+
+  useEffect(() => {
+    // Initialize selection based on defaultSelected prop
+    const updatedData = data.map(item => ({
+      ...item,
+      isSelected: props.defaultSelected.includes(item.option_value),
+    }));
+    setData(updatedData);
+  }, [props.defaultSelected]);
 
   // handle on change of check
   const handleChange = value => {
-    let _dataArr = [...props.data];
-    _dataArr.some(elems => {
+    let _dataArr = [...data];
+
+    _dataArr = _dataArr.map(elems => {
       if (elems.option_value === value) {
-        elems.isSelected = !elems.isSelected;
+        return {...elems, isSelected: !elems.isSelected};
       }
+      return elems;
     });
 
-    // console.log(value, event, _dataArr, "value, event, _dataArr")
-
+    setData(_dataArr);
     props.onChange(value, _dataArr);
-    // console.log(value, _dataArr, 'selected checkbox');
-    // props.onChange(_dataArr);
   };
 
   return (
     <View style={[CHECKBOX_STYLE.listItemWrap]}>
-      {props.data.map((item, index) => {
+      {data.map((item, index) => {
         return (
           <List.Item
             key={index}
@@ -77,6 +85,7 @@ const CheckboxList = props => {
 CheckboxList.defaultProps = {
   data: [],
   onChange: () => {},
+  defaultSelected: [], 
 };
 
 export default CheckboxList;
