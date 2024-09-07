@@ -105,7 +105,6 @@ const LoginScreen = () => {
             firstname = _data.first_name;
             lastname = _data.last_name;
             const res = await USER_API.GET_DATA_USE_STATUS(_data.access_token);
-            console.log('USER_API.GET_DATA_USE_STATUS');
             if (res) {
               let dataUseResponse = res.data;
 

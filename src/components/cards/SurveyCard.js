@@ -16,7 +16,7 @@ const SurveyCard = ({survey, onStart, onResume}) => {
     status,
     is_completed,
   } = survey;
-  console.log('survey_name', survey);
+
   const progress = useMemo(() => answer / questions, [answer, questions]);
   const startDateFormatted = useMemo(
     () => moment(start_date).format('MMM DD, YYYY'),
@@ -45,7 +45,8 @@ const SurveyCard = ({survey, onStart, onResume}) => {
   if (
     (status === 'pending' || status === 'in-progress') &&
     moment(start_date).isBefore(currentTime) &&
-    is_active 
+    is_active &&
+    !is_completed
   ) {
     return (
       <View style={styles.container}>
@@ -118,7 +119,6 @@ const NotStartedView = ({questions}) => (
     </Text>
   </View>
 );
-
 
 const styles = StyleSheet.create({
   container: {

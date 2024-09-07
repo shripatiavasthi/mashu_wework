@@ -139,7 +139,6 @@ const App = () => {
 
   const getDataUseStatus = async token => {
     const res = await USER_API.GET_DATA_USE_STATUS(token);
-    console.log('USER_API.GET_DATA_USE_STATUS checkForAuthToken', token, res);
     if (res) {
       let dataUseResponse = res.data;
 

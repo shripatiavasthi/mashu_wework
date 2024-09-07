@@ -60,22 +60,9 @@ const updateAnswerAPI = (ansId, isCompleteStatus, payload, authToken) =>
     data: JSON.stringify(payload),
   });
 
-const updateAnswerNewAPI = async (
-  surveyId,
-  questionId,
-  is_complete,
-  answer,
-  authToken,
-) => {
+const updateAnswerNewAPI = async (data, authToken) => {
   try {
-    console.log(
-      `UpdatingAnswer`,
-      surveyId,
-      questionId,
-      is_complete,
-      answer,
-      authToken,
-    );
+    console.log(`UpdatingAnswer...`, data);
 
     const resp = await axios({
       method: 'put',
@@ -85,12 +72,7 @@ const updateAnswerNewAPI = async (
         Authorization: `Bearer ${authToken}`,
       },
 
-      data: {
-        surveyId: surveyId,
-        questionId: questionId,
-        answer: JSON.stringify(answer),
-        is_complete: is_complete,
-      },
+      data: data,
     });
 
     console.log('Updating Response:', resp.data);
