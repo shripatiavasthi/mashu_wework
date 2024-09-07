@@ -45,8 +45,7 @@ const SurveyCard = ({survey, onStart, onResume}) => {
   if (
     (status === 'pending' || status === 'in-progress') &&
     moment(start_date).isBefore(currentTime) &&
-    is_active &&
-    !is_completed
+    is_active 
   ) {
     return (
       <View style={styles.container}>

@@ -830,7 +830,7 @@ const SurveyQuizScreen = props => {
                               onBlur={handleBlur('text')}
                               error={errors.text && touched.text && errors.text}
                               onChangeText={value => {
-                                handleChange('text');
+                                handleChange('text', value);
                                 setFieldValue('text', value);
                                 let newQuizList = [...surveyQuizList];
                                 newQuizList[currentQuiz].answer = value;
@@ -839,10 +839,10 @@ const SurveyQuizScreen = props => {
                                 console.log('setFieldValueFunction');
                               }}
                             />
-                            {errors.text && touched.text && errors.text && (
+                            {errors.text && (
                               <HelperText
                                 type="error"
-                                visible={errors.text}
+                                visible={!!errors.text}
                                 style={{color: COLORS.redColor}}>
                                 {errors.text}
                               </HelperText>
