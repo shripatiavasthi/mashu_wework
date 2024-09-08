@@ -103,7 +103,7 @@ const NotificationListScreen = () => {
     const diffInHours = now.diff(createdMoment, 'hours');
     let formattedTime;
 
-    if (diffInHours < 24) {
+    if (createdMoment.format('YYYY MM DD') === now.format('YYYY MM DD')) {
       formattedTime = createdMoment.format('hh:mm A');
     } else {
       formattedTime = createdMoment.format('MMM DD');

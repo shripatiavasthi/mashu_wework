@@ -6,7 +6,7 @@ import {useHeader} from '../../../components/header/header-context';
 import {useFocusEffect} from '@react-navigation/native';
 import SURVEY_API from '../../../utils/helper/API/SURVEY_API';
 import {AuthContext} from '../../../redux/store';
-import moment from 'moment';
+import moment from 'moment-timezone';
 import {Loader} from '../../../components';
 
 const CompletedSurveys = () => {
@@ -49,7 +49,7 @@ const CompletedSurveys = () => {
         <CompletedSurveyCard
           key={index}
           title={survey.survey_name}
-          submittedOn={moment(survey.modified_at).format('MMM DD, YYYY')}
+          submittedOn={moment.tz(survey.modified_at,'US/Mountain').format('MMM DD, YYYY')}
           questionsAttempted={`${survey.answer}/${survey.questions} ${
             survey.questions > 1 ? 'Questions' : 'Question'
           } attempted`}

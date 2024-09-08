@@ -330,9 +330,12 @@ const SurveyQuizScreen = props => {
         setCurrentQuiz(Math.min(totalQuizCount, currentQuiz + 1));
         currentQuiz >= loginState.quizCount &&
           dispatch({type: 'QUIZ_COUNT', quizCount: currentQuiz + 1});
-      } else setQuizModal(true);
+      } else {
+        setQuizModal(true);
+      }
     }
-    if (surveyQuizList.length - 1 == currentQuiz) {
+
+    if (surveyQuizList.length - 1 === currentQuiz) {
       setButtonLabel('Finish');
       setSurveyModal(true);
     } else {
@@ -340,23 +343,27 @@ const SurveyQuizScreen = props => {
         storeSurveyList();
         await postAnswerDB();
         dispatch({type: 'SURVEY_STATUS', inProgress: true});
-        dispatch({type: 'CURRENT_QUIZ', currentQuiz: currentQuiz + 1});
-        currentQuiz >= loginState.quizCount &&
-          dispatch({type: 'QUIZ_COUNT', quizCount: currentQuiz + 1}); //! quizCount
 
-        currentQuiz >= loginState.quizCount &&
-          storeData('@currentQuiz', currentQuiz);
-        currentQuiz >= loginState.quizCount &&
-          storeData('@quizCount', currentQuiz); //! quizCount
-        storeData('@surveyStatus', true);
-        storeData('@currentSurveyJSON', surveyQuizList);
-        dispatch({type: 'RESUME_SURVEY_DATE', resumeSurveyDate: Date.now()});
-        storeData('@resumeSurveyDate', Date.now());
+        // Only increment currentQuiz if it's not the last one
+        if (surveyQuizList.length - 1 !== currentQuiz) {
+          dispatch({type: 'CURRENT_QUIZ', currentQuiz: currentQuiz + 1});
+          currentQuiz >= loginState.quizCount &&
+            dispatch({type: 'QUIZ_COUNT', quizCount: currentQuiz + 1}); //! quizCount
 
-        setError(true);
-        setCurrentQuiz(currentQuiz + 1);
-        dispatch({type: 'RESUME_SURVEY_DATE', resumeSurveyDate: Date.now()});
-        storeData('@resumeSurveyDate', Date.now());
+          currentQuiz >= loginState.quizCount &&
+            storeData('@currentQuiz', currentQuiz);
+          currentQuiz >= loginState.quizCount &&
+            storeData('@quizCount', currentQuiz); //! quizCount
+          storeData('@surveyStatus', true);
+          storeData('@currentSurveyJSON', surveyQuizList);
+          dispatch({type: 'RESUME_SURVEY_DATE', resumeSurveyDate: Date.now()});
+          storeData('@resumeSurveyDate', Date.now());
+
+          setError(true);
+          setCurrentQuiz(currentQuiz + 1);
+          dispatch({type: 'RESUME_SURVEY_DATE', resumeSurveyDate: Date.now()});
+          storeData('@resumeSurveyDate', Date.now());
+        }
       }
     }
   };
@@ -474,7 +481,8 @@ const SurveyQuizScreen = props => {
           questionId: surveyQuizList[currentQuiz]._id,
           is_completed: is_completed,
           answer:
-            surveyQuizList[currentQuiz].question_type === 'calendar'
+            surveyQuizList[currentQuiz].question_type === 'calendar' &&
+            surveyQuizList[currentQuiz].answer.length > 1
               ? moment(surveyQuizList[currentQuiz].answer, 'YYYY-MM-DD').format(
                   'YYYY-MM-DD',
                 )
@@ -632,7 +640,6 @@ const SurveyQuizScreen = props => {
                       'slider_group' &&
                       surveyQuizList[currentQuiz]?.options.map(
                         (item, index) => {
-                          console.log('item: ' + item);
                           return (
                             <View style={[STYLE.rangeSliderWrap]} key={index}>
                               <View style={[STYLE.subTitleWrap]}>

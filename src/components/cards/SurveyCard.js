@@ -3,7 +3,7 @@ import {View, StyleSheet, Text, TouchableOpacity} from 'react-native';
 import {ProgressBar} from 'react-native-paper';
 import ResumeIcon from '../../assets/images/imports/icons/Resume.svg';
 import StartIcon from '../../assets/images/imports/icons/Start.svg';
-import moment from 'moment';
+import moment from 'moment-timezone';
 
 const SurveyCard = ({survey, onStart, onResume}) => {
   const {
@@ -17,17 +17,25 @@ const SurveyCard = ({survey, onStart, onResume}) => {
     is_completed,
   } = survey;
 
+
+  console.log(survey)
+
   const progress = useMemo(() => answer / questions, [answer, questions]);
   const startDateFormatted = useMemo(
-    () => moment(start_date).format('MMM DD, YYYY'),
+    () => moment.tz(start_date, 'US/Mountain').format('MMM DD, YYYY'),
     [start_date],
   );
   const endDateFormatted = useMemo(
-    () => moment(end_date).format('MMM DD, YYYY'),
+    () => moment.tz(end_date, 'US/Mountain').format('MMM DD, YYYY'),
     [end_date],
   );
-  const currentTime = useMemo(() => moment(), []);
-  const endDateMoment = useMemo(() => moment(end_date), [end_date]);
+
+  //date difference calculation
+  const currentTime = useMemo(() => moment.tz('US/Mountain'), []);
+  const endDateMoment = useMemo(
+    () => moment.tz(end_date, 'US/Mountain'),
+    [end_date],
+  );
   const daysLeft = useMemo(
     () => endDateMoment.diff(currentTime, 'days'),
     [endDateMoment, currentTime],
@@ -44,7 +52,7 @@ const SurveyCard = ({survey, onStart, onResume}) => {
 
   if (
     (status === 'pending' || status === 'in-progress') &&
-    moment(start_date).isBefore(currentTime) &&
+    moment.tz(start_date, 'US/Mountain').isBefore(currentTime) &&
     is_active &&
     !is_completed
   ) {
