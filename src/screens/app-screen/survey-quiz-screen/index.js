@@ -334,29 +334,16 @@ const SurveyQuizScreen = props => {
       setSurveyModal(true);
     } else {
       if (surveyQuizList[currentQuiz].question_type !== 'slider_group') {
-        storeSurveyList();
         await postAnswerDB();
         dispatch({type: 'SURVEY_STATUS', inProgress: true});
 
-        // Only increment currentQuiz if it's not the last one
         if (surveyQuizList.length - 1 !== currentQuiz) {
           dispatch({type: 'CURRENT_QUIZ', currentQuiz: currentQuiz + 1});
           currentQuiz >= loginState.quizCount &&
-            dispatch({type: 'QUIZ_COUNT', quizCount: currentQuiz + 1}); //! quizCount
-
-          currentQuiz >= loginState.quizCount &&
-            storeData('@currentQuiz', currentQuiz);
-          currentQuiz >= loginState.quizCount &&
-            storeData('@quizCount', currentQuiz); //! quizCount
-          storeData('@surveyStatus', true);
-          storeData('@currentSurveyJSON', surveyQuizList);
-          dispatch({type: 'RESUME_SURVEY_DATE', resumeSurveyDate: Date.now()});
-          storeData('@resumeSurveyDate', Date.now());
+            dispatch({type: 'QUIZ_COUNT', quizCount: currentQuiz + 1});
 
           setError(true);
           setCurrentQuiz(currentQuiz + 1);
-          dispatch({type: 'RESUME_SURVEY_DATE', resumeSurveyDate: Date.now()});
-          storeData('@resumeSurveyDate', Date.now());
         }
       }
     }
@@ -437,10 +424,10 @@ const SurveyQuizScreen = props => {
 
         if (existingAnswer) {
           const response = await ANSWER_API.UPDATE_ANSWER(data, authToken);
-          console.log('Update Answer:', response.data);
+          console.log('Update Answer:', response);
         } else {
           const response = await ANSWER_API.POST_ANSWER(data, authToken);
-          console.log('Post Answer:', response.data);
+          console.log('Post Answer:', response);
         }
         setServerResponse(false);
       } else if (surveyQuizList[currentQuiz].question_type === 'slider_group') {
@@ -653,6 +640,7 @@ const SurveyQuizScreen = props => {
                                   minLabel={item?.min_text}
                                   maxLabel={item?.max_text}
                                   onChange={(low, high) => {
+                                    console.log("lowwwww",low)
                                     let newQuizList = [...surveyQuizList];
                                     newQuizList[currentQuiz].options[
                                       index

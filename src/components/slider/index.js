@@ -27,6 +27,7 @@ const RangeSlider = props => {
   const [floatingLabel, setFloatingLabel] = useState(false);
   const [thumbStatus, setThumbStatus] = useState(false);
   const [selectedValue, setSelectedValue] = useState(props.value);
+  const [isUserInteraction, setIsUserInteraction] = useState(false); // Track user interaction
 
   const renderThumb = useCallback(
     () => <Thumb status={thumbStatus} />,
@@ -43,13 +44,19 @@ const RangeSlider = props => {
     }
   }, [props.value]);
 
-  const handleValueChange = useCallback((low, high) => {
-    setLow(low);
-    setHigh(high);
-    setSelectedValue(low);
-    // console.log(low, high, 'value');
-    props.onChange(low, high);
-  }, []);
+  const handleValueChange = useCallback(
+    (low, high) => {
+      // Only log if the user has interacted with the slider
+      setLow(low);
+      setHigh(high);
+      setSelectedValue(low);
+      console.log(low, high, 'value');
+      if (isUserInteraction) {
+        props.onChange(low, high);
+      }
+    },
+    [isUserInteraction],
+  );
 
   useEffect(() => {
     if (low <= selectedValue && props.isSelected) {
@@ -60,6 +67,7 @@ const RangeSlider = props => {
   const handleOnSliderTouchStart = useCallback((low, high) => {
     console.log('low >>>', low, 'high >>>', high);
     setThumbStatus(true);
+    setIsUserInteraction(true); // Mark that the user has interacted
     props.onTouch(true);
   }, []);
 
