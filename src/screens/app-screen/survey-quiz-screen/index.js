@@ -81,7 +81,7 @@ const SurveyQuizScreen = props => {
   const {dispatch} = useContext(AuthContext);
   const {loginState} = useContext(AuthContext);
 
-  const [currentQuiz, setCurrentQuiz] = useState(-1);
+  const [currentQuiz, setCurrentQuiz] = useState(0);
   const [surveyQuizList, setSurveyQuizList] = useState([]);
 
   const [checkboxAnswer, setCheckboxAnswer] = useState([]);
@@ -307,15 +307,6 @@ const SurveyQuizScreen = props => {
     } else {
       setCurrentQuiz(currentQuiz - 1);
       storeData('@currentQuiz', currentQuiz);
-      storeData('@surveyStatus', true);
-      dispatch({type: 'SURVEY_STATUS', inProgress: true});
-      //! dispatch({type: 'CURRENT_QUIZ', currentQuiz: currentQuiz - 1});
-      dispatch({type: 'CURRENT_QUIZ', currentQuiz: loginState.quizCount});
-      dispatch({
-        type: 'RESUME_SURVEY_DATE',
-        resumeSurveyDate: Date.now(),
-      });
-      storeData('@resumeSurveyDate', Date.now());
       setError(false);
     }
   };
@@ -328,8 +319,11 @@ const SurveyQuizScreen = props => {
         setQuizModal(false);
         await postAnswerDB();
         setCurrentQuiz(Math.min(totalQuizCount, currentQuiz + 1));
-        currentQuiz >= loginState.quizCount &&
-          dispatch({type: 'QUIZ_COUNT', quizCount: currentQuiz + 1});
+
+        dispatch({
+          type: 'QUIZ_COUNT',
+          quizCount: Math.min(totalQuizCount, currentQuiz + 1),
+        });
       } else {
         setQuizModal(true);
       }
@@ -553,21 +547,20 @@ const SurveyQuizScreen = props => {
       ) : (
         <React.Fragment>
           <View style={[GLOBAL_STYLE.container]}>
-            {currentQuiz != -1 && (
-              <View style={[STYLE.progressWrap]}>
-                <View style={[STYLE.progressTitleWrap]}>
-                  <Text style={[STYLE.progresstitle]}>{currentQuiz + 1}</Text>
-                  <Text style={[STYLE.progressSubTitle]}>
-                    of {surveyQuizList.length}
-                  </Text>
-                </View>
-                <ProgressBar
-                  progress={(currentQuiz + 1) / surveyQuizList.length}
-                  color={COLORS.redColor}
-                  style={[STYLE.progressBar]}
-                />
+            <View style={[STYLE.progressWrap]}>
+              <View style={[STYLE.progressTitleWrap]}>
+                <Text style={[STYLE.progresstitle]}>{currentQuiz + 1}</Text>
+                <Text style={[STYLE.progressSubTitle]}>
+                  of {loginState.surveyLength}
+                </Text>
               </View>
-            )}
+              <ProgressBar
+                progress={(currentQuiz + 1) / loginState.surveyLength}
+                color={COLORS.redColor}
+                style={[STYLE.progressBar]}
+              />
+            </View>
+
             <View style={[STYLE.titleWrap]}>
               <Text style={[STYLE.title]}>
                 {/* {currentQuiz != 0 && currentQuiz + '. '}{' '} */}
