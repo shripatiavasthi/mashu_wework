@@ -50,19 +50,15 @@ const RangeSlider = props => {
       setLow(low);
       setHigh(high);
       setSelectedValue(low);
-      console.log(low, high, 'value');
+
+      // Log values after user interaction
       if (isUserInteraction) {
+        console.log(low, high, isUserInteraction, 'after value');
         props.onChange(low, high);
       }
     },
-    [isUserInteraction],
+    [low, high, selectedValue] // Remove isUserInteraction from the dependencies
   );
-
-  useEffect(() => {
-    if (low <= selectedValue && props.isSelected) {
-      handleOnSliderTouchStart();
-    }
-  }, []);
 
   const handleOnSliderTouchStart = useCallback((low, high) => {
     console.log('low >>>', low, 'high >>>', high);
