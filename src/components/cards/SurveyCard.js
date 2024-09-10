@@ -17,8 +17,7 @@ const SurveyCard = ({survey, onStart, onResume}) => {
     is_completed,
   } = survey;
 
-
-  console.log(survey)
+  console.log(survey);
 
   const progress = useMemo(() => answer / questions, [answer, questions]);
   const startDateFormatted = useMemo(
@@ -60,33 +59,60 @@ const SurveyCard = ({survey, onStart, onResume}) => {
       <View style={styles.container}>
         <View style={styles.card}>
           <View style={styles.cardContent}>
-            <View style={styles.infoContainer}>
-              <Text style={styles.title}>{survey_name}</Text>
-
-              <View style={styles.dateContainer}>
-                <DateLabel label="Start Date" date={startDateFormatted} />
-                <DateLabel label="End Date" date={endDateFormatted} />
+            <View
+              style={{
+                justifyContent: 'space-between',
+                flexDirection: 'column',
+              }}>
+              <View style={styles.header}>
+                <Text style={styles.title}>{survey.survey_name}</Text>
               </View>
 
-              {answer > 0 ? (
-                <ProgressView
-                  progress={progress}
-                  answer={answer}
-                  questions={questions}
-                />
+              <View style={styles.dateContainer}>
+                <View style={styles.dateWrapper}>
+                  <Text style={styles.dateTextLabel}>Start Date</Text>
+                  <Text style={styles.dateText}>{startDateFormatted}</Text>
+                </View>
+                <View>
+                  <Text style={styles.dateTextLabel}>End Date</Text>
+                  <Text style={styles.dateText}>{endDateFormatted}</Text>
+                </View>
+              </View>
+
+              {survey.answer > 0 ? (
+                <View>
+                  <ProgressBar
+                    progress={progress}
+                    color="green"
+                    style={styles.progressBar}
+                  />
+                  <Text style={styles.progressText}>
+                    <Text
+                      style={
+                        styles.progressTextBold
+                      }>{`${survey.answer}/${survey.questions} `}</Text>
+                    {`${
+                      survey.questions > 1 ? 'Questions' : 'Question'
+                    } Completed`}
+                  </Text>
+                </View>
               ) : (
-                <NotStartedView questions={questions} />
+                <View style={styles.notStartedContainer}>
+                  <Text style={styles.notStartedText}>{`${survey.questions} ${
+                    survey.questions > 1 ? 'Questions' : 'Question'
+                  }`}</Text>
+                </View>
               )}
             </View>
-
-            <TouchableOpacity style={styles.button} onPress={handlePress}>
-              {answer > 0 ? (
-                <ResumeIcon width={60} height={60} />
-              ) : (
-                <StartIcon width={60} height={60} />
-              )}
-            </TouchableOpacity>
           </View>
+
+          <TouchableOpacity style={styles.button} onPress={handlePress}>
+            {survey.answer > 0 ? (
+              <ResumeIcon width={60} height={60} />
+            ) : (
+              <StartIcon width={60} height={60} />
+            )}
+          </TouchableOpacity>
         </View>
 
         {isExpired && (
@@ -102,32 +128,6 @@ const SurveyCard = ({survey, onStart, onResume}) => {
   return null;
 };
 
-// Helper components
-const DateLabel = ({label, date}) => (
-  <View style={styles.dateWrapper}>
-    <Text style={styles.dateTextLabel}>{label}</Text>
-    <Text style={styles.dateText}>{date}</Text>
-  </View>
-);
-
-const ProgressView = ({progress, answer, questions}) => (
-  <View>
-    <ProgressBar progress={progress} color="green" style={styles.progressBar} />
-    <Text style={styles.progressText}>
-      <Text style={styles.progressTextBold}>{`${answer}/${questions} `}</Text>
-      {`${questions > 1 ? 'Questions' : 'Question'} Completed`}
-    </Text>
-  </View>
-);
-
-const NotStartedView = ({questions}) => (
-  <View style={styles.notStartedContainer}>
-    <Text style={styles.notStartedText}>
-      {`${questions} ${questions > 1 ? 'Questions' : 'Question'}`}
-    </Text>
-  </View>
-);
-
 const styles = StyleSheet.create({
   container: {
     borderColor: '#D3D3D3',
@@ -141,12 +141,16 @@ const styles = StyleSheet.create({
   },
   cardContent: {
     flexDirection: 'row',
+    flex: 1,
     justifyContent: 'space-between',
     padding: 12,
+    position: 'relative',
   },
-  infoContainer: {
-    flexDirection: 'column',
+  header: {
+    flexDirection: 'row',
     justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 10,
   },
   title: {
     fontSize: 16,
@@ -156,19 +160,21 @@ const styles = StyleSheet.create({
   },
   dateContainer: {
     flexDirection: 'row',
-    marginBottom: 10,
   },
   dateWrapper: {
     marginRight: 40,
   },
   dateTextLabel: {
     fontSize: 14,
+    fontFamily: 'lato',
     color: '#757575',
     marginBottom: 4,
   },
   dateText: {
     fontSize: 14,
     color: '#414241',
+    fontFamily: 'lato',
+    marginBottom: 4,
     fontWeight: '600',
   },
   progressBar: {
@@ -182,6 +188,7 @@ const styles = StyleSheet.create({
     color: '#414241',
   },
   progressTextBold: {
+    fontFamily: 'lato',
     fontWeight: '700',
   },
   notStartedContainer: {
@@ -190,11 +197,13 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     padding: 8,
     borderRadius: 100,
+    alignSelf: 'flex-start',
   },
   notStartedText: {
     fontWeight: '700',
     fontSize: 14,
     color: '#134596',
+    fontFamily: 'lato',
     fontStyle: 'italic',
   },
   expiryContainer: {
@@ -212,6 +221,7 @@ const styles = StyleSheet.create({
     fontWeight: '500',
   },
   button: {
+    position: 'absolute',
     justifyContent: 'center',
     right: 0,
     bottom: 0,
