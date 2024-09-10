@@ -49,7 +49,9 @@ const CompletedSurveys = () => {
         <CompletedSurveyCard
           key={index}
           title={survey.survey_name}
-          submittedOn={moment.tz(survey.modified_at,'US/Mountain').format('MMM DD, YYYY')}
+          submittedOn={moment
+            .tz(survey.modified_at, 'US/Mountain')
+            .format('MMM DD, YYYY')}
           questionsAttempted={`${survey.answer}/${survey.questions} ${
             survey.questions > 1 ? 'Questions' : 'Question'
           } attempted`}

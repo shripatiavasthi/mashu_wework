@@ -418,7 +418,7 @@ const SurveyQuizScreen = props => {
           username: loginState.username,
           surveyId: loginState.currentSurveyId,
           questionId: surveyQuizList[currentQuiz]._id,
-          is_completed: is_completed,
+          is_complete: is_completed,
           answer: dataString,
         };
 
@@ -440,7 +440,7 @@ const SurveyQuizScreen = props => {
             username: loginState.username,
             surveyId: loginState.currentSurveyId,
             questionId: surveyQuizList[currentQuiz]._id,
-            is_completed: is_completed,
+            is_complete: is_completed,
             answer: surveyQuizList[currentQuiz].options[index].answer || '',
           };
 
@@ -460,7 +460,7 @@ const SurveyQuizScreen = props => {
           username: loginState.username,
           surveyId: loginState.currentSurveyId,
           questionId: surveyQuizList[currentQuiz]._id,
-          is_completed: is_completed,
+          is_complete: is_completed,
           answer:
             surveyQuizList[currentQuiz].question_type === 'calendar' &&
             surveyQuizList[currentQuiz].answer.length > 1

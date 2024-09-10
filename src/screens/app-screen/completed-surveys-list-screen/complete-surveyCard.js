@@ -8,7 +8,7 @@ const CompletedSurveyCard = ({title, submittedOn, questionsAttempted}) => {
     <View style={styles.cardContainer}>
       <View style={styles.cardContent}>
         <View style={styles.textContainer}>
-          <Text style={styles.title}>{title}</Text>
+          <Text style={styles.title} numberOfLines={1}>{title}</Text>
           <Text
             style={styles.submittedOn}>{`Submitted on: ${submittedOn}`}</Text>
           <View style={styles.questionsButton}>

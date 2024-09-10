@@ -13,6 +13,7 @@ import ConfirmationDialog from '../../../components/modal/confirm-model';
 import {AuthContext} from '../../../redux/store';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import messaging from '@react-native-firebase/messaging';
+import USER_API from '../../../utils/helper/API/USER_API';
 
 const DrawerScreen = () => {
   const [logoutModal, setLogoutModal] = useState(false);
@@ -51,7 +52,46 @@ const DrawerScreen = () => {
     setDeleteModel(true);
   };
 
-  const handledelete = () => console.log('delete pressed');
+  const handledelete = async () => {
+    const authToken = loginState.authToken;
+
+    try {
+      const response = await USER_API.DELETE_PROFILE(authToken);
+
+      if (response.status === 200) {
+        console.log('Profile deleted successfully:', response.data);
+        dispatch({
+          type: 'LOGOUT',
+          username: null,
+          authToken: null,
+          fcmToken: null,
+          inProgress: false,
+          isCompleted: false,
+          currentQuiz: 0,
+          quizCount: 0,
+          currentSurveyId: null,
+          answerId: null,
+          lastSubmittedSurvey: null,
+          cacheDataId: null,
+          cacheSListDate: null,
+          notificationUpdate: null,
+          badgeStatus: false,
+          resumeSurveyDate: null,
+          fetchLastSubmitted: false,
+          refreshFCMToken: !loginState.refreshFCMToken,
+          dataUseStatus: false,
+        });
+      } else {
+        console.log(
+          'Failed to delete profile:',
+          response.status,
+          response.data,
+        );
+      }
+    } catch (error) {
+      console.error('Error while deleting profile:', error);
+    }
+  };
 
   const handleLogout = () => {
     setLogoutModal(false);

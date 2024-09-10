@@ -46,8 +46,20 @@ const updateDataUseStatus = authToken =>
     validateStatus: false,
   });
 
+const deleteProfile = authToken =>
+  axios({
+    method: 'delete',
+    url: `${URL['BASE_URL_' + ENVIRONMENT]}/user/delete`,
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${authToken}`,
+    },
+    validateStatus: false,
+  });
+
 export default USER_API = {
   LOGIN: loginAPI,
   GET_DATA_USE_STATUS: getDataUseStatus,
   UPDATE_DATA_USE_STATUS: updateDataUseStatus,
+  DELETE_PROFILE: deleteProfile,
 };
