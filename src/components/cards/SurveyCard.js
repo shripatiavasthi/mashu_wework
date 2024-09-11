@@ -3,7 +3,7 @@ import {View, StyleSheet, Text, TouchableOpacity} from 'react-native';
 import {ProgressBar} from 'react-native-paper';
 import ResumeIcon from '../../assets/images/imports/icons/Resume.svg';
 import StartIcon from '../../assets/images/imports/icons/Start.svg';
-import moment from 'moment-timezone';
+import moment from 'moment';
 
 const SurveyCard = ({survey, onStart, onResume}) => {
   const {
@@ -16,25 +16,18 @@ const SurveyCard = ({survey, onStart, onResume}) => {
     status,
     is_completed,
   } = survey;
-
-  console.log(survey);
-
+  console.log('survey_name', survey);
   const progress = useMemo(() => answer / questions, [answer, questions]);
   const startDateFormatted = useMemo(
-    () => moment.tz(start_date, 'US/Mountain').format('MMM DD, YYYY'),
+    () => moment(start_date).format('MMM DD, YYYY'),
     [start_date],
   );
   const endDateFormatted = useMemo(
-    () => moment.tz(end_date, 'US/Mountain').format('MMM DD, YYYY'),
+    () => moment(end_date).format('MMM DD, YYYY'),
     [end_date],
   );
-
-  //date difference calculation
-  const currentTime = useMemo(() => moment.tz('US/Mountain'), []);
-  const endDateMoment = useMemo(
-    () => moment.tz(end_date, 'US/Mountain'),
-    [end_date],
-  );
+  const currentTime = useMemo(() => moment(), []);
+  const endDateMoment = useMemo(() => moment(end_date), [end_date]);
   const daysLeft = useMemo(
     () => endDateMoment.diff(currentTime, 'days'),
     [endDateMoment, currentTime],
@@ -51,7 +44,7 @@ const SurveyCard = ({survey, onStart, onResume}) => {
 
   if (
     (status === 'pending' || status === 'in-progress') &&
-    moment.tz(start_date, 'US/Mountain').isBefore(currentTime) &&
+    moment(start_date).isBefore(currentTime) &&
     is_active &&
     !is_completed
   ) {
@@ -106,13 +99,15 @@ const SurveyCard = ({survey, onStart, onResume}) => {
             </View>
           </View>
 
-          <TouchableOpacity style={styles.button} onPress={handlePress}>
-            {survey.answer > 0 ? (
-              <ResumeIcon width={60} height={60} />
-            ) : (
-              <StartIcon width={60} height={60} />
-            )}
-          </TouchableOpacity>
+          {survey.questions > 0 && (
+            <TouchableOpacity style={styles.button} onPress={handlePress}>
+              {survey.answer > 0 ? (
+                <ResumeIcon width={60} height={60} />
+              ) : (
+                <StartIcon width={60} height={60} />
+              )}
+            </TouchableOpacity>
+          )}
         </View>
 
         {isExpired && (

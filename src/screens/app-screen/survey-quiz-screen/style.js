@@ -64,6 +64,7 @@ export const STYLE = StyleSheet.create({
     fontSize: FONT_SIZE_16,
     color: COLORS.blackColor,
     fontWeight: '700',
+    padding:2
   },
   progressSubTitle: {
     fontSize: FONT_SIZE_14,

@@ -284,72 +284,70 @@ const HomeScreen = () => {
         <Loader />
       ) : surveyList.length === 0 ||
         surveyList.every(survey => survey.is_completed) ? (
-        !fetching && (
-          <>
+        <>
+          <View
+            style={{
+              backgroundColor: '#F7F9F9',
+              height: 77,
+              flexDirection: 'column',
+              paddingHorizontal: 16,
+              paddingVertical: 12,
+              marginBottom: 16,
+            }}>
             <View
               style={{
-                backgroundColor: '#F7F9F9',
-                height: 77,
-                flexDirection: 'column',
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+              }}>
+              <Text style={styles.welcomeText}>Welcome back!</Text>
+              <Text style={styles.dateText}>
+                {moment.tz(new Date(), 'US/Mountain').format('MMM D, YYYY')}
+              </Text>
+            </View>
+            <Text
+              style={
+                styles.userName
+              }>{`${loginState.firstname} ${loginState.lastname}`}</Text>
+          </View>
+          <ScrollView
+            contentContainerStyle={{flex: 1}}
+            refreshControl={
+              <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+            }>
+            <View
+              style={{
+                flex: 1,
+                justifyContent: 'center',
+                alignItems: 'center',
                 paddingHorizontal: 16,
-                paddingVertical: 12,
-                marginBottom: 16,
               }}>
               <View
                 style={{
-                  flexDirection: 'row',
-                  justifyContent: 'space-between',
-                }}>
-                <Text style={styles.welcomeText}>Welcome back!</Text>
-                <Text style={styles.dateText}>
-                  {moment.tz(new Date(), 'US/Mountain').format('MMM D, YYYY')}
-                </Text>
-              </View>
-              <Text
-                style={
-                  styles.userName
-                }>{`${loginState.firstname} ${loginState.lastname}`}</Text>
-            </View>
-            <ScrollView
-              contentContainerStyle={{flex: 1}}
-              refreshControl={
-                <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-              }>
-              <View
-                style={{
-                  flex: 1,
-                  justifyContent: 'center',
+                  width: '56%',
                   alignItems: 'center',
-                  paddingHorizontal: 16,
+                  marginBottom: 150,
                 }}>
+                <EmptySurveyIcon />
                 <View
                   style={{
-                    width: '56%',
+                    justifyContent: 'center',
                     alignItems: 'center',
-                    marginBottom: 150,
+                    marginTop: 16,
                   }}>
-                  <EmptySurveyIcon />
-                  <View
+                  <Text
                     style={{
-                      justifyContent: 'center',
-                      alignItems: 'center',
-                      marginTop: 16,
+                      fontFamily: 'lato',
+                      fontSize: 16,
+                      color: 'black',
+                      textAlign: 'center',
                     }}>
-                    <Text
-                      style={{
-                        fontFamily: 'lato',
-                        fontSize: 16,
-                        color: 'black',
-                        textAlign: 'center',
-                      }}>
-                      No surveys are assigned to you at the moment
-                    </Text>
-                  </View>
+                    No surveys are assigned to you at the moment
+                  </Text>
                 </View>
               </View>
-            </ScrollView>
-          </>
-        )
+            </View>
+          </ScrollView>
+        </>
       ) : (
         <>
           <View style={styles.container}>
