@@ -42,6 +42,7 @@ const RangeSlider = props => {
     if (props.value) {
       setSelectedValue(props.value);
     }
+    if (props.isSelected) setThumbStatus(true);
   }, [props.value]);
 
   const handleValueChange = useCallback(

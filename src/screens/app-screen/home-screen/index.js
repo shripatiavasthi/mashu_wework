@@ -401,7 +401,9 @@ const HomeScreen = () => {
                     });
 
                     navigation.navigate('survey-quiz-screen', {
-                      id: survey._id,
+                      currentQuiz: survey.answer,
+                      totalQuizCount: survey.questions,
+                      surveyId: survey._id,
                     });
                   }}
                   onResume={() => {
