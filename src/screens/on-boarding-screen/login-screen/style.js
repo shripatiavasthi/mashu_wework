@@ -43,5 +43,6 @@ export const STYLE = StyleSheet.create({
     fontWeight: '600',
     fontFamily: 'lato',
     marginVertical:10,
+    lineHeight:24
   },
 });

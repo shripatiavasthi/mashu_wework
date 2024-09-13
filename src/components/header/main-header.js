@@ -153,7 +153,11 @@ const MainHeader = React.memo(() => {
           </View>
         )}
 
-        <View style={[STYLE.headerWrap]}>
+        <View
+          style={[
+            STYLE.headerWrap,
+            {borderBottomColor: headerConfig.headerBottomBorderColor},
+          ]}>
           <View style={[STYLE.headerLogoWrap]}>
             {headerConfig.showLogo && (
               <TouchableOpacity onPress={handleHomeRedirect}>

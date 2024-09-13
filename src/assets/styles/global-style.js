@@ -13,7 +13,6 @@ import {COLORS} from './imports/variables';
 
 export const GLOBAL_STYLE = StyleSheet.create({
   container: {
-    flex: 1,
     paddingHorizontal: 16,
   },
   divider: {

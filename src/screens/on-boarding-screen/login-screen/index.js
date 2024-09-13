@@ -50,13 +50,13 @@ import BouncingDotsLoader from '../../../components/bouncing loader/bouncingLoad
 import {useHeader} from '../../../components/header/header-context';
 
 const LoginScreen = () => {
-
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState(null);
 
   const {dispatch} = useContext(AuthContext);
   const {loginState} = useContext(AuthContext);
   const [showPass, setShowPass] = useState(true);
+
   const {setHeaderConfig} = useHeader();
 
   useFocusEffect(
@@ -189,7 +189,7 @@ const LoginScreen = () => {
             }}
             resizeMode="cover"
           />
-          <View style={[GLOBAL_STYLE.safeAreaView, GLOBAL_STYLE.bgColor]}>
+          <View style={[GLOBAL_STYLE.bgColor]}>
             <Formik
               initialValues={{
                 email: '',
@@ -222,157 +222,144 @@ const LoginScreen = () => {
                 touched,
               }) => (
                 <>
-                  <View
-                    style={[GLOBAL_STYLE.safeAreaView]}
-                    contentInsetAdjustmentBehavior="automatic"
-                    showsVerticalScrollIndicator={false}>
-                    <View style={[GLOBAL_STYLE.container]}>
-                      <View style={[STYLE.titleWrap]}>
-                        <Text style={[STYLE.title]}>Log In</Text>
-                        <Text style={[STYLE.subtitle]}>
-                          Welcome, Log in to your account
-                        </Text>
-                      </View>
-                      <View
-                        style={{
-                          flex: 1,
-                          display: 'flex',
-                          justifyContent: 'space-between',
-                        }}>
-                        <View style={[FORM_STYLE.formWrap]}>
-                          <React.Fragment>
-                            <View style={[FORM_STYLE.formRow]}>
-                              <TextInput
-                                mode="outlined"
-                                selectionColor={COLORS.primaryColor}
-                                label="Email Address"
-                                keyboardType="default"
-                                style={[FORM_STYLE.inputText]}
-                                theme={THEMES.inputTheme}
-                                outlineColor={COLORS.textBorderColor}
-                                placeholder="Email Address"
-                                name="email"
-                                onChangeText={handleChange('email')}
-                                onBlur={handleBlur('email')}
-                                value={values.email}
-                                error={
-                                  errors.email && touched.email && errors.email
-                                }
-                              />
-                              {errors.email && touched.email && errors.email && (
-                                <HelperText
-                                  type="error"
-                                  visible={errors.email}
-                                  style={{color: COLORS.redColor}}>
-                                  {errors.email}
-                                </HelperText>
-                              )}
-                            </View>
-                            <View style={[FORM_STYLE.formRow]}>
-                              <TextInput
-                                mode="outlined"
-                                secureTextEntry={showPass}
-                                selectionColor={COLORS.primaryColor}
-                                label="Password"
-                                style={[FORM_STYLE.inputText]}
-                                theme={THEMES.inputTheme}
-                                outlineColor={COLORS.textBorderColor}
-                                placeholder="Password"
-                                name="password"
-                                onChangeText={handleChange('password')}
-                                onBlur={handleBlur('password')}
-                                value={values.password}
-                                error={
-                                  errors.password &&
-                                  touched.password &&
-                                  errors.password
-                                }
-                                // value={values.facebook}
-                                // onChangeText={handleChange("facebook")}
-                                // onBlur={handleBlur("facebook")}
-                                right={
-                                  <TextInput.Icon
-                                    name={() => (
-                                      <IconButton
-                                        icon={({color, size}) =>
-                                          showPass ? (
-                                            <LockSvg
-                                              width={size}
-                                              height={size}
-                                            />
-                                          ) : (
-                                            <UnLockSvg
-                                              width={size}
-                                              height={size}
-                                            />
-                                          )
-                                        }
-                                        size={24}
-                                        onPress={() => {
-                                          setShowPass(!showPass);
-                                        }}
-                                      />
-                                    )}
-                                    style={{marginRight: 30, paddingLeft: 0}}
+                  <View style={[GLOBAL_STYLE.container]}>
+                    <View style={[STYLE.titleWrap]}>
+                      <Text style={[STYLE.title]}>Log In</Text>
+                      <Text style={[STYLE.subtitle]}>
+                        Welcome, Log in to your account
+                      </Text>
+                    </View>
+                    <View style={[FORM_STYLE.formWrap]}>
+                      <React.Fragment>
+                        <View style={[FORM_STYLE.formRow]}>
+                          <TextInput
+                            mode="outlined"
+                            selectionColor={COLORS.primaryColor}
+                            label="Email Address"
+                            keyboardType="default"
+                            style={[FORM_STYLE.inputText]}
+                            theme={THEMES.inputTheme}
+                            outlineColor={COLORS.textBorderColor}
+                            placeholder="Email Address"
+                            name="email"
+                            onChangeText={handleChange('email')}
+                            onBlur={handleBlur('email')}
+                            value={values.email}
+                            error={
+                              errors.email && touched.email && errors.email
+                            }
+                          />
+                          {errors.email && touched.email && errors.email && (
+                            <HelperText
+                              type="error"
+                              visible={errors.email}
+                              style={{color: COLORS.redColor}}>
+                              {errors.email}
+                            </HelperText>
+                          )}
+                        </View>
+                        <View style={[FORM_STYLE.formRow]}>
+                          <TextInput
+                            mode="outlined"
+                            secureTextEntry={showPass}
+                            selectionColor={COLORS.primaryColor}
+                            label="Password"
+                            style={[FORM_STYLE.inputText]}
+                            theme={THEMES.inputTheme}
+                            outlineColor={COLORS.textBorderColor}
+                            placeholder="Password"
+                            name="password"
+                            onChangeText={handleChange('password')}
+                            onBlur={handleBlur('password')}
+                            value={values.password}
+                            error={
+                              errors.password &&
+                              touched.password &&
+                              errors.password
+                            }
+                            // value={values.facebook}
+                            // onChangeText={handleChange("facebook")}
+                            // onBlur={handleBlur("facebook")}
+                            right={
+                              <TextInput.Icon
+                                name={() => (
+                                  <IconButton
+                                    icon={({color, size}) =>
+                                      showPass ? (
+                                        <LockSvg width={size} height={size} />
+                                      ) : (
+                                        <UnLockSvg width={size} height={size} />
+                                      )
+                                    }
+                                    size={24}
+                                    onPress={() => {
+                                      setShowPass(!showPass);
+                                    }}
                                   />
-                                }
-                              />
-                              {errors.password &&
-                                touched.password &&
-                                errors.password && (
-                                  <HelperText
-                                    type="error"
-                                    visible={errors.password}
-                                    style={{color: COLORS.redColor}}>
-                                    {errors.password}
-                                  </HelperText>
                                 )}
-                            </View>
-                            {errorMessage != null && (
+                                style={{marginRight: 30, paddingLeft: 0}}
+                              />
+                            }
+                          />
+                          {errors.password &&
+                            touched.password &&
+                            errors.password && (
                               <HelperText
-                                style={{
-                                  textAlign: 'center',
-                                  fontSize: FONT_SIZE_14,
-                                  color: COLORS.redColor,
-                                }}
                                 type="error"
-                                visible={errorMessage}>
-                                {errorMessage}
+                                visible={errors.password}
+                                style={{color: COLORS.redColor}}>
+                                {errors.password}
                               </HelperText>
                             )}
-                          </React.Fragment>
                         </View>
-                        <View
+                        {errorMessage != null && (
+                          <HelperText
+                            style={{
+                              textAlign: 'center',
+                              fontSize: FONT_SIZE_14,
+                              color: COLORS.redColor,
+                            }}
+                            type="error"
+                            visible={errorMessage}>
+                            {errorMessage}
+                          </HelperText>
+                        )}
+                      </React.Fragment>
+                    </View>
+                    <View
+                      style={{
+                        marginBottom: 24,
+                      }}>
+                      <TouchableOpacity
+                        onPress={() =>
+                          NavigationService.navigate('forgot-screen', {
+                            email: values.email,
+                          })
+                        }>
+                        <Text
                           style={{
+                            fontFamily: 'lato',
+                            fontWeight: '600',
+                            fontSize: 16,
+                            color: '#2256DA',
+                            paddingHorizontal: 10,
                             marginBottom: 24,
                           }}>
-                          <TouchableOpacity>
-                            <Text
-                              style={{
-                                fontFamily: 'lato',
-                                fontWeight: '600',
-                                fontSize: 16,
-                                color: '#2256DA',
-                                paddingHorizontal: 10,
-                                marginBottom: 24,
-                              }}>
-                              Forgot Password?
-                            </Text>
-                          </TouchableOpacity>
+                          Forgot Password?
+                        </Text>
+                      </TouchableOpacity>
 
-                          <View style={[FORM_STYLE.footerBtnWrap]}>
-                            <Btn
-                              label={!loading && 'Login'}
-                              mode="contained"
-                              icon={loading && <BouncingDotsLoader />}
-                              color={COLORS.primaryColor}
-                              labelColor={COLORS.whiteColor}
-                              size="default"
-                              uppercase={false}
-                              onPress={handleSubmit}
-                            />
-                          </View>
-                        </View>
+                      <View style={[FORM_STYLE.footerBtnWrap]}>
+                        <Btn
+                          label={!loading && 'Login'}
+                          mode="contained"
+                          icon={loading && <BouncingDotsLoader />}
+                          color={COLORS.primaryColor}
+                          labelColor={COLORS.whiteColor}
+                          size="default"
+                          uppercase={false}
+                          onPress={handleSubmit}
+                        />
                       </View>
                     </View>
                   </View>

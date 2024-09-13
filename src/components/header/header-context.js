@@ -1,4 +1,5 @@
 import React, {createContext, useState, useContext} from 'react';
+import {COLORS} from '../../assets/styles/imports/variables';
 
 // Create a Context for the Header
 const HeaderContext = createContext();
@@ -9,6 +10,7 @@ export const HeaderProvider = ({children}) => {
   const [headerConfig, setHeaderConfig] = useState({
     headerShown: true,
     statusBg: '#fff',
+    headerBottomBorderColor: COLORS.greyColor,
     barStyle: 'dark-content',
     showHomeAction: false,
     showNotifyAction: false,
