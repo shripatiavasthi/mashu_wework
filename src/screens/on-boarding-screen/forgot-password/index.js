@@ -11,6 +11,9 @@ import {GLOBAL_STYLE} from '../../../assets/styles/global-style';
 import {STYLE} from '../login-screen/style';
 import {FORM_STYLE} from '../../../assets/styles/imports/form-style';
 import themes from '../../../assets/styles/themes';
+import USER_API from '../../../utils/helper/API/USER_API';
+import {FONT_SIZE_14} from '../../../assets/styles/imports/typography';
+import navigationService from '../../../navigation/navigation-service';
 
 const ForgotPassword = ({route, navigation}) => {
   const {setHeaderConfig} = useHeader();
@@ -29,14 +32,26 @@ const ForgotPassword = ({route, navigation}) => {
     }, [setHeaderConfig]),
   );
 
-  const submitHandler = data => {
+  const submitHandler = async data => {
     setLoading(true);
-    setTimeout(() => {
-      console.log('Login Data:', data);
-      setLoading(false);
-    }, 2000);
-  };
+    setErrorMessage(null);
+    try {
+      const response = await USER_API.VALIDATE_EMAIL(data.email);
 
+      if (response.status === 200) {
+        console.log('calling forgot api...', response.data);
+        navigationService.navigate('email-sent-screen');
+        // navigation.navigate('ResetPassword', {email: data.email});
+      } else {
+        setErrorMessage('Email not found. Please enter a valid email.');
+      }
+    } catch (error) {
+      console.error('Error validating email:', error);
+      setErrorMessage('An error occurred. Please try again.');
+    } finally {
+      setLoading(false);
+    }
+  };
   return (
     <View style={[GLOBAL_STYLE.safeAreaView, GLOBAL_STYLE.bgColor]}>
       <Formik
@@ -52,7 +67,7 @@ const ForgotPassword = ({route, navigation}) => {
         }}
         onSubmit={values => {
           const data = {
-            username: values.email,
+            email: values.email,
           };
           submitHandler(data);
         }}>

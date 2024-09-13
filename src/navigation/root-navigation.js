@@ -12,6 +12,7 @@ import {navigationRef} from './navigation-service';
 import DataPrivacy from '../components/data-privacy/data-privacy';
 import {MainHeader} from '../components';
 import ForgotPassword from '../screens/on-boarding-screen/forgot-password';
+import EmailSent from '../screens/on-boarding-screen/email-sent-screen';
 
 const Stack = createStackNavigator();
 
@@ -41,6 +42,13 @@ const RootStack = props => {
         <Stack.Screen
           name="forgot-screen"
           component={ForgotPassword}
+          options={{
+            headerShown: false,
+          }}
+        />
+        <Stack.Screen
+          name="email-sent-screen"
+          component={EmailSent}
           options={{
             headerShown: false,
           }}
