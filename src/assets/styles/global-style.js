@@ -13,8 +13,8 @@ import {COLORS} from './imports/variables';
 
 export const GLOBAL_STYLE = StyleSheet.create({
   container: {
-    paddingHorizontal: 20,
-    // marginVertical: 20,
+    flex: 1,
+    paddingHorizontal: 16,
   },
   divider: {
     borderBottomColor: COLORS.borderColor,
@@ -26,7 +26,7 @@ export const GLOBAL_STYLE = StyleSheet.create({
     flex: 1,
   },
   bgColor: {
-    backgroundColor: COLORS.lightGreyColor,
+    backgroundColor: COLORS.whiteColor,
   },
   titleWrap: {
     justifyContent: 'space-between',

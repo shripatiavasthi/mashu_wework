@@ -10,7 +10,7 @@ import {
 
 export const STYLE = StyleSheet.create({
   logoWrap: {
-    marginTop: 30,
+    position: 'absolute',
     alignItems: 'center',
   },
   imageWrap: {
@@ -33,6 +33,15 @@ export const STYLE = StyleSheet.create({
   title: {
     fontSize: FONT_SIZE_30,
     color: COLORS.blackColor,
-    fontWeight: '800',
+    fontWeight: 'bold',
+    fontFamily: 'lato',
+  },
+
+  subtitle: {
+    fontSize: 16,
+    color: COLORS.blackColor,
+    fontWeight: '600',
+    fontFamily: 'lato',
+    marginVertical:10,
   },
 });

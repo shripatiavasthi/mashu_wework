@@ -135,82 +135,85 @@ const MainHeader = React.memo(() => {
   const handledelete = () => {};
 
   return (
-    <React.Fragment>
-      {isFocused && (
-        <View
-          style={{
-            backgroundColor: headerConfig.statusBg,
-            height: StatusBar.currentHeight,
-          }}>
-          <SafeAreaView>
-            <StatusBar
-              translucent
-              backgroundColor={headerConfig.statusBg}
-              barStyle={headerConfig.barStyle}
-            />
-          </SafeAreaView>
-        </View>
-      )}
-
-      <View style={[STYLE.headerWrap]}>
-        <View style={[STYLE.headerLogoWrap]}>
-          {headerConfig.showLogo && (
-            <TouchableOpacity onPress={handleHomeRedirect}>
-              <Image source={GLOBAL_IMAGES.logo} style={[STYLE.headerLogo]} />
-            </TouchableOpacity>
-          )}
-          <View style={{flexDirection: 'row', alignItems: 'center'}}>
-            {headerConfig.showBack && (
-              <Back
-                icon={({color, size}) => <HomeSvg width={size} height={size} />}
-                size={24}
-                onPress={handleBack}
+    headerConfig.headerShown && (
+      <React.Fragment>
+        {isFocused && (
+          <View
+            style={{
+              backgroundColor: headerConfig.statusBg,
+              height: StatusBar.currentHeight,
+            }}>
+            <SafeAreaView>
+              <StatusBar
+                translucent
+                backgroundColor={headerConfig.statusBg}
+                barStyle={headerConfig.barStyle}
               />
-            )}
-            {headerConfig.headerTitle.length > 1 && (
-              <Text
-                style={{
-                  fontSize: 16,
-                  fontWeight: '600',
-                  fontFamily: 'lato',
-                  color: '#414241',
-                  marginLeft: 10,
-                }}>
-                {headerConfig.headerTitle}
-              </Text>
-            )}
+            </SafeAreaView>
           </View>
-        </View>
+        )}
 
-        <View style={[STYLE.headerActionWrap]}>
-          {headerConfig.showHomeAction && (
-            <View style={[STYLE.notifyActionWrap]}>
-              <View style={[STYLE.notifyBtnWrap]}>
-                <IconButton
+        <View style={[STYLE.headerWrap]}>
+          <View style={[STYLE.headerLogoWrap]}>
+            {headerConfig.showLogo && (
+              <TouchableOpacity onPress={handleHomeRedirect}>
+                <Image source={GLOBAL_IMAGES.logo} style={[STYLE.headerLogo]} />
+              </TouchableOpacity>
+            )}
+            <View style={{flexDirection: 'row', alignItems: 'center'}}>
+              {headerConfig.showBack && (
+                <Back
                   icon={({color, size}) => (
                     <HomeSvg width={size} height={size} />
                   )}
-                  size={26}
-                  onPress={handleHomeRedirect}
+                  size={24}
+                  onPress={handleBack}
                 />
-                <Text style={[STYLE.notifyBtnText]}>Home</Text>
-              </View>
+              )}
+              {headerConfig.headerTitle.length > 1 && (
+                <Text
+                  style={{
+                    fontSize: 16,
+                    fontWeight: '600',
+                    fontFamily: 'lato',
+                    color: '#414241',
+                    marginLeft: 10,
+                  }}>
+                  {headerConfig.headerTitle}
+                </Text>
+              )}
             </View>
-          )}
-          {headerConfig.showNotifyAction && (
-            <View style={[STYLE.notifyActionWrap]}>
-              <View style={[STYLE.notifyBtnWrap]}>
-                <IconButton
-                  icon={({color, size}) => (
-                    <NotificationSvg width={size} height={size} />
-                  )}
-                  size={26}
-                  onPress={handleNotificationRedirect}
-                />
+          </View>
+
+          <View style={[STYLE.headerActionWrap]}>
+            {headerConfig.showHomeAction && (
+              <View style={[STYLE.notifyActionWrap]}>
+                <View style={[STYLE.notifyBtnWrap]}>
+                  <IconButton
+                    icon={({color, size}) => (
+                      <HomeSvg width={size} height={size} />
+                    )}
+                    size={26}
+                    onPress={handleHomeRedirect}
+                  />
+                  <Text style={[STYLE.notifyBtnText]}>Home</Text>
+                </View>
               </View>
-            </View>
-          )}
-          {/* <View style={[STYLE.dataUseActionWrap]}>
+            )}
+            {headerConfig.showNotifyAction && (
+              <View style={[STYLE.notifyActionWrap]}>
+                <View style={[STYLE.notifyBtnWrap]}>
+                  <IconButton
+                    icon={({color, size}) => (
+                      <NotificationSvg width={size} height={size} />
+                    )}
+                    size={26}
+                    onPress={handleNotificationRedirect}
+                  />
+                </View>
+              </View>
+            )}
+            {/* <View style={[STYLE.dataUseActionWrap]}>
             <View style={[STYLE.dataUseBtnWrap]}>
               <IconButton
                 icon={({color, size}) => (
@@ -223,7 +226,7 @@ const MainHeader = React.memo(() => {
             </View>
           </View> */}
 
-          {/* <View style={[STYLE.notifyActionWrap]}>
+            {/* <View style={[STYLE.notifyActionWrap]}>
             <View style={[STYLE.logoutBtnWrap]}>
               <IconButton
                 icon={({color, size}) => (
@@ -236,76 +239,76 @@ const MainHeader = React.memo(() => {
             </View>
           </View> */}
 
-          {headerConfig.showMenu && (
-            <View style={[STYLE.notifyActionWrap]}>
-              <View style={[STYLE.logoutBtnWrap]}>
-                {headerConfig.isDrawerOpen && (
-                  <IconButton
-                    icon={({color, size}) => (
-                      <BackIcon width={size} height={size} />
-                    )}
-                    size={26}
-                    onPress={closeDrawer}
-                  />
-                )}
+            {headerConfig.showMenu && (
+              <View style={[STYLE.notifyActionWrap]}>
+                <View style={[STYLE.logoutBtnWrap]}>
+                  {headerConfig.isDrawerOpen && (
+                    <IconButton
+                      icon={({color, size}) => (
+                        <BackIcon width={size} height={size} />
+                      )}
+                      size={26}
+                      onPress={closeDrawer}
+                    />
+                  )}
 
-                {!headerConfig.isDrawerOpen && (
-                  <IconButton
-                    icon={({color, size}) => (
-                      <Menu width={size} height={size} />
-                    )}
-                    size={26}
-                    onPress={openDrawer}
-                  />
-                )}
+                  {!headerConfig.isDrawerOpen && (
+                    <IconButton
+                      icon={({color, size}) => (
+                        <Menu width={size} height={size} />
+                      )}
+                      size={26}
+                      onPress={openDrawer}
+                    />
+                  )}
+                </View>
               </View>
-            </View>
-          )}
+            )}
 
-          {/* Modals */}
-          <SessionModal
-            isModalOpen={homeModal}
-            isModalClose={val => setHomeModal(val)}
-            title="Do you want to go back to the home screen?"
-            btnLeftLabel="No"
-            btnRightLabel="Yes"
-            isSingleBtn={false}
-            btnLeftOnPress={() => setHomeModal(false)}
-            btnRightOnPress={() => {
-              setHomeModal(false);
-              NavigationService.navigate('home-screen');
-            }}
-          />
-          <SessionModal
-            isModalOpen={notificationModal}
-            isModalClose={val => setNotificationModal(val)}
-            title="Do you want redirect in-between of survey to notifications screen?"
-            btnLeftLabel="No"
-            btnRightLabel="Yes"
-            isSingleBtn={false}
-            btnLeftOnPress={() => setNotificationModal(false)}
-            btnRightOnPress={() => {
-              setNotificationModal(false);
-              NavigationService.navigate('notify-list-screen');
-            }}
-          />
-          <SessionModal
-            isModalOpen={drawerUseModel}
-            isModalClose={val => setDrawerUseModel(val)}
-            title="Do you want redirect in-between of survey to side navigation screens?"
-            btnLeftLabel="No"
-            btnRightLabel="Yes"
-            isSingleBtn={false}
-            btnLeftOnPress={() => setDrawerUseModel(false)}
-            btnRightOnPress={() => {
-              setDrawerUseModel(false);
-              NavigationService.navigate('Drawer', {
-                status: true,
-                label: 'Back To The Home',
-              });
-            }}
-          />
-          {/* <SessionModal
+            {/* Modals */}
+            <SessionModal
+              isModalOpen={homeModal}
+              isModalClose={val => setHomeModal(val)}
+              title="Do you want to go back to the home screen?"
+              btnLeftLabel="No"
+              btnRightLabel="Yes"
+              isSingleBtn={false}
+              btnLeftOnPress={() => setHomeModal(false)}
+              btnRightOnPress={() => {
+                setHomeModal(false);
+                NavigationService.navigate('home-screen');
+              }}
+            />
+            <SessionModal
+              isModalOpen={notificationModal}
+              isModalClose={val => setNotificationModal(val)}
+              title="Do you want redirect in-between of survey to notifications screen?"
+              btnLeftLabel="No"
+              btnRightLabel="Yes"
+              isSingleBtn={false}
+              btnLeftOnPress={() => setNotificationModal(false)}
+              btnRightOnPress={() => {
+                setNotificationModal(false);
+                NavigationService.navigate('notify-list-screen');
+              }}
+            />
+            <SessionModal
+              isModalOpen={drawerUseModel}
+              isModalClose={val => setDrawerUseModel(val)}
+              title="Do you want redirect in-between of survey to side navigation screens?"
+              btnLeftLabel="No"
+              btnRightLabel="Yes"
+              isSingleBtn={false}
+              btnLeftOnPress={() => setDrawerUseModel(false)}
+              btnRightOnPress={() => {
+                setDrawerUseModel(false);
+                NavigationService.navigate('Drawer', {
+                  status: true,
+                  label: 'Back To The Home',
+                });
+              }}
+            />
+            {/* <SessionModal
             isModalOpen={''}
             isModalClose={val => setLogoutModal(val)}
             title="Are you sure want to logout?"
@@ -315,9 +318,10 @@ const MainHeader = React.memo(() => {
             btnLeftOnPress={() => setLogoutModal(false)}
             btnRightOnPress={handleLogout}
           /> */}
+          </View>
         </View>
-      </View>
-    </React.Fragment>
+      </React.Fragment>
+    )
   );
 });
 

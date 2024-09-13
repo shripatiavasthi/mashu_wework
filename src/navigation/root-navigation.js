@@ -10,6 +10,7 @@ import LoginScreen from '../screens/on-boarding-screen/login-screen/index';
 // navigation
 import {navigationRef} from './navigation-service';
 import DataPrivacy from '../components/data-privacy/data-privacy';
+import { MainHeader } from '../components';
 
 const Stack = createStackNavigator();
 
@@ -20,6 +21,7 @@ const RootStack = props => {
 
   return (
     <NavigationContainer ref={navigationRef}>
+      <MainHeader />
       <Stack.Navigator initialRouteName="login-screen">
         <Stack.Screen
           name="login-screen"

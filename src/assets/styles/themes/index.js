@@ -9,7 +9,7 @@ import { FONT_REGULAR } from '../imports/typography';
 const fontConfig = {
     default: {
       regular: {
-        fontFamily: FONT_REGULAR,
+        fontFamily: "lato",
         fontWeight: 'normal',
         fontSize: 14, // <-- Try using this but not work
       },
@@ -17,7 +17,7 @@ const fontConfig = {
 };
 
 const inputTheme = {
-    roundness: 12,
+    roundness: 8,
     colors: {
         primary: COLORS.primaryColor,
         placeholder: COLORS.textColor,

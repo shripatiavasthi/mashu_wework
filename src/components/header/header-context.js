@@ -7,6 +7,7 @@ export const useHeader = () => useContext(HeaderContext);
 
 export const HeaderProvider = ({children}) => {
   const [headerConfig, setHeaderConfig] = useState({
+    headerShown: true,
     statusBg: '#fff',
     barStyle: 'dark-content',
     showHomeAction: false,

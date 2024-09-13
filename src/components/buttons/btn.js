@@ -51,7 +51,7 @@ const Btn = props => {
       mode={props.mode}
       color={props.disabled ? COLORS.primaryColor : props.color}
       size={props.size}
-      theme={{roundness: 26}}
+      theme={{roundness: 8}}
       contentStyle={[
         {height: heightSize(props.size), opacity: props.disabled ? 0.5 : 1},
         props.contentStyle,
@@ -61,6 +61,7 @@ const Btn = props => {
         STYLE.label,
         {
           fontSize: fontSize(props.size),
+          fontFamily: 'lato',
           color: props.disabled ? COLORS.primaryColor : props.labelColor,
         },
         props.lablestyle,
