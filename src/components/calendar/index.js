@@ -15,16 +15,21 @@ const CalendarPicker = props => {
     props.initialDate || props.defaultDate || '',
   );
   const [currentYear, setCurrentYear] = useState(
-    moment(props.initialDate || props.defaultDate || new Date()).year()
+    moment(props.initialDate || props.defaultDate || new Date()).year(),
+  );
+  const [currentMonth, setCurrentMonth] = useState(
+    moment(props.initialDate || props.defaultDate || new Date()).month() + 1, // Months are zero-indexed in moment.js
   );
 
   useEffect(() => {
     if (props.initialDate) {
       setCurrentDate(props.initialDate);
       setCurrentYear(moment(props.initialDate).year());
+      setCurrentMonth(moment(props.initialDate).month() + 1);
     } else if (!props.initialDate && !currentDate && props.defaultDate) {
       setCurrentDate(props.defaultDate);
       setCurrentYear(moment(props.defaultDate).year());
+      setCurrentMonth(moment(props.defaultDate).month() + 1);
     }
   }, [props.initialDate, props.defaultDate]);
 
@@ -35,8 +40,19 @@ const CalendarPicker = props => {
 
   const handleYearChange = year => {
     setCurrentYear(year);
-    // Create a new date by updating only the year while keeping the month and day unchanged
-    const newDate = moment(currentDate).set('year', year).format('YYYY-MM-DD');
+    const newDate = moment(currentDate)
+      .year(year)
+      .month(currentMonth - 1)
+      .format('YYYY-MM-DD');
+    setCurrentDateCalendar(newDate, moment(newDate));
+  };
+
+  const handleMonthChange = month => {
+    setCurrentMonth(month);
+    const newDate = moment(currentDate)
+      .year(currentYear)
+      .month(month - 1)
+      .format('YYYY-MM-DD');
     setCurrentDateCalendar(newDate, moment(newDate));
   };
 
@@ -48,6 +64,14 @@ const CalendarPicker = props => {
       years.push(i);
     }
     return years;
+  };
+
+  const generateMonthOptions = () => {
+    const months = moment.months();
+    return months.map((month, index) => ({
+      label: month,
+      value: index + 1,
+    }));
   };
 
   const getDisabledDates = (startDate, endDate, daysToDisable) => {
@@ -68,18 +92,40 @@ const CalendarPicker = props => {
   return (
     <View style={[STYLE.cardWrap]}>
       {/* Year Picker */}
-      <View style={styles.pickerContainer}>
-        <Text style={styles.pickerLabel}>Select Year:</Text>
-        <Picker
-          selectedValue={currentYear}
-          style={styles.picker}
-          onValueChange={year => handleYearChange(year)}>
-          {generateYearOptions().map(year => (
-            <Picker.Item key={year} label={year.toString()} value={year} />
-          ))}
-        </Picker>
-      </View>
+      <View
+        style={{
+          flexDirection: 'row',
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}>
+        <View style={styles.pickerContainer}>
+          <Text style={styles.pickerLabel}>Year:</Text>
+          <Picker
+            selectedValue={currentYear}
+            style={styles.picker}
+            onValueChange={year => handleYearChange(year)}>
+            {generateYearOptions().map(year => (
+              <Picker.Item key={year} label={year.toString()} value={year} />
+            ))}
+          </Picker>
+        </View>
 
+        <View style={styles.pickerContainer}>
+          <Text style={styles.pickerLabel}>Month:</Text>
+          <Picker
+            selectedValue={currentMonth}
+            style={styles.picker}
+            onValueChange={month => handleMonthChange(month)}>
+            {generateMonthOptions().map(month => (
+              <Picker.Item
+                key={month.value}
+                label={month.label}
+                value={month.value}
+              />
+            ))}
+          </Picker>
+        </View>
+      </View>
       {/* Calendar */}
       <Calendar
         current={currentDate}
@@ -149,7 +195,6 @@ const styles = {
   },
   pickerLabel: {
     fontSize: 16,
-    marginRight: 10,
     fontWeight: 'bold',
     color: COLORS.blackColor,
   },
