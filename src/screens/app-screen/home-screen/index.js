@@ -84,6 +84,7 @@ const HomeScreen = () => {
     React.useCallback(() => {
       setHeaderConfig(prevConfig => ({
         ...prevConfig,
+        headerShown: true,
         showNotifyAction: true,
         showMenu: true,
         showLogo: true,

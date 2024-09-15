@@ -86,54 +86,6 @@ const MainHeader = React.memo(() => {
 
   const handleBack = () => NavigationService.goBack();
 
-  const handleLogout = () => {
-    setLogoutModal(false);
-
-    const clearAll = async () => {
-      try {
-        await AsyncStorage.clear();
-        await messaging()
-          .deleteToken()
-          .then(() => {
-            console.log('Token Deleted.');
-          });
-      } catch (e) {
-        // clear error
-      }
-      dispatch({
-        type: 'LOGOUT',
-        username: null,
-        authToken: null,
-        fcmToken: null,
-        // permissions: false,
-        inProgress: false,
-        isCompleted: false,
-        currentQuiz: 0,
-        quizCount: 0,
-        currentSurveyId: null,
-        answerId: null,
-        lastSubmittedSurvey: null,
-        surveyLength: 20,
-        cacheDataId: null,
-        cacheSListDate: null,
-        // steps: 0,
-        // sleep: 0,
-        notificationUpdate: null,
-        badgeStatus: false,
-        // userHealthId: null,
-        resumeSurveyDate: null,
-        fetchLastSubmitted: false,
-        refreshFCMToken: !loginState.refreshFCMToken,
-        dataUseStatus: false,
-      });
-      console.log('Done.');
-    };
-
-    clearAll();
-  };
-
-  const handledelete = () => {};
-
   return (
     headerConfig.headerShown && (
       <React.Fragment>

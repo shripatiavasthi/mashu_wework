@@ -48,7 +48,8 @@ const DataPrivacy = props => {
         ...prevConfig,
         showBack: true,
         showMenu: false,
-        headerTitle: 'Data Privacy',
+        showLogo: false,
+        headerTitle: 'Data Use',
       }));
     }, [setHeaderConfig]),
   );

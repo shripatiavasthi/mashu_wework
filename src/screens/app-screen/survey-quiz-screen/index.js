@@ -666,7 +666,7 @@ const SurveyQuizScreen = props => {
                             errors.text = `Maximum ${surveyQuizList[currentQuiz].max_value} only`;
                           } else if (
                             surveyQuizList[currentQuiz].keyboard_type ===
-                              'number-pad' ||surveyQuizList[currentQuiz].is_numeric &&
+                              'number-pad' || surveyQuizList[currentQuiz].is_numeric &&
                             !ONLY_NUMBER_REGEX.test(values.text)
                           ) {
                             setError(true);

@@ -1,10 +1,16 @@
 import React from 'react';
 import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
-const MenuItem = ({Lefticon, title, onPress, color}) => {
+import RightIcon from '../../../assets/images/imports/icons/menu-right-icon.svg';
+const MenuItem = ({Lefticon, title, onPress, color, isBorder, isRightIcon}) => {
   return (
-    <TouchableOpacity onPress={onPress} style={styles.container}>
-      <View style={styles.iconContainer}>{Lefticon}</View>
-      <Text style={[styles.title, {color: color || '#414241'}]}>{title}</Text>
+    <TouchableOpacity
+      onPress={onPress}
+      style={[styles.container, isBorder ? styles.topBorder : null]}>
+      <View style={{flexDirection: 'row'}}>
+        <View style={styles.iconContainer}>{Lefticon}</View>
+        <Text style={[styles.title, {color: color || '#414241'}]}>{title}</Text>
+      </View>
+      {isRightIcon && <RightIcon width={10} height={10} />}
     </TouchableOpacity>
   );
 };
@@ -12,6 +18,7 @@ const MenuItem = ({Lefticon, title, onPress, color}) => {
 const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
+    justifyContent: 'space-between',
     padding: 16,
     alignItems: 'center',
   },
@@ -21,7 +28,12 @@ const styles = StyleSheet.create({
   title: {
     fontFamily: 'lato',
     fontSize: 16,
-    paddingVertical:3
+    paddingVertical: 8,
+  },
+
+  topBorder: {
+    borderTopWidth: 0.5,
+    borderTopColor: '#D3D3D3',
   },
 });
 

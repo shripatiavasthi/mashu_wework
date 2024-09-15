@@ -19,13 +19,14 @@ const ForgotPassword = ({route, navigation}) => {
   const {setHeaderConfig} = useHeader();
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState(null);
-  const [isEmail, setIsEmail] = useState(route.params.email);
+  const [isEmail, setIsEmail] = useState(route.params.email || '');
 
   useFocusEffect(
     React.useCallback(() => {
       setHeaderConfig(prevConfig => ({
         ...prevConfig,
         headerShown: true,
+        showLogo: false,
         showBack: true,
         headerBottomBorderColor: 'transparent',
       }));
@@ -40,7 +41,7 @@ const ForgotPassword = ({route, navigation}) => {
 
       if (response.status === 200) {
         console.log('calling forgot api...', response.data);
-        navigationService.navigate('email-sent-screen');
+        navigationService.navigate('email-sent-screen', {email: isEmail});
         // navigation.navigate('ResetPassword', {email: data.email});
       } else {
         setErrorMessage('Email not found. Please enter a valid email.');
@@ -56,7 +57,7 @@ const ForgotPassword = ({route, navigation}) => {
     <View style={[GLOBAL_STYLE.safeAreaView, GLOBAL_STYLE.bgColor]}>
       <Formik
         initialValues={{
-          email: '',
+          email: isEmail,
         }}
         validate={values => {
           const errors = {};
@@ -116,7 +117,7 @@ const ForgotPassword = ({route, navigation}) => {
                       <HelperText
                         type="error"
                         visible={errors.email}
-                        style={{color: COLORS.redColor}}>
+                        style={{color: COLORS.erroRedColor}}>
                         {errors.email}
                       </HelperText>
                     )}
@@ -128,7 +129,7 @@ const ForgotPassword = ({route, navigation}) => {
                       style={{
                         textAlign: 'center',
                         fontSize: FONT_SIZE_14,
-                        color: COLORS.redColor,
+                        color: COLORS.erroRedColor,
                       }}
                       type="error"
                       visible={!!errorMessage}>

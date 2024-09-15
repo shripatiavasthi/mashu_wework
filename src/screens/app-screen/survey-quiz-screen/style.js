@@ -19,11 +19,11 @@ export const STYLE = StyleSheet.create({
     flexDirection: 'row',
     paddingHorizontal: 20,
     paddingVertical: 8,
-    backgroundColor:COLORS.whiteColor,
+    backgroundColor: COLORS.whiteColor,
     justifyContent: 'space-between',
     borderTopColor: COLORS.greyColor,
     borderTopWidth: 1,
-    zIndex:2
+    zIndex: 2,
   },
   btnContain: {
     width: '48%',
@@ -61,16 +61,15 @@ export const STYLE = StyleSheet.create({
     marginBottom: 16,
   },
   progresstitle: {
-    fontSize: FONT_SIZE_16,
+    fontSize: FONT_SIZE_14,
     color: COLORS.blackColor,
-    fontWeight: '700',
-    padding:2
+    fontWeight: '800',
+    padding: 2,
   },
   progressSubTitle: {
     fontSize: FONT_SIZE_14,
     color: COLORS.textColor,
     fontWeight: '600',
-    marginBottom: -2,
   },
   progressBar: {
     backgroundColor: COLORS.greyColor,

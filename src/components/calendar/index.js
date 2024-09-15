@@ -1,8 +1,9 @@
 import React, {useEffect, useState} from 'react';
-import {View} from 'react-native';
+import {View, Text} from 'react-native';
 import moment from 'moment';
 import _ from 'lodash';
 import {Calendar} from 'react-native-calendars';
+import {Picker} from '@react-native-picker/picker';
 
 // styles
 import {STYLE} from './style';
@@ -13,18 +14,40 @@ const CalendarPicker = props => {
   const [currentDate, setCurrentDate] = useState(
     props.initialDate || props.defaultDate || '',
   );
+  const [currentYear, setCurrentYear] = useState(
+    moment(props.initialDate || props.defaultDate || new Date()).year()
+  );
 
   useEffect(() => {
     if (props.initialDate) {
       setCurrentDate(props.initialDate);
+      setCurrentYear(moment(props.initialDate).year());
     } else if (!props.initialDate && !currentDate && props.defaultDate) {
       setCurrentDate(props.defaultDate);
+      setCurrentYear(moment(props.defaultDate).year());
     }
   }, [props.initialDate, props.defaultDate]);
 
   const setCurrentDateCalendar = (val, dateString) => {
     setCurrentDate(val);
     props.selectedDate(val, dateString);
+  };
+
+  const handleYearChange = year => {
+    setCurrentYear(year);
+    // Create a new date by updating only the year while keeping the month and day unchanged
+    const newDate = moment(currentDate).set('year', year).format('YYYY-MM-DD');
+    setCurrentDateCalendar(newDate, moment(newDate));
+  };
+
+  const generateYearOptions = () => {
+    const currentYear = moment().year();
+    const startYear = currentYear - 100; // Allows selection from 100 years in the past
+    const years = [];
+    for (let i = startYear; i <= currentYear; i++) {
+      years.push(i);
+    }
+    return years;
   };
 
   const getDisabledDates = (startDate, endDate, daysToDisable) => {
@@ -44,6 +67,20 @@ const CalendarPicker = props => {
 
   return (
     <View style={[STYLE.cardWrap]}>
+      {/* Year Picker */}
+      <View style={styles.pickerContainer}>
+        <Text style={styles.pickerLabel}>Select Year:</Text>
+        <Picker
+          selectedValue={currentYear}
+          style={styles.picker}
+          onValueChange={year => handleYearChange(year)}>
+          {generateYearOptions().map(year => (
+            <Picker.Item key={year} label={year.toString()} value={year} />
+          ))}
+        </Picker>
+      </View>
+
+      {/* Calendar */}
       <Calendar
         current={currentDate}
         initialDate={currentDate}
@@ -102,6 +139,26 @@ CalendarPicker.defaultProps = {
   selectedDate: () => {},
   startDate: null,
   endDate: null,
+};
+
+const styles = {
+  pickerContainer: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    justifyContent: 'center',
+  },
+  pickerLabel: {
+    fontSize: 16,
+    marginRight: 10,
+    fontWeight: 'bold',
+    color: COLORS.blackColor,
+  },
+  picker: {
+    width: 120,
+    borderColor: COLORS.blackColor,
+    backgroundColor: COLORS.whiteColor,
+    borderRadius: 8,
+  },
 };
 
 export default CalendarPicker;

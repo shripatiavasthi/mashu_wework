@@ -253,7 +253,7 @@ const LoginScreen = () => {
                             <HelperText
                               type="error"
                               visible={errors.email}
-                              style={{color: COLORS.redColor}}>
+                              style={{color: COLORS.erroRedColor}}>
                               {errors.email}
                             </HelperText>
                           )}
@@ -307,7 +307,7 @@ const LoginScreen = () => {
                               <HelperText
                                 type="error"
                                 visible={errors.password}
-                                style={{color: COLORS.redColor}}>
+                                style={{color: COLORS.erroRedColor}}>
                                 {errors.password}
                               </HelperText>
                             )}
@@ -351,6 +351,7 @@ const LoginScreen = () => {
 
                       <View style={[FORM_STYLE.footerBtnWrap]}>
                         <Btn
+                          roundness={8}
                           label={!loading && 'Login'}
                           mode="contained"
                           icon={loading && <BouncingDotsLoader />}

@@ -26,7 +26,7 @@ const DrawerScreen = () => {
     React.useCallback(() => {
       setHeaderConfig(prevConfig => ({
         ...prevConfig,
-        showLogo: false,
+        showLogo: true,
         showBack: false,
         isDrawerOpen: true,
         showNotifyAction: false,
@@ -81,6 +81,14 @@ const DrawerScreen = () => {
           refreshFCMToken: !loginState.refreshFCMToken,
           dataUseStatus: false,
         });
+
+        Promise.all([AsyncStorage.clear(), messaging().deleteToken()])
+          .then(() => {
+            console.log('Logout operations completed.');
+          })
+          .catch(e => {
+            console.error('Error during logout operations:', e);
+          });
       } else {
         console.log(
           'Failed to delete profile:',
@@ -96,43 +104,38 @@ const DrawerScreen = () => {
   const handleLogout = () => {
     setLogoutModal(false);
 
-    const clearAll = async () => {
-      try {
-        await AsyncStorage.clear();
-        await messaging()
-          .deleteToken()
-          .then(() => {
-            console.log('Token Deleted.');
-          });
-      } catch (e) {
-        console.log(e);
-      }
-      dispatch({
-        type: 'LOGOUT',
-        username: null,
-        authToken: null,
-        fcmToken: null,
-        inProgress: false,
-        isCompleted: false,
-        currentQuiz: 0,
-        quizCount: 0,
-        currentSurveyId: null,
-        answerId: null,
-        lastSubmittedSurvey: null,
-        surveyLength: 20,
-        cacheDataId: null,
-        cacheSListDate: null,
-        notificationUpdate: null,
-        badgeStatus: false,
-        resumeSurveyDate: null,
-        fetchLastSubmitted: false,
-        refreshFCMToken: !loginState.refreshFCMToken,
-        dataUseStatus: false,
-      });
-      console.log('Done.');
-    };
+    // Immediately dispatch the logout action
+    dispatch({
+      type: 'LOGOUT',
+      username: null,
+      authToken: null,
+      fcmToken: null,
+      inProgress: false,
+      isCompleted: false,
+      currentQuiz: 0,
+      quizCount: 0,
+      currentSurveyId: null,
+      answerId: null,
+      lastSubmittedSurvey: null,
+      surveyLength: 20,
+      cacheDataId: null,
+      cacheSListDate: null,
+      notificationUpdate: null,
+      badgeStatus: false,
+      resumeSurveyDate: null,
+      fetchLastSubmitted: false,
+      refreshFCMToken: !loginState.refreshFCMToken,
+      dataUseStatus: false,
+    });
 
-    clearAll();
+    // Run async operations in parallel
+    Promise.all([AsyncStorage.clear(), messaging().deleteToken()])
+      .then(() => {
+        console.log('Logout operations completed.');
+      })
+      .catch(e => {
+        console.error('Error during logout operations:', e);
+      });
   };
 
   console.log(loginState);
@@ -143,11 +146,14 @@ const DrawerScreen = () => {
       <MenuItem
         Lefticon={<EyeLensIcon width={24} height={24} />}
         title="Data Use"
+        isRightIcon={true}
         onPress={handleDataUsePress}
       />
       <MenuItem
         Lefticon={<CircleTick width={24} height={24} />}
         title="Completed Surveys"
+        isRightIcon={true}
+        isBorder={true}
         onPress={handleCompletedSurveysPress}
       />
 
@@ -163,6 +169,7 @@ const DrawerScreen = () => {
       <MenuItem
         Lefticon={<Delete width={24} height={24} />}
         title="Delete Account"
+        isBorder={true}
         onPress={handleDeleteAccountPress}
         color="#D03238"
       />

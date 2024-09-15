@@ -21,7 +21,7 @@ const inputTheme = {
     colors: {
         primary: COLORS.primaryColor,
         placeholder: COLORS.textColor,
-        error: COLORS.redColor,
+        error: COLORS.erroRedColor,
         text: COLORS.blackColor,
         underlineColor:'red',
     },

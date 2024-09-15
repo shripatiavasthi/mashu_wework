@@ -51,7 +51,9 @@ const Btn = props => {
       mode={props.mode}
       color={props.disabled ? COLORS.primaryColor : props.color}
       size={props.size}
-      theme={{roundness: 8}}
+      theme={{
+        roundness: props.roundness ? props.roundness : 26,
+      }}
       contentStyle={[
         {height: heightSize(props.size), opacity: props.disabled ? 0.5 : 1},
         props.contentStyle,

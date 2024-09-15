@@ -10,9 +10,10 @@ import {Btn} from '../../../components';
 import {TouchableOpacity} from 'react-native-gesture-handler';
 import navigationService from '../../../navigation/navigation-service';
 
-const EmailSent = () => {
+const EmailSent = ({route, navigation}) => {
   const {setHeaderConfig} = useHeader();
   const [loading, setLoading] = useState(false);
+  const {email} = route.params;
 
   useFocusEffect(
     React.useCallback(() => {
@@ -24,7 +25,7 @@ const EmailSent = () => {
 
   return (
     <View style={[GLOBAL_STYLE.safeAreaView, GLOBAL_STYLE.bgColor]}>
-      <View style={[GLOBAL_STYLE.container, {flex: 1, marginBottom: "20%"}]}>
+      <View style={[GLOBAL_STYLE.container, {flex: 1, marginBottom: '20%'}]}>
         <View style={{flex: 1, justifyContent: 'center'}}>
           <View style={[STYLE.titleWrap]}>
             <Text style={[STYLE.title]}>Check your email</Text>
@@ -36,12 +37,14 @@ const EmailSent = () => {
                   fontSize: 16,
                   fontWeight: '700',
                 }}>
-                karanmahatocse@gmail.com.
+                {email}
               </Text>{' '}
               please check your email to reset your password.
             </Text>
             <View style={{flexDirection: 'row'}}>
-              <Text style={[STYLE.subtitle,{color:'#666666'}]}>Did not get it?</Text>
+              <Text style={[STYLE.subtitle, {color: '#666666'}]}>
+                Did not get it?
+              </Text>
               <TouchableOpacity>
                 <Text
                   style={[
@@ -62,7 +65,7 @@ const EmailSent = () => {
               labelColor={COLORS.whiteColor}
               size="default"
               uppercase={false}
-              onPress={() => navigationService.navigate("login-screen")}
+              onPress={() => navigationService.navigate('login-screen')}
             />
           </View>
         </View>
