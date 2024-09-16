@@ -187,10 +187,13 @@ const SurveyQuizScreen = props => {
 
         setAnswerList(prev => [...prev, ...newAnswerList]);
 
+        console.log('templist..........', tempList.length);
+        const activeQuestions = tempList.filter(question => question.is_active);
+        console.log('activeQuestions..........', activeQuestions.length);
         // Update state and UI
-        setSurveyQuizList(tempList);
-        dispatch({type: 'SURVEY_LENGTH', surveyLength: tempList.length});
-        storeData('@surveyLength', tempList.length);
+        setSurveyQuizList(activeQuestions);
+        dispatch({type: 'SURVEY_LENGTH', surveyLength: activeQuestions.length});
+        storeData('@surveyLength', activeQuestions.length);
         setLoading(false);
       }
     } catch (error) {
@@ -357,7 +360,6 @@ const SurveyQuizScreen = props => {
     return false; // Non-mandatory questions pass by default
   };
 
-  console.log('Current quiz.........', currentQuiz);
   const postAnswerDB = async () => {
     try {
       setServerResponse(true);
@@ -672,12 +674,12 @@ const SurveyQuizScreen = props => {
                           ) {
                             setError(true);
                             errors.text = 'Only digit required';
-                          }
-                          else if (
+                          } else if (
                             (surveyQuizList[currentQuiz].keyboard_type ===
                               'number-pad' ||
-                              surveyQuizList[currentQuiz].is_numeric)&& values.text &&
-                              values.text<=0
+                              surveyQuizList[currentQuiz].is_numeric) &&
+                            values.text &&
+                            values.text <= 0
                           ) {
                             setError(true);
                             errors.text = 'value must be greater than zero';
@@ -798,14 +800,17 @@ const SurveyQuizScreen = props => {
                   <View style={[STYLE.quizOptions]}>
                     {surveyQuizList[currentQuiz]?.question_type == 'tab' && (
                       <React.Fragment>
-                        {console.log("options",surveyQuizList[currentQuiz]?.options)}
+                        {console.log(
+                          'options',
+                          surveyQuizList[currentQuiz]?.options,
+                        )}
                         <Tabs
                           showLabel={true}
                           data={surveyQuizList[currentQuiz]?.options}
                           onChange={(value, _dataArr) => {
                             let newQuizList = [...surveyQuizList];
-                          newQuizList[currentQuiz].options = _dataArr;
-                          newQuizList[currentQuiz].answer = value;
+                            newQuizList[currentQuiz].options = _dataArr;
+                            newQuizList[currentQuiz].answer = value;
                             setSurveyQuizList(newQuizList);
                             // setAnswer("Email");
                           }}

@@ -49,7 +49,6 @@ const CompletedSurveys = () => {
     setLoading(true);
     SURVEY_API.COMPLETED_SURVEY(loginState.authToken)
       .then(response => {
-        console.log('Completed Survey Data:', response.data);
         const filteredSurveys = response.data.list.filter(
           survey =>
             survey.answer > 0 &&
@@ -68,7 +67,6 @@ const CompletedSurveys = () => {
     setRefreshing(true);
     try {
       const response = await SURVEY_API.COMPLETED_SURVEY(loginState.authToken);
-      console.log('Refreshed Survey Data:', response.data);
       const filteredSurveys = response.data.list.filter(
         survey =>
           survey.answer > 0 &&
