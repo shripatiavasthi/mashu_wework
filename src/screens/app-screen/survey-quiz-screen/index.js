@@ -665,12 +665,22 @@ const SurveyQuizScreen = props => {
                             setError(true);
                             errors.text = `Maximum ${surveyQuizList[currentQuiz].max_value} only`;
                           } else if (
-                            surveyQuizList[currentQuiz].keyboard_type ===
-                              'number-pad' || surveyQuizList[currentQuiz].is_numeric &&
+                            (surveyQuizList[currentQuiz].keyboard_type ===
+                              'number-pad' ||
+                              surveyQuizList[currentQuiz].is_numeric) &&
                             !ONLY_NUMBER_REGEX.test(values.text)
                           ) {
                             setError(true);
                             errors.text = 'Only digit required';
+                          }
+                          else if (
+                            (surveyQuizList[currentQuiz].keyboard_type ===
+                              'number-pad' ||
+                              surveyQuizList[currentQuiz].is_numeric)&& values.text &&
+                              values.text<=0
+                          ) {
+                            setError(true);
+                            errors.text = 'value must be greater than zero';
                           } else {
                             setError(false);
                           }
@@ -695,7 +705,9 @@ const SurveyQuizScreen = props => {
                               selectionColor={COLORS.primaryColor}
                               label={surveyQuizList[currentQuiz]?.placeholder}
                               keyboardType={
-                                surveyQuizList[currentQuiz]?.keyboard_type
+                                surveyQuizList[currentQuiz].is_numeric
+                                  ? 'number-pad'
+                                  : surveyQuizList[currentQuiz]?.keyboard_type
                               }
                               returnKeyType={'done'}
                               style={[FORM_STYLE.inputText]}
@@ -786,19 +798,14 @@ const SurveyQuizScreen = props => {
                   <View style={[STYLE.quizOptions]}>
                     {surveyQuizList[currentQuiz]?.question_type == 'tab' && (
                       <React.Fragment>
+                        {console.log("options",surveyQuizList[currentQuiz]?.options)}
                         <Tabs
                           showLabel={true}
                           data={surveyQuizList[currentQuiz]?.options}
                           onChange={(value, _dataArr) => {
                             let newQuizList = [...surveyQuizList];
-                            newQuizList[currentQuiz].answer = value;
-                            newQuizList[currentQuiz].options = newQuizList[
-                              currentQuiz
-                            ].options.map(option => ({
-                              ...option,
-                              isSelected:
-                                option.option_value === value ? true : false,
-                            }));
+                          newQuizList[currentQuiz].options = _dataArr;
+                          newQuizList[currentQuiz].answer = value;
                             setSurveyQuizList(newQuizList);
                             // setAnswer("Email");
                           }}

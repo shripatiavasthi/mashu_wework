@@ -1,4 +1,4 @@
-import React, {useContext, useEffect, useState} from 'react';
+import React, {useContext} from 'react';
 import {View, Image} from 'react-native';
 
 import {List, Text, TouchableRipple} from 'react-native-paper';
@@ -16,50 +16,37 @@ import {GLOBAL_ILLUSTRATION} from '../../assets/images/global-images';
 
 const Tabs = props => {
   const {loginState} = useContext(AuthContext);
-  const [data, setData] = useState(props.data);
-
-  // Initialize the selection state based on defaultSelected prop
-  useEffect(() => {
-    if (props.defaultSelected !== undefined) {
-      setData(prevData =>
-        prevData.map(item => ({
-          ...item,
-          isSelected: item.option_value === props.defaultSelected,
-        })),
-      );
-    }
-  }, [props.defaultSelected]);
 
   // handle on change of check
   const handleChange = value => {
-    let _dataArr = [...data];
+    let _dataArr = [...props.data];
 
     if (props.isMultiple) {
-      _dataArr = _dataArr.map(elems => {
+      _dataArr.some(elems => {
         if (elems.option_value === value) {
           elems.isSelected = !elems.isSelected;
         }
-        return elems;
       });
     } else {
-      _dataArr = _dataArr.map(elems => {
+      _dataArr.some(elems => {
         if (elems.option_value === value) {
           elems.isSelected = true;
         } else {
           elems.isSelected = false;
         }
-        return elems;
       });
     }
 
-    setData(_dataArr);
+    // console.log(value, event, _dataArr, "value, event, _dataArr")
+
     props.onChange(value, _dataArr);
     console.log(value, _dataArr, 'selected checkbox');
+    // props.onChange(_dataArr);
   };
 
   return (
     <View style={[STYLE.tabWrap]}>
-      {data.map((item, index) => {
+      {props.data.map((item, index) => {
         console.log(item);
         return (
           <View
@@ -101,7 +88,6 @@ Tabs.defaultProps = {
   onChange: () => {},
   isMultiple: false,
   showLabel: true,
-  defaultSelected: undefined,
 };
 
 export default Tabs;
