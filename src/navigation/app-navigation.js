@@ -17,6 +17,7 @@ import {navigationRef} from './navigation-service';
 import DataPrivacy from '../components/data-privacy/data-privacy';
 import DrawerNavigation from './drawer-navigation';
 import {MainHeader} from '../components';
+import Notification from '../components/local-notification/notification';
 
 const Stack = createStackNavigator();
 
@@ -86,6 +87,7 @@ const AppStack = props => {
           }}
         />
       </Stack.Navigator>
+      <Notification />
     </NavigationContainer>
   );
 };

@@ -236,8 +236,8 @@ const HomeScreen = () => {
   useEffect(() => {}, []);
   const FBnotify = () => {
     messaging().onNotificationOpenedApp(msg => {
+      console.log("notifnation sent", msg)
       if (msg) {
-        console.log('nififi', msg);
         navigation.navigate('notify-details-screen', {
           item: {
             title: msg.notification.title,

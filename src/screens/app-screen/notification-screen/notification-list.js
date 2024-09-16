@@ -80,7 +80,6 @@ const NotificationListScreen = () => {
       );
 
       let data = res.data;
-      console.log('notification data', data);
       if (data.status === 'success') {
         console.log(data?.list);
         setNotificationList(data?.list.reverse());

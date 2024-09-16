@@ -182,6 +182,7 @@ const NotificationDetail = ({route}) => {
   const {width} = useWindowDimensions();
   const {item} = route.params;
   const {setHeaderConfig} = useHeader();
+  console.log("noti received.............",item)
 
   useFocusEffect(
     React.useCallback(() => {
