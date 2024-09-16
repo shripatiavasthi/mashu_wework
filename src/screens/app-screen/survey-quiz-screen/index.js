@@ -339,7 +339,7 @@ const SurveyQuizScreen = props => {
           }
         }
       });
-      return tempArr.length > 0; // Return true if there are unselected items
+      return false; // Return true if there are unselected items
     }
 
     // Check for mandatory questions
