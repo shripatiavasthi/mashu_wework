@@ -71,6 +71,7 @@ const EmailSent = ({route, navigation}) => {
           </View>
           <View style={{marginTop: 34}}>
             <Btn
+              roundness={8}
               label={!loading ? 'Back to Login' : null}
               mode="contained"
               icon={loading ? <BouncingDotsLoader /> : null}
