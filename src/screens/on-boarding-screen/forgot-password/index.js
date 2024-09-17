@@ -33,26 +33,25 @@ const ForgotPassword = ({route, navigation}) => {
     }, [setHeaderConfig]),
   );
 
-  const submitHandler = async data => {
+  const submitHandler = async (data, {setErrors}) => {
     setLoading(true);
     setErrorMessage(null);
     try {
       const response = await USER_API.VALIDATE_EMAIL(data.email);
-
       if (response.status === 200) {
         console.log('calling forgot api...', response.data);
         navigationService.navigate('email-sent-screen', {email: isEmail});
-        // navigation.navigate('ResetPassword', {email: data.email});
       } else {
-        setErrorMessage('Email not found. Please enter a valid email.');
+        setErrors({email: 'Email not found. Please enter a valid email.'});
       }
     } catch (error) {
       console.error('Error validating email:', error);
-      setErrorMessage('An error occurred. Please try again.');
+      setErrors({email: 'An error occurred. Please try again.'});
     } finally {
       setLoading(false);
     }
   };
+
   return (
     <View style={[GLOBAL_STYLE.safeAreaView, GLOBAL_STYLE.bgColor]}>
       <Formik
@@ -66,11 +65,11 @@ const ForgotPassword = ({route, navigation}) => {
           }
           return errors;
         }}
-        onSubmit={values => {
-          const data = {
-            email: values.email,
-          };
-          submitHandler(data);
+        validateOnBlur={false} // Disable default validation on blur
+        validateOnChange={false} // Disable default validation on change
+        onSubmit={(values, actions) => {
+          const data = {email: values.email};
+          submitHandler(data, actions); // Pass Formik actions for better control
         }}>
         {({
           handleChange,
@@ -79,6 +78,7 @@ const ForgotPassword = ({route, navigation}) => {
           values,
           errors,
           touched,
+          setFieldTouched,
         }) => (
           <View style={[GLOBAL_STYLE.safeAreaView]}>
             <View style={[GLOBAL_STYLE.container, {flex: 1}]}>
@@ -108,12 +108,14 @@ const ForgotPassword = ({route, navigation}) => {
                       onChangeText={text => {
                         handleChange('email')(text);
                         setIsEmail(text);
+                        setErrorMessage(null);
+                        setFieldTouched('email', false); // Reset touched state
                       }}
-                      onBlur={handleBlur('email')}
+                      onBlur={() => setFieldTouched('email', true)}
                       value={isEmail}
                       error={errors.email && touched.email && errors.email}
                     />
-                    {errors.email && touched.email && errors.email && (
+                    {errors.email && touched.email && (
                       <HelperText
                         type="error"
                         visible={errors.email}
@@ -122,24 +124,10 @@ const ForgotPassword = ({route, navigation}) => {
                       </HelperText>
                     )}
                   </View>
-
-                  {/* Error Message */}
-                  {errorMessage && (
-                    <HelperText
-                      style={{
-                        textAlign: 'center',
-                        fontSize: FONT_SIZE_14,
-                        color: COLORS.erroRedColor,
-                      }}
-                      type="error"
-                      visible={!!errorMessage}>
-                      {errorMessage}
-                    </HelperText>
-                  )}
                 </View>
               </View>
 
-              {/* Login Button */}
+              {/* Submit Button */}
               <View style={{marginBottom: 24}}>
                 <Btn
                   label={!loading ? 'Submit' : null}
@@ -149,7 +137,10 @@ const ForgotPassword = ({route, navigation}) => {
                   labelColor={COLORS.whiteColor}
                   size="default"
                   uppercase={false}
-                  onPress={handleSubmit}
+                  onPress={() => {
+                    setFieldTouched('email', true, true); // Force validation when button is pressed
+                    handleSubmit();
+                  }}
                 />
               </View>
             </View>

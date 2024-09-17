@@ -9,6 +9,7 @@ import {STYLE} from '../login-screen/style';
 import {Btn} from '../../../components';
 import {TouchableOpacity} from 'react-native-gesture-handler';
 import navigationService from '../../../navigation/navigation-service';
+import USER_API from '../../../utils/helper/API/USER_API';
 
 const EmailSent = ({route, navigation}) => {
   const {setHeaderConfig} = useHeader();
@@ -22,6 +23,18 @@ const EmailSent = ({route, navigation}) => {
       }));
     }, [setHeaderConfig]),
   );
+
+  const submitHandler = async data => {
+    setLoading(true);
+    try {
+      const response = await USER_API.VALIDATE_EMAIL(email);
+      console.log('calling forgot api...', response.data);
+    } catch (error) {
+      console.error('Error validating email:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <View style={[GLOBAL_STYLE.safeAreaView, GLOBAL_STYLE.bgColor]}>
@@ -45,7 +58,7 @@ const EmailSent = ({route, navigation}) => {
               <Text style={[STYLE.subtitle, {color: '#666666'}]}>
                 Did not get it?
               </Text>
-              <TouchableOpacity>
+              <TouchableOpacity onPress={submitHandler}>
                 <Text
                   style={[
                     STYLE.subtitle,
