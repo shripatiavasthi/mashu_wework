@@ -130,6 +130,7 @@ const ForgotPassword = ({route, navigation}) => {
               {/* Submit Button */}
               <View style={{marginBottom: 24}}>
                 <Btn
+                  roundness={8}
                   label={!loading ? 'Submit' : null}
                   mode="contained"
                   icon={loading ? <BouncingDotsLoader /> : null}
