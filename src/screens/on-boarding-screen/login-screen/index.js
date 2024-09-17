@@ -29,6 +29,7 @@ import {GLOBAL_IMAGES} from '../../../assets/images/global-images';
 import ProfileSvg from '../../../assets/images/imports/icons/profile.svg';
 import LockSvg from '../../../assets/images/imports/icons/eyeclose.svg';
 import UnLockSvg from '../../../assets/images/imports/icons/eye.svg';
+import Logo from '../../../assets/images/imports/stock-image/Gritty-Work-Logo.svg';
 
 // components
 import {Btn} from '../../../components/index';
@@ -169,26 +170,36 @@ const LoginScreen = () => {
         backgroundColor="transparent"
         barStyle="dark-content"
       />
-      <KeyboardAvoidingView
-        behavior={Platform.OS !== 'android' ? 'height' : 'padding'}
-        style={[GLOBAL_STYLE.safeAreaView, GLOBAL_STYLE.bgColor]}>
+      <View style={[GLOBAL_STYLE.safeAreaView, GLOBAL_STYLE.bgColor]}>
         <View
           style={{
             flex: 1,
             justifyContent: 'space-between',
           }}>
-          <Image
-            source={GLOBAL_IMAGES.loginOverlay}
-            style={{
-              width: '100%',
-              resizeMode: 'cover',
-              height: '50%',
-              borderBottomRightRadius: 24,
-              borderBottomLeftRadius: 24,
-              backgroundColor: 'white',
-            }}
-            resizeMode="cover"
-          />
+          <View style={{flex: 1, position: 'relative'}}>
+            <Image
+              source={GLOBAL_IMAGES.loginOverlay}
+              style={{
+                width: '100%',
+                resizeMode: 'cover',
+                height: '100%',
+                borderBottomRightRadius: 24,
+                borderBottomLeftRadius: 24,
+                backgroundColor: 'white',
+              }}
+              resizeMode="cover"
+            />
+            <View
+              style={{
+                position: 'absolute',
+                bottom: 10,
+                left: 0,
+                right: 0,
+                alignItems: 'center',
+              }}>
+              <Logo />
+            </View>
+          </View>
           <View style={[GLOBAL_STYLE.bgColor]}>
             <Formik
               initialValues={{
@@ -369,7 +380,7 @@ const LoginScreen = () => {
             </Formik>
           </View>
         </View>
-      </KeyboardAvoidingView>
+      </View>
     </>
   );
 };

@@ -138,7 +138,7 @@ const ForgotPassword = ({route, navigation}) => {
                   size="default"
                   uppercase={false}
                   onPress={() => {
-                    setFieldTouched('email', true, true); // Force validation when button is pressed
+                    setFieldTouched('email', true, true);
                     handleSubmit();
                   }}
                 />

@@ -6,6 +6,7 @@ const GLOBAL_IMAGES = {
   surveyImage: require('../images/imports/stock-image/img-2.jpg'),
   loginImage: require('../images/imports/stock-image/img-1.jpg'),
   loginOverlay: require('../images/imports/stock-image/Splash.png'),
+  loginLogo: require('../images/imports/stock-image/Gritty-Work-Logo.svg'),
 };
 
 const GLOBAL_ILLUSTRATION = {
