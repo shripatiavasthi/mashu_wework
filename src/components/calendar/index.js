@@ -9,6 +9,7 @@ import {Picker} from '@react-native-picker/picker';
 import {STYLE} from './style';
 import {COLORS} from '../../assets/styles/imports/variables';
 import {FONT_REGULAR} from '../../assets/styles/imports/typography';
+import {padding} from '../../assets/styles/imports/mixin';
 
 const CalendarPicker = props => {
   const [currentDate, setCurrentDate] = useState(
@@ -191,15 +192,18 @@ const styles = {
   pickerContainer: {
     alignItems: 'center',
     flexDirection: 'row',
-    justifyContent: 'center',
+    justifyContent: 'space-between',
+    padding: 3,
   },
   pickerLabel: {
     fontSize: 16,
+
     fontWeight: 'bold',
     color: COLORS.blackColor,
   },
   picker: {
     width: 120,
+    color: COLORS.blackColor,
     borderColor: COLORS.blackColor,
     backgroundColor: COLORS.whiteColor,
     borderRadius: 8,

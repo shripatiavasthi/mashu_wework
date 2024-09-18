@@ -6,7 +6,7 @@ const MenuItem = ({Lefticon, title, onPress, color, isBorder, isRightIcon}) => {
     <TouchableOpacity
       onPress={onPress}
       style={[styles.container, isBorder ? styles.topBorder : null]}>
-      <View style={{flexDirection: 'row'}}>
+      <View style={{flexDirection: 'row', alignItems:"center"}}>
         <View style={styles.iconContainer}>{Lefticon}</View>
         <Text style={[styles.title, {color: color || '#414241'}]}>{title}</Text>
       </View>

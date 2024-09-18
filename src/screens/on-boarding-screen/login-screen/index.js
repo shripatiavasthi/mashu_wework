@@ -339,7 +339,7 @@ const LoginScreen = () => {
                     </View>
                     <View
                       style={{
-                        marginBottom: 24,
+                        marginBottom: 18,
                       }}>
                       <TouchableOpacity
                         onPress={() =>
@@ -354,7 +354,7 @@ const LoginScreen = () => {
                             fontSize: 16,
                             color: '#2256DA',
                             paddingHorizontal: 10,
-                            marginBottom: 24,
+                            marginVertical: 24,
                           }}>
                           Forgot Password?
                         </Text>

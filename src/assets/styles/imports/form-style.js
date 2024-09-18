@@ -17,7 +17,7 @@ export const FORM_STYLE = StyleSheet.create({
 
   },
   formRow: {
-    marginBottom: 20
+    marginBottom: 8
   },
   btnWrap: {
     marginTop: 48

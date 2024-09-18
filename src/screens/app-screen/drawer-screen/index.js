@@ -145,7 +145,7 @@ const DrawerScreen = () => {
 
       <MenuItem
         Lefticon={<EyeLensIcon width={24} height={24} />}
-        title="Data Use"
+        title="Data Privacy"
         isRightIcon={true}
         onPress={handleDataUsePress}
       />

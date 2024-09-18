@@ -61,7 +61,9 @@ const SurveyCard = ({survey, onStart, onResume}) => {
                 flexDirection: 'column',
               }}>
               <View style={styles.header}>
-                <Text style={styles.title}>{survey.survey_name}</Text>
+                <Text style={styles.title} numberOfLines={1}>
+                  {survey.survey_name}
+                </Text>
               </View>
 
               <View style={styles.dateContainer}>
@@ -134,9 +136,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 16,
     marginBottom: 16,
   },
-  card: {
-    height: 142,
-  },
+
   cardContent: {
     flexDirection: 'row',
     flex: 1,
@@ -190,6 +190,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   notStartedContainer: {
+    marginTop: 5,
     backgroundColor: '#E7EFFC',
     alignItems: 'center',
     justifyContent: 'center',

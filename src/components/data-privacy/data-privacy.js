@@ -49,7 +49,7 @@ const DataPrivacy = props => {
         showBack: true,
         showMenu: false,
         showLogo: false,
-        headerTitle: 'Data Use',
+        headerTitle: 'Data Privacy',
       }));
     }, [setHeaderConfig]),
   );

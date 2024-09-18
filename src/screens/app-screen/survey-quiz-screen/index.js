@@ -499,12 +499,14 @@ const SurveyQuizScreen = props => {
     }
   }, [contentSize, scrollViewHeight]);
 
-  console.log(
-    'slider',
-    (currentQuiz + 1) / loginState.surveyLength,
-    currentQuiz + 1,
-    loginState.surveyLength,
-  );
+  // console.log(
+  //   'slider',
+  //   (currentQuiz + 1) / loginState.surveyLength,
+  //   currentQuiz + 1,
+  //   loginState.surveyLength,
+  // );
+
+  console.log('options.......', checkboxAnswer);
 
   return (
     <SafeAreaView style={[GLOBAL_STYLE.safeAreaView, GLOBAL_STYLE.bgColor]}>
@@ -619,6 +621,7 @@ const SurveyQuizScreen = props => {
                                   minLabel={item?.min_text}
                                   maxLabel={item?.max_text}
                                   onChange={(low, high) => {
+                                    console.log('value xyx.......', low);
                                     let newQuizList = [...surveyQuizList];
                                     newQuizList[currentQuiz].options[
                                       index
@@ -629,7 +632,7 @@ const SurveyQuizScreen = props => {
                                     console.log('onTouch', val);
                                     surveyQuizList[currentQuiz].options[
                                       index
-                                    ].isSelected = val;
+                                    ].isSelected = true;
 
                                     console.log(
                                       'surveyQuizListSlider',
@@ -775,26 +778,30 @@ const SurveyQuizScreen = props => {
                     )}
                   </View>
                   <View style={[STYLE.quizOptions]}>
-                    {surveyQuizList[currentQuiz]?.question_type ==
+                    {surveyQuizList[currentQuiz]?.question_type ===
                       'checkbox' && (
-                      <React.Fragment>
-                        <View style={[STYLE.subTitleWrap]}>
-                          <Text style={[STYLE.subTitle]}>
-                            Select all that apply
-                          </Text>
-                        </View>
-                        <CheckboxList
-                          data={surveyQuizList[currentQuiz]?.options}
-                          onChange={(value, _dataArr) => {
-                            let newQuizList = [...surveyQuizList];
-                            newQuizList[currentQuiz].options = _dataArr;
-                            setSurveyQuizList(newQuizList);
-                            setCheckboxAnswer(current => [...current, value]);
-                            console.log('_dataArr', _dataArr);
-                          }}
-                          defaultSelected={surveyQuizList[currentQuiz]?.answer}
-                        />
-                      </React.Fragment>
+                      <CheckboxList
+                        data={surveyQuizList[currentQuiz]?.options.map(
+                          option => ({
+                            ...option,
+                            isSelected: surveyQuizList[
+                              currentQuiz
+                            ]?.answer.includes(option.option_text),
+                          }),
+                        )}
+                        onChange={updatedOptions => {
+                          // Update the state with new options and answers
+                          let newQuizList = [...surveyQuizList];
+                          newQuizList[currentQuiz].options = updatedOptions;
+
+                          // Optional: Update the answer array based on selected checkboxes
+                          newQuizList[currentQuiz].answer = updatedOptions
+                            .filter(item => item.isSelected)
+                            .map(item => item.option_text);
+
+                          setSurveyQuizList(newQuizList);
+                        }}
+                      />
                     )}
                   </View>
                   <View style={[STYLE.quizOptions]}>
