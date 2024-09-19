@@ -59,62 +59,70 @@ const SurveyCard = ({survey, onStart, onResume}) => {
               style={{
                 justifyContent: 'space-between',
                 flexDirection: 'column',
+                width: '100%',
               }}>
               <View style={styles.header}>
-                <Text style={styles.title} numberOfLines={1}>
-                  {survey.survey_name}
-                </Text>
+                <Text style={styles.title}>{survey.survey_name}</Text>
               </View>
 
-              <View style={styles.dateContainer}>
-                <View style={styles.dateWrapper}>
-                  <Text style={styles.dateTextLabel}>Start Date</Text>
-                  <Text style={styles.dateText}>{startDateFormatted}</Text>
-                </View>
+              <View
+                style={{
+                  flexDirection: 'row',
+                  width: '100%',
+                }}>
                 <View>
-                  <Text style={styles.dateTextLabel}>End Date</Text>
-                  <Text style={styles.dateText}>{endDateFormatted}</Text>
-                </View>
-              </View>
+                  <View style={styles.dateContainer}>
+                    <View style={styles.dateWrapper}>
+                      <Text style={styles.dateTextLabel}>Start Date</Text>
+                      <Text style={styles.dateText}>{startDateFormatted}</Text>
+                    </View>
+                    <View>
+                      <Text style={styles.dateTextLabel}>End Date</Text>
+                      <Text style={styles.dateText}>{endDateFormatted}</Text>
+                    </View>
+                  </View>
 
-              {survey.answer > 0 ? (
-                <View>
-                  <ProgressBar
-                    progress={progress}
-                    color="green"
-                    style={styles.progressBar}
-                  />
-                  <Text style={styles.progressText}>
-                    <Text
-                      style={
-                        styles.progressTextBold
-                      }>{`${survey.answer}/${survey.questions} `}</Text>
-                    {`${
-                      survey.questions > 1 ? 'Questions' : 'Question'
-                    } Completed`}
-                  </Text>
+                  {survey.answer > 0 ? (
+                    <View>
+                      <ProgressBar
+                        progress={progress}
+                        color="green"
+                        style={styles.progressBar}
+                      />
+                      <Text style={styles.progressText}>
+                        <Text
+                          style={
+                            styles.progressTextBold
+                          }>{`${survey.answer}/${survey.questions} `}</Text>
+                        {`${
+                          survey.questions > 1 ? 'Questions' : 'Question'
+                        } Completed`}
+                      </Text>
+                    </View>
+                  ) : (
+                    <View style={styles.notStartedContainer}>
+                      <Text style={styles.notStartedText}>{`${
+                        survey.questions
+                      } ${
+                        survey.questions > 1 ? 'Questions' : 'Question'
+                      }`}</Text>
+                    </View>
+                  )}
                 </View>
-              ) : (
-                <View style={styles.notStartedContainer}>
-                  <Text style={styles.notStartedText}>{`${survey.questions} ${
-                    survey.questions > 1 ? 'Questions' : 'Question'
-                  }`}</Text>
-                </View>
-              )}
+
+                {survey.questions > 0 && (
+                  <TouchableOpacity style={styles.button} onPress={handlePress}>
+                    {survey.answer > 0 ? (
+                      <ResumeIcon width={60} height={60} />
+                    ) : (
+                      <StartIcon width={60} height={60} />
+                    )}
+                  </TouchableOpacity>
+                )}
+              </View>
             </View>
           </View>
-
-          {survey.questions > 0 && (
-            <TouchableOpacity style={styles.button} onPress={handlePress}>
-              {survey.answer > 0 ? (
-                <ResumeIcon width={60} height={60} />
-              ) : (
-                <StartIcon width={60} height={60} />
-              )}
-            </TouchableOpacity>
-          )}
         </View>
-
         {isExpired && (
           <View style={styles.expiryContainer}>
             <Text style={styles.expiryText}>
@@ -220,11 +228,8 @@ const styles = StyleSheet.create({
     fontWeight: '500',
   },
   button: {
-    position: 'absolute',
-    justifyContent: 'center',
-    right: 0,
-    bottom: 0,
-    top: 0,
+    alignItems: 'flex-end',
+    flex: 1,
   },
 });
 
