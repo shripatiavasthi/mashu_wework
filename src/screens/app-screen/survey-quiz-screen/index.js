@@ -155,6 +155,13 @@ const SurveyQuizScreen = props => {
           if (answer) {
             newAnswerList.push(answer);
 
+            console.log('answer.......................', answer.answer);
+
+            const selectedAnswers =
+              question.question_type === 'checkbox' && answer.answer
+                ? answer.answer.split(',')
+                : [];
+
             const updatedOptions = question.options.map(option => {
               if (question.question_type === 'slider_group') {
                 return {
@@ -162,6 +169,11 @@ const SurveyQuizScreen = props => {
                   isSelected:
                     parseInt(answer.answer) > option.min_value ? true : false,
                   answer: answer.answer,
+                };
+              } else if (question.question_type === 'checkbox') {
+                return {
+                  ...option,
+                  isSelected: selectedAnswers.includes(option.option_value),
                 };
               } else {
                 return {
@@ -189,9 +201,10 @@ const SurveyQuizScreen = props => {
 
         console.log('templist..........', tempList.length);
         const activeQuestions = tempList.filter(question => question.is_active);
-        console.log('activeQuestions..........', activeQuestions.length);
+        console.log('activeQuestions..........', activeQuestions);
         // Update state and UI
         setSurveyQuizList(activeQuestions);
+
         dispatch({type: 'SURVEY_LENGTH', surveyLength: activeQuestions.length});
         storeData('@surveyLength', activeQuestions.length);
         setLoading(false);
@@ -506,8 +519,6 @@ const SurveyQuizScreen = props => {
   //   loginState.surveyLength,
   // );
 
-  console.log('options.......', checkboxAnswer);
-
   return (
     <SafeAreaView style={[GLOBAL_STYLE.safeAreaView, GLOBAL_STYLE.bgColor]}>
       {loading ? (
@@ -781,14 +792,7 @@ const SurveyQuizScreen = props => {
                     {surveyQuizList[currentQuiz]?.question_type ===
                       'checkbox' && (
                       <CheckboxList
-                        data={surveyQuizList[currentQuiz]?.options.map(
-                          option => ({
-                            ...option,
-                            isSelected: surveyQuizList[
-                              currentQuiz
-                            ]?.answer.includes(option.option_text),
-                          }),
-                        )}
+                        data={surveyQuizList[currentQuiz]?.options}
                         onChange={updatedOptions => {
                           // Update the state with new options and answers
                           let newQuizList = [...surveyQuizList];

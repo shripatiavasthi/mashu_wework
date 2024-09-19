@@ -328,7 +328,7 @@ const LoginScreen = () => {
                             style={{
                               textAlign: 'center',
                               fontSize: FONT_SIZE_14,
-                              color: COLORS.redColor,
+                              color: COLORS.erroRedColor,
                             }}
                             type="error"
                             visible={errorMessage}>
