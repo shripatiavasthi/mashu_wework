@@ -62,7 +62,8 @@ const Tabs = props => {
                 handleChange(item.option_value);
               }}>
               <View style={[STYLE.tabInfoWrap]}>
-                {item?.image === '' && (
+                {(item?.option_value === 'sad' ||
+                  item?.option_value === 'happy') && (
                   <Image
                     source={GLOBAL_ILLUSTRATION[item.option_value]}
                     style={[STYLE.labelImage]}
