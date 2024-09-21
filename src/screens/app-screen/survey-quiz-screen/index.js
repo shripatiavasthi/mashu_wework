@@ -217,7 +217,10 @@ const SurveyQuizScreen = props => {
   };
 
   const markSurveycomplete = async surveyId => {
-    const data =await SURVEY_API.MARK_SURVEY_COMPLETED(surveyId, loginState.authToken);
+    const data = await SURVEY_API.MARK_SURVEY_COMPLETED(
+      surveyId,
+      loginState.authToken,
+    );
   };
 
   // console.log('all answers', answerList);
@@ -308,6 +311,7 @@ const SurveyQuizScreen = props => {
   const nextQuiz = async () => {
     if (surveyQuizList.length - 1 === currentQuiz) {
       setButtonLabel('Finish');
+      await postAnswerDB();
       setSurveyModal(true);
     } else {
       if (surveyQuizList[currentQuiz].question_type !== 'slider_group') {
