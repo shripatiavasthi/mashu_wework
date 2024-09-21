@@ -35,7 +35,19 @@ const completedSurveyAPI = authToken =>
     validateStatus: false,
   });
 
+const markSurveycompletedAPI = (surveyId, authToken) =>
+  axios({
+    method: 'post',
+    url: `${URL['BASE_URL_' + ENVIRONMENT]}/answer/survey/complete/${surveyId}`,
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${authToken}`,
+    },
+    validateStatus: false,
+  });
+
 export default SURVEY_API = {
   SURVEY: surveyAPI,
   COMPLETED_SURVEY: completedSurveyAPI,
+  MARK_SURVEY_COMPLETED: markSurveycompletedAPI,
 };

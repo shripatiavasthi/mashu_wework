@@ -75,6 +75,7 @@ import CACHE_DATAAPI from '../../../utils/helper/API/CACHE_DATA_API';
 import CACHE_DATA_API from '../../../utils/helper/API/CACHE_DATA_API';
 import {LOADER_STYLE} from '../../../components/loader/loader-style';
 import {useHeader} from '../../../components/header/header-context';
+import SURVEY_API from '../../../utils/helper/API/SURVEY_API';
 
 const SurveyQuizScreen = props => {
   const {width} = useWindowDimensions();
@@ -213,6 +214,11 @@ const SurveyQuizScreen = props => {
       console.error('Error fetching answers:', error);
       setLoading(false);
     }
+  };
+
+  const markSurveycomplete = async surveyId => {
+    const data =await SURVEY_API.MARK_SURVEY_COMPLETED(surveyId, loginState.authToken);
+    console.log("dafaghhdgjas", data)
   };
 
   // console.log('all answers', answerList);
@@ -830,6 +836,7 @@ const SurveyQuizScreen = props => {
                       </React.Fragment>
                     )}
                   </View>
+
                   <View style={[STYLE.quizOptions]}>
                     {surveyQuizList[currentQuiz]?.question_type == 'radio' && (
                       <RadioList
@@ -845,6 +852,19 @@ const SurveyQuizScreen = props => {
                       />
                     )}
                   </View>
+
+                  {surveyQuizList[currentQuiz]?.is_mandatory &&
+                    !surveyQuizList[currentQuiz].answer.length > 0 &&
+                    surveyQuizList[currentQuiz]?.question_type !== 'text' && (
+                      <View style={{paddingVertical: 10}}>
+                        <HelperText
+                          type="error"
+                          visible={true}
+                          style={{color: COLORS.redColor}}>
+                          {'Required'}
+                        </HelperText>
+                      </View>
+                    )}
                 </View>
               </View>
             </ScrollView>
@@ -986,7 +1006,7 @@ const SurveyQuizScreen = props => {
         }}
         btnRightOnPress={async () => {
           setSurveyModal(false);
-          await postAnswerDB();
+          markSurveycomplete(props.route.params.surveyId);
           dispatch({type: 'SURVEY_COMPLETE_STATUS', isCompleted: true});
           dispatch({type: 'QUIZ_COUNT', quizCount: 0});
           dispatch({type: 'SURVEY_STATUS', inProgress: false});
