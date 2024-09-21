@@ -274,7 +274,7 @@ dependencies {
 
     implementation project(':react-native-splash-screen')
     implementation 'org.jetbrains:annotations:16.0.2'
-
+    implementation project(':react-native-community-datetimepicker')
     //noinspection GradleDynamicVersion
     implementation "com.facebook.react:react-native:+"  // From node_modules
 

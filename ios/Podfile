@@ -55,6 +55,8 @@ target 'weworksmart' do
 
   pod 'react-native-splash-screen', :path => '../node_modules/react-native-splash-screen'
 
+  pod 'RNDateTimePicker', :path => '../node_modules/@react-native-community/datetimepicker'
+
   target 'weworksmartTests' do
     inherit! :complete
     # Pods for testing

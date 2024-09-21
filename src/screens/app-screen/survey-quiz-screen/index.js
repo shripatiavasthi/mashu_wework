@@ -218,7 +218,6 @@ const SurveyQuizScreen = props => {
 
   const markSurveycomplete = async surveyId => {
     const data =await SURVEY_API.MARK_SURVEY_COMPLETED(surveyId, loginState.authToken);
-    console.log("dafaghhdgjas", data)
   };
 
   // console.log('all answers', answerList);
