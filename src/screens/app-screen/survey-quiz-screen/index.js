@@ -85,9 +85,6 @@ const SurveyQuizScreen = props => {
   const [currentQuiz, setCurrentQuiz] = useState(0);
   const [surveyQuizList, setSurveyQuizList] = useState([]);
 
-  const [checkboxAnswer, setCheckboxAnswer] = useState([]);
-  const [answer, setAnswer] = useState(null);
-
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(true);
 
@@ -368,7 +365,7 @@ const SurveyQuizScreen = props => {
       obj?.options.forEach(item => {
         if (!item.isSelected) {
           console.log(item.question_title);
-          if (!tempArr.includes(item.question_title)) {
+          if (!tempArr.includes(item._id)) {
             tempArr.push(item.question_title); // Ensure no duplicates
           }
         }
@@ -623,7 +620,6 @@ const SurveyQuizScreen = props => {
                             .format('YYYY-MM-DD');
 
                           setSurveyQuizList(newQuizList);
-                          setAnswer(moment.utc(val).format('YYYY-MM-DD'));
                         }}
                       />
                     )}
@@ -634,7 +630,9 @@ const SurveyQuizScreen = props => {
                       surveyQuizList[currentQuiz]?.options.map(
                         (item, index) => {
                           return (
-                            <View style={[STYLE.rangeSliderWrap]} key={index}>
+                            <View
+                              style={[STYLE.rangeSliderWrap]}
+                              key={item?._id}>
                               <View style={[STYLE.subTitleWrap]}>
                                 <Text style={[STYLE.subTitle]}>
                                   {item.question_title}
@@ -650,6 +648,7 @@ const SurveyQuizScreen = props => {
                                       ? item?.max_value + 1
                                       : item?.max_value
                                   }
+                                  reset={nextQuiz}
                                   minLabel={item?.min_text}
                                   maxLabel={item?.max_text}
                                   onChange={(low, high) => {
@@ -800,7 +799,6 @@ const SurveyQuizScreen = props => {
                             let newQuizList = [...surveyQuizList];
                             newQuizList[currentQuiz].answer = value;
                             setSurveyQuizList(newQuizList);
-                            setAnswer(value);
                           }}
                           // multiline={true}
                           mode="filled"
