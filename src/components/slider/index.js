@@ -42,8 +42,10 @@ const RangeSlider = props => {
     if (props.value) {
       setSelectedValue(props.value);
     }
-    if (props.isSelected) setThumbStatus(true);
-  }, [props.value]);
+    if (props.isSelected && parseInt(props.value) > props.min)
+      setThumbStatus(true);
+    else setThumbStatus(false);
+  }, [props.value, props.isSelected]);
 
   const handleValueChange = useCallback(
     (low, high) => {
@@ -61,9 +63,9 @@ const RangeSlider = props => {
 
   const handleOnSliderTouchStart = useCallback((low, high) => {
     console.log('low >>>', low, 'high >>>', high);
-    setThumbStatus(true);
+    setThumbStatus(false);
     setIsUserInteraction(true);
-    props.onTouch(true);
+    props.onTouch(low, high);
   }, []);
 
   return (

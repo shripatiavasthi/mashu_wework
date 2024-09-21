@@ -321,36 +321,35 @@ const SurveyQuizScreen = props => {
   const nextQuiz = async () => {
     if (surveyQuizList.length - 1 === currentQuiz) {
       setButtonLabel('Finish');
-      await postAnswerDB();
       setSurveyModal(true);
-    } else {
-      if (surveyQuizList[currentQuiz].question_type !== 'slider_group') {
-        await postAnswerDB();
-        dispatch({type: 'SURVEY_STATUS', inProgress: true});
+    }
 
-        // Only increment currentQuiz if it's not the last one
-        if (surveyQuizList.length - 1 !== currentQuiz) {
-          dispatch({
-            type: 'CURRENT_QUIZ',
-            currentQuiz: Math.min(totalQuizCount - 1, currentQuiz + 1),
-          });
-          setError(true);
-          setCurrentQuiz(Math.min(totalQuizCount - 1, currentQuiz + 1));
-        }
+    if (surveyQuizList[currentQuiz].question_type !== 'slider_group') {
+      await postAnswerDB();
+      dispatch({type: 'SURVEY_STATUS', inProgress: true});
+
+      // Only increment currentQuiz if it's not the last one
+      if (surveyQuizList.length - 1 !== currentQuiz) {
+        dispatch({
+          type: 'CURRENT_QUIZ',
+          currentQuiz: Math.min(totalQuizCount - 1, currentQuiz + 1),
+        });
+        setError(true);
+        setCurrentQuiz(Math.min(totalQuizCount - 1, currentQuiz + 1));
+      }
+    } else {
+      console.log('tempArr.length', tempArr.length, tempArr);
+      if (tempArr.length == 0) {
+        setQuizModal(false);
+        await postAnswerDB();
+        console.log('tempArr.length', currentQuiz);
+        setCurrentQuiz(Math.min(totalQuizCount - 1, currentQuiz + 1));
+        dispatch({
+          type: 'QUIZ_COUNT',
+          quizCount: Math.min(totalQuizCount - 1, currentQuiz + 1),
+        });
       } else {
-        console.log('tempArr.length', tempArr.length, tempArr);
-        if (tempArr.length == 0) {
-          setQuizModal(false);
-          await postAnswerDB();
-          console.log('tempArr.length', currentQuiz);
-          setCurrentQuiz(Math.min(totalQuizCount - 1, currentQuiz + 1));
-          dispatch({
-            type: 'QUIZ_COUNT',
-            quizCount: Math.min(totalQuizCount - 1, currentQuiz + 1),
-          });
-        } else {
-          setQuizModal(true);
-        }
+        setQuizModal(true);
       }
     }
   };
@@ -364,7 +363,7 @@ const SurveyQuizScreen = props => {
     }
 
     if (obj?.question_type === 'slider_group') {
-      if (!obj?.is_mandatory) return false;
+      // if (!obj?.is_mandatory) return false;
       // Check for slider group options
       obj?.options.forEach(item => {
         if (!item.isSelected) {
@@ -658,6 +657,17 @@ const SurveyQuizScreen = props => {
                                     newQuizList[currentQuiz].options[
                                       index
                                     ].answer = low;
+
+                                    if (item?.answer > item?.min_value) {
+                                      newQuizList[currentQuiz].options[
+                                        index
+                                      ].isSelected = true;
+                                    } else {
+                                      newQuizList[currentQuiz].options[
+                                        index
+                                      ].isSelected = false;
+                                    }
+
                                     setSurveyQuizList(newQuizList);
                                   }}
                                   onTouch={val => {
