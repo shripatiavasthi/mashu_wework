@@ -133,6 +133,10 @@ const SurveyQuizScreen = props => {
         tempList = data?.list?.map(item => ({
           ...item,
           answer: item.question_type === 'checkbox' ? [] : '',
+          options:
+            item.question_type === 'slider_group'
+              ? item.options.map(option => ({...option, answer: ''}))
+              : item.options,
         }));
 
         await fetchAnswers(surveyId);
@@ -165,11 +169,17 @@ const SurveyQuizScreen = props => {
 
             const updatedOptions = question.options.map(option => {
               if (question.question_type === 'slider_group') {
+                const sliderAnswer = answer.options.find(
+                  opt => opt._id === option._id,
+                );
+
                 return {
                   ...option,
                   isSelected:
-                    parseInt(answer.answer) > option.min_value ? true : false,
-                  answer: answer.answer,
+                    parseInt(sliderAnswer?.answer) > option.min_value
+                      ? true
+                      : false,
+                  answer: sliderAnswer ? sliderAnswer.answer : '',
                 };
               } else if (question.question_type === 'checkbox') {
                 return {
@@ -427,25 +437,28 @@ const SurveyQuizScreen = props => {
       } else if (surveyQuizList[currentQuiz].question_type === 'slider_group') {
         let arr = surveyQuizList[currentQuiz].options;
 
-        let ansId = '';
-
         for (let index = 0; index < arr.length; index++) {
           let data = {
             username: loginState.username,
             surveyId: loginState.currentSurveyId,
-            questionId: surveyQuizList[currentQuiz]._id,
+            questionId: surveyQuizList[currentQuiz].options[index]._id,
             is_complete: is_completed,
             answer: surveyQuizList[currentQuiz].options[index].answer || '',
           };
 
-          if (existingAnswer) {
+          const answerExists = answerList.some(answer =>
+            answer.options.some(
+              option =>
+                option._id === surveyQuizList[currentQuiz].options[index]._id,
+            ),
+          );
+
+          if (answerExists) {
             const response = await ANSWER_API.UPDATE_ANSWER(data, authToken);
             console.log('Update Slider Answer:', response.data);
-            ansId = response.data.answer_id;
           } else {
             const response = await ANSWER_API.POST_ANSWER(data, authToken);
             console.log('Post Slider Answer:', response.data);
-            ansId = response.data.answer_id;
           }
         }
         setServerResponse(false);
@@ -631,7 +644,7 @@ const SurveyQuizScreen = props => {
                               <View style={[STYLE.sliderWrap]}>
                                 <RangeSlider
                                   isSelected={item?.isSelected}
-                                  value={surveyQuizList[currentQuiz]?.answer}
+                                  value={item?.answer}
                                   min={item?.min_value}
                                   max={
                                     item?.max_value === item?.min_value
@@ -641,7 +654,6 @@ const SurveyQuizScreen = props => {
                                   minLabel={item?.min_text}
                                   maxLabel={item?.max_text}
                                   onChange={(low, high) => {
-                                    console.log('value xyx.......', low);
                                     let newQuizList = [...surveyQuizList];
                                     newQuizList[currentQuiz].options[
                                       index
@@ -857,8 +869,16 @@ const SurveyQuizScreen = props => {
                   </View>
 
                   {surveyQuizList[currentQuiz]?.is_mandatory &&
-                    !surveyQuizList[currentQuiz].answer.length > 0 &&
-                    surveyQuizList[currentQuiz]?.question_type !== 'text' && (
+                    ((surveyQuizList[currentQuiz].question_type ===
+                      'slider_group' &&
+                      !surveyQuizList[currentQuiz].options.some(
+                        option => option.isSelected,
+                      )) ||
+                      (surveyQuizList[currentQuiz].question_type !==
+                        'slider_group' &&
+                        !surveyQuizList[currentQuiz].answer.length > 0 &&
+                        surveyQuizList[currentQuiz]?.question_type !==
+                          'text')) && (
                       <View style={{paddingVertical: 10}}>
                         <HelperText
                           type="error"
