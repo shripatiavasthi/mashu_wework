@@ -557,7 +557,26 @@ const SurveyQuizScreen = props => {
                 style={[STYLE.progressBar]}
               />
             </View>
+          </View>
 
+          <ScrollView
+            style={[GLOBAL_STYLE.safeAreaView]}
+            contentInsetAdjustmentBehavior="automatic"
+            showsVerticalScrollIndicator={false}
+            onScroll={({nativeEvent}) => {
+              // console.log(nativeEvent.contentOffset, 'height 1');
+              isCloseToBottom(nativeEvent);
+              setContentOffset(nativeEvent.contentOffset);
+            }}
+            onContentSizeChange={(_, height) => {
+              // console.log(height, 'height2');
+              setContentSize(height);
+            }}
+            onLayout={e => {
+              // console.log(e.nativeEvent.layout.height, 'height3');
+              setScrollViewHeight(e.nativeEvent.layout.height);
+            }}
+            scrollEventThrottle={400}>
             <View style={[STYLE.titleWrap]}>
               <Text style={[STYLE.title]}>
                 {/* {currentQuiz != 0 && currentQuiz + '. '}{' '} */}
@@ -574,26 +593,7 @@ const SurveyQuizScreen = props => {
                 </View>
               )}
             </View>
-          </View>
-          <View style={{position: 'relative', flex: 1}}>
-            <ScrollView
-              style={[GLOBAL_STYLE.safeAreaView]}
-              contentInsetAdjustmentBehavior="automatic"
-              showsVerticalScrollIndicator={false}
-              onScroll={({nativeEvent}) => {
-                // console.log(nativeEvent.contentOffset, 'height 1');
-                isCloseToBottom(nativeEvent);
-                setContentOffset(nativeEvent.contentOffset);
-              }}
-              onContentSizeChange={(_, height) => {
-                // console.log(height, 'height2');
-                setContentSize(height);
-              }}
-              onLayout={e => {
-                // console.log(e.nativeEvent.layout.height, 'height3');
-                setScrollViewHeight(e.nativeEvent.layout.height);
-              }}
-              scrollEventThrottle={400}>
+            <View style={{position: 'relative', flex: 1}}>
               <View style={[GLOBAL_STYLE.container]}>
                 <View style={[STYLE.quizOptionWrap]}>
                   <View style={[STYLE.quizOptions]}>
@@ -898,29 +898,30 @@ const SurveyQuizScreen = props => {
                     )}
                 </View>
               </View>
-            </ScrollView>
-            {showScrollIndicator && (
-              <View
-                style={{
-                  height: '100%',
-                  backgroundColor: COLORS.lightGreyColor,
-                  width: 8,
-                  position: 'absolute',
-                  top: 0,
-                  right: 0,
-                }}>
+
+              {showScrollIndicator && (
                 <View
                   style={{
-                    backgroundColor: COLORS.redColor,
-                    // position: "absolute",
-                    top: `${Number(scrollPerc || 0).toFixed(0)}%`,
-                    height: `${scrollElementHeightPercent}%`,
-                    borderRadius: 8,
-                  }}
-                />
-              </View>
-            )}
-          </View>
+                    height: '100%',
+                    backgroundColor: COLORS.lightGreyColor,
+                    width: 8,
+                    position: 'absolute',
+                    top: 0,
+                    right: 0,
+                  }}>
+                  <View
+                    style={{
+                      backgroundColor: COLORS.redColor,
+                      // position: "absolute",
+                      top: `${Number(scrollPerc || 0).toFixed(0)}%`,
+                      height: `${scrollElementHeightPercent}%`,
+                      borderRadius: 8,
+                    }}
+                  />
+                </View>
+              )}
+            </View>
+          </ScrollView>
 
           <View style={[STYLE.btnWrap]}>
             <View style={[STYLE.btnContain]}>

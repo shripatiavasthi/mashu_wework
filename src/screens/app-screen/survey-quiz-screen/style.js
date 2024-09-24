@@ -31,6 +31,7 @@ export const STYLE = StyleSheet.create({
   titleWrap: {
     marginTop: 16,
     marginBottom: 16,
+    paddingHorizontal: 16,
   },
   title: {
     fontSize: FONT_SIZE_24,
