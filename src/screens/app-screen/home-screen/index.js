@@ -236,7 +236,7 @@ const HomeScreen = () => {
   useEffect(() => {}, []);
   const FBnotify = () => {
     messaging().onNotificationOpenedApp(msg => {
-      console.log("notifnation sent", msg)
+      console.log('notifnation sent', msg);
       if (msg) {
         navigation.navigate('notify-details-screen', {
           item: {
@@ -251,10 +251,14 @@ const HomeScreen = () => {
 
     messaging()
       .getInitialNotification()
-      .then(res => {
-        if (res) {
+      .then(msg => {
+        if (msg) {
           navigation.navigate('notify-details-screen', {
-            data: res,
+            item: {
+              title: msg.notification.title,
+              description: msg.notification.body,
+              createdAt: msg.sentTime,
+            },
             isRedirectFrom: 'notification-invoked',
           });
         }

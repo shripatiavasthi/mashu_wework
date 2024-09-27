@@ -48,14 +48,15 @@ export default function Notification() {
     };
 
     const handleNotificationClick = notification => {
-      navigation.navigate('notify-details-screen', {
-        item: {
-          title: notification.title,
-          description: notification.message,
-          createdAt: notification.date,
-        },
-        isRedirectFrom: 'notification-invoked',
-      });
+      notification.foreground &&
+        navigation.navigate('notify-details-screen', {
+          item: {
+            title: notification.title,
+            description: notification.message,
+            createdAt: notification.date,
+          },
+          isRedirectFrom: 'notification-invoked',
+        });
     };
 
     configurePushNotifications(handleNotificationClick);
