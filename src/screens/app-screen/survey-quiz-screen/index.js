@@ -319,6 +319,7 @@ const SurveyQuizScreen = props => {
     if (surveyQuizList.length - 1 === currentQuiz) {
       setButtonLabel('Finish');
       setSurveyModal(true);
+      return
     }
 
     if (surveyQuizList[currentQuiz].question_type !== 'slider_group') {
@@ -546,13 +547,13 @@ const SurveyQuizScreen = props => {
           <View style={[GLOBAL_STYLE.container]}>
             <View style={[STYLE.progressWrap]}>
               <View style={[STYLE.progressTitleWrap]}>
-                <Text style={[STYLE.progresstitle]}>{currentQuiz + 1}</Text>
+                <Text style={[STYLE.progresstitle]}>{currentQuiz}</Text>
                 <Text style={[STYLE.progressSubTitle]}>
                   of {loginState.surveyLength}
                 </Text>
               </View>
               <ProgressBar
-                progress={(currentQuiz + 1) / loginState.surveyLength}
+                progress={(currentQuiz) / loginState.surveyLength}
                 color={COLORS.redColor}
                 style={[STYLE.progressBar]}
               />
@@ -1038,6 +1039,7 @@ const SurveyQuizScreen = props => {
         }}
         btnRightOnPress={async () => {
           setSurveyModal(false);
+          await postAnswerDB();
           markSurveycomplete(props.route.params.surveyId);
           dispatch({type: 'SURVEY_COMPLETE_STATUS', isCompleted: true});
           dispatch({type: 'QUIZ_COUNT', quizCount: 0});

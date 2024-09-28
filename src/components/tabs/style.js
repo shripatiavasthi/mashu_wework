@@ -49,8 +49,7 @@ export const STYLE = StyleSheet.create({
     fontWeight: '700',
     fontSize: FONT_SIZE_16,
     marginLeft: 8,
-    textAlign: 'center',
-    textTransform: 'capitalize',
+    textAlign: 'center'
   },
   labelActive: {
     color: COLORS.greenColor,

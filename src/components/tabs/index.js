@@ -72,7 +72,7 @@ const Tabs = props => {
                 {props.showLabel && (
                   <Text
                     style={[STYLE.label, item.isSelected && STYLE.labelActive]}>
-                    {item.option_text}
+                    {item?.option_value === 'happy' ? 'Happy' : 'Sad'}
                   </Text>
                 )}
               </View>
