@@ -306,7 +306,7 @@ const HomeScreen = () => {
               }}>
               <Text style={styles.welcomeText}>Welcome back!</Text>
               <Text style={styles.dateText}>
-                {moment.tz(new Date(), 'US/Mountain').format('MMM D, YYYY')}
+                {moment(new Date()).format('MMM D, YYYY')}
               </Text>
             </View>
             <Text
@@ -384,7 +384,7 @@ const HomeScreen = () => {
                   }}>
                   <Text style={styles.welcomeText}>Welcome back!</Text>
                   <Text style={styles.dateText}>
-                    {moment.tz(new Date(), 'US/Mountain').format('MMM D, YYYY')}
+                    {moment.tz(Date.now(),'Australia/Sydney').format('MMM D, YYYY')}
                   </Text>
                 </View>
                 <Text

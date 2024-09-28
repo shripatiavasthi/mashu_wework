@@ -97,8 +97,8 @@ const NotificationListScreen = () => {
   }, [loginState.notificationUpdate]);
 
   const renderItem = ({item}) => {
-    const now = moment.tz(Date.now(), 'US/Mountain');
-    const createdMoment = moment.tz(item.createdAt, 'US/Mountain');
+    const now = moment(Date.now());
+    const createdMoment = moment(item.createdAt);
     const diffInHours = now.diff(createdMoment, 'hours');
     let formattedTime;
 

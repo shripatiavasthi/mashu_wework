@@ -19,18 +19,15 @@ const SurveyCard = ({survey, onStart, onResume}) => {
   console.log('survey_name', survey);
   const progress = useMemo(() => answer / questions, [answer, questions]);
   const startDateFormatted = useMemo(
-    () => moment.tz(start_date, 'US/Mountain').format('MMM DD, YYYY'),
+    () => moment(start_date).format('MMM DD, YYYY'),
     [start_date],
   );
   const endDateFormatted = useMemo(
-    () => moment.tz(end_date, 'US/Mountain').format('MMM DD, YYYY'),
+    () => moment(end_date).format('MMM DD, YYYY'),
     [end_date],
   );
-  const currentTime = useMemo(() => moment.tz('US/Mountain'), []);
-  const endDateMoment = useMemo(
-    () => moment.tz(end_date, 'US/Mountain'),
-    [end_date],
-  );
+  const currentTime = useMemo(() => moment(), []);
+  const endDateMoment = useMemo(() => moment(end_date), [end_date]);
   const daysLeft = useMemo(
     () => endDateMoment.diff(currentTime, 'days'),
     [endDateMoment, currentTime],
@@ -47,7 +44,7 @@ const SurveyCard = ({survey, onStart, onResume}) => {
 
   if (
     (status === 'pending' || status === 'in-progress') &&
-    moment.tz(start_date, 'US/Mountain').isBefore(currentTime) &&
+    moment(start_date).isBefore(currentTime) &&
     is_active &&
     !is_completed
   ) {

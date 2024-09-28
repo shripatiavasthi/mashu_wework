@@ -31,7 +31,7 @@ const CompletedSurveys = () => {
   const [refreshing, setRefreshing] = useState(false);
 
   const {setHeaderConfig} = useHeader();
-  const currentTime = useMemo(() => moment.tz('US/Mountain'), []);
+  const currentTime = useMemo(() => moment(), []);
 
   useFocusEffect(
     React.useCallback(() => {
@@ -52,7 +52,7 @@ const CompletedSurveys = () => {
         const filteredSurveys = response.data.list.filter(
           survey =>
             survey.answer > 0 &&
-            moment.tz(survey.start_date, 'US/Mountain').isBefore(currentTime),
+            moment(survey.start_date).isBefore(currentTime),
         );
         setSurveyList(filteredSurveys);
         setLoading(false);
@@ -70,7 +70,7 @@ const CompletedSurveys = () => {
       const filteredSurveys = response.data.list.filter(
         survey =>
           survey.answer > 0 &&
-          moment.tz(survey.start_date, 'US/Mountain').isBefore(currentTime),
+          moment(survey.start_date).isBefore(currentTime),
       );
       setSurveyList(filteredSurveys);
     } catch (error) {
