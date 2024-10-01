@@ -32,7 +32,7 @@
 {
   [FIRApp configure];
 
-  RCTAppSetupPrepareApp(application);
+  RCTAppSetupPrepareApp(application, true);
 
   RCTBridge *bridge = [[RCTBridge alloc] initWithDelegate:self launchOptions:launchOptions];
 
@@ -43,8 +43,10 @@
   _bridgeAdapter = [[RCTSurfacePresenterBridgeAdapter alloc] initWithBridge:bridge contextContainer:_contextContainer];
   bridge.surfacePresenter = _bridgeAdapter.surfacePresenter;
 #endif
+  
+  NSDictionary *initProps = @{};
 
-  UIView *rootView = RCTAppSetupDefaultRootView(bridge, @"weworksmart", nil);
+  UIView *rootView = RCTAppSetupDefaultRootView(bridge, @"weworksmart", initProps, true);
 
   if (@available(iOS 13.0, *)) {
     rootView.backgroundColor = [UIColor systemBackgroundColor];
