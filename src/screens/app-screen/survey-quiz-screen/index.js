@@ -547,13 +547,13 @@ const SurveyQuizScreen = props => {
           <View style={[GLOBAL_STYLE.container]}>
             <View style={[STYLE.progressWrap]}>
               <View style={[STYLE.progressTitleWrap]}>
-                <Text style={[STYLE.progresstitle]}>{currentQuiz}</Text>
+                <Text style={[STYLE.progresstitle]}>{currentQuiz+1}</Text>
                 <Text style={[STYLE.progressSubTitle]}>
                   of {loginState.surveyLength}
                 </Text>
               </View>
               <ProgressBar
-                progress={(currentQuiz) / loginState.surveyLength}
+                progress={(currentQuiz+1) / loginState.surveyLength}
                 color={COLORS.redColor}
                 style={[STYLE.progressBar]}
               />
