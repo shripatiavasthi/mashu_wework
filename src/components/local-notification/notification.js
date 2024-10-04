@@ -2,6 +2,8 @@ import React from 'react';
 import PushNotification from 'react-native-push-notification';
 import messaging from '@react-native-firebase/messaging';
 import {useNavigation} from '@react-navigation/native';
+import PushNotificationIOS from '@react-native-community/push-notification-ios';
+
 
 const configurePushNotifications = onNotificationClick => {
   PushNotification.configure({
