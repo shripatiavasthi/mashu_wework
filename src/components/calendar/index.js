@@ -3,7 +3,7 @@ import {View, Text, TouchableOpacity, Platform} from 'react-native';
 import moment from 'moment';
 import _ from 'lodash';
 import {Calendar} from 'react-native-calendars';
-import DateTimePicker from '@react-native-community/datetimepicker';
+import DateTimePicker from 'react-native-modal-datetime-picker';
 
 // styles
 import {STYLE} from './style';
@@ -89,10 +89,11 @@ const CalendarPicker = props => {
     <View style={[STYLE.cardWrap]}>
       {showDatePicker && (
         <DateTimePicker
-          value={currentDate ? moment(currentDate).toDate() : new Date()}
+          isVisible={showDatePicker}
           mode="date"
-          display={Platform.OS === 'ios' ? 'inline' : 'default'}
-          onChange={handleDateChange}
+          onConfirm={(date) => handleDateChange({type: 'set'}, date)}
+          onCancel={() => setShowDatePicker(false)}
+          date={currentDate ? moment(currentDate).toDate() : new Date()}
           maximumDate={new Date()}
           textColor={COLORS.blackColor}
           accentColor={COLORS.primaryColor}

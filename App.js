@@ -113,28 +113,16 @@ const App = () => {
 
   async function requestUserPermission() {
     const authStatus = await messaging().requestPermission();
-
-    // For android devices running android 13 or API Version 33 & android 14 or above
-    if (Platform.OS === 'android')
-      await request(PERMISSIONS.ANDROID.POST_NOTIFICATIONS);
-
-    console.log('PERMISSIONS', PERMISSIONS.ANDROID);
-    const token = await messaging().getToken();
-    const apnToken = await messaging().getAPNSToken();
-    dispatch({type: 'FCM_TOKEN', fcmToken: token});
-
-    console.log('FCM TOKEN ===>', token);
-    console.log('APN TOKEN ===>', apnToken);
-
     const enabled =
       authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
       authStatus === messaging.AuthorizationStatus.PROVISIONAL;
 
     if (enabled) {
       console.log('Authorization status:', authStatus);
+      const token = await messaging().getToken();
+      console.log('FCM Token:', token);
+      // You might want to send this token to your server
     }
-
-    console.log('loginState.fcmToken', loginState.fcmToken);
   }
 
   const getDataUseStatus = async token => {
@@ -184,7 +172,6 @@ const App = () => {
     setAuth(true);
     msgHandler();
     checkForAuthToken();
-    // Platform.OS === 'android' ? androidHealthCheck() : iOSHealthCheck();
     requestUserPermission();
     // getData('@healthPermissions')
     //   .then(res => {
@@ -211,6 +198,14 @@ const App = () => {
   //     setAuth(false);
   //   }
   // }, [loginState.dataUseStatus]);
+
+  useEffect(() => {
+    const unsubscribe = messaging().onMessage(async remoteMessage => {
+      console.log('A new FCM message arrived!', JSON.stringify(remoteMessage));
+    });
+
+    return unsubscribe;
+  }, []);
 
   return (
     <PaperProvider>

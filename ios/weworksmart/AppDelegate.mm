@@ -26,11 +26,21 @@
 @end
 #endif
 
+// Add these imports
+#import <UserNotifications/UserNotifications.h>
+#import <RNCPushNotificationIOS.h>
+
 @implementation AppDelegate
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
+  NSLog(@"Starting Firebase configuration...");
   [FIRApp configure];
+  NSLog(@"Firebase configured successfully.");
+
+  // Add this line to register for remote notifications
+  [application registerForRemoteNotifications];
+  NSLog(@"Registered for remote notifications.");
 
   RCTAppSetupPrepareApp(application, true);
 
@@ -45,7 +55,6 @@
 #endif
   
   NSDictionary *initProps = @{};
-
   UIView *rootView = RCTAppSetupDefaultRootView(bridge, @"weworksmart", initProps, true);
 
   if (@available(iOS 13.0, *)) {
@@ -106,6 +115,48 @@
 - (id<RCTTurboModule>)getModuleInstanceFromClass:(Class)moduleClass
 {
   return RCTAppSetupDefaultModuleFromClass(moduleClass);
+}
+
+// Add these methods for push notification handling
+
+// Required for the register event.
+- (void)application:(UIApplication *)application didRegisterForRemoteNotificationsWithDeviceToken:(NSData *)deviceToken
+{
+  NSLog(@"Successfully registered for remote notifications. Device token: %@", deviceToken);
+  [RNCPushNotificationIOS didRegisterForRemoteNotificationsWithDeviceToken:deviceToken];
+}
+
+// Required for the notification event. You must call the completion handler after handling the remote notification.
+- (void)application:(UIApplication *)application didReceiveRemoteNotification:(NSDictionary *)userInfo
+fetchCompletionHandler:(void (^)(UIBackgroundFetchResult))completionHandler
+{
+  NSLog(@"Received remote notification: %@", userInfo);
+  [RNCPushNotificationIOS didReceiveRemoteNotification:userInfo fetchCompletionHandler:completionHandler];
+}
+
+// Required for the registrationError event.
+- (void)application:(UIApplication *)application didFailToRegisterForRemoteNotificationsWithError:(NSError *)error
+{
+  NSLog(@"Failed to register for remote notifications. Error: %@", error);
+  [RNCPushNotificationIOS didFailToRegisterForRemoteNotificationsWithError:error];
+}
+
+// Required for localNotification event
+- (void)userNotificationCenter:(UNUserNotificationCenter *)center
+didReceiveNotificationResponse:(UNNotificationResponse *)response
+         withCompletionHandler:(void (^)(void))completionHandler
+{
+  NSLog(@"Received notification response: %@", response.notification.request.content.userInfo);
+  [RNCPushNotificationIOS didReceiveNotificationResponse:response];
+}
+
+// Called when a notification is delivered to a foreground app.
+- (void)userNotificationCenter:(UNUserNotificationCenter *)center
+       willPresentNotification:(UNNotification *)notification
+         withCompletionHandler:(void (^)(UNNotificationPresentationOptions options))completionHandler
+{
+  NSLog(@"Notification presented while app is in foreground: %@", notification.request.content.userInfo);
+  completionHandler(UNNotificationPresentationOptionSound | UNNotificationPresentationOptionAlert | UNNotificationPresentationOptionBadge);
 }
 
 #endif
