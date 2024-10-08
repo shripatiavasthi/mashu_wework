@@ -178,7 +178,7 @@ const LoginScreen = () => {
           }}>
           <View style={{flex: 1, position: 'relative'}}>
             <Image
-              source={GLOBAL_IMAGES.loginOverlay}
+              source={GLOBAL_IMAGES.loginImage}
               style={{
                 width: '100%',
                 resizeMode: 'cover',
