@@ -248,6 +248,7 @@ const LoginScreen = () => {
                             selectionColor={COLORS.primaryColor}
                             label="Email Address"
                             keyboardType="default"
+                            autoCapitalize="none"
                             style={[FORM_STYLE.inputText]}
                             theme={THEMES.inputTheme}
                             outlineColor={COLORS.textBorderColor}
@@ -275,6 +276,7 @@ const LoginScreen = () => {
                             secureTextEntry={showPass}
                             selectionColor={COLORS.primaryColor}
                             label="Password"
+                            autoCapitalize="none"
                             style={[FORM_STYLE.inputText]}
                             theme={THEMES.inputTheme}
                             outlineColor={COLORS.textBorderColor}
