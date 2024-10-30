@@ -5,7 +5,7 @@ const GLOBAL_IMAGES = {
   thumb_grey: require('../images/imports/range/thumb-grey.png'),
   surveyImage: require('../images/imports/stock-image/img-2.jpg'),
   loginImage: require('../images/imports/stock-image/img-1.jpg'),
-  loginOverlay: require('../images/imports/stock-image/Splash.png'),
+  loginOverlay: require('../images/imports/stock-image/img-3.jpg'),
   loginLogo: require('../images/imports/stock-image/Gritty-Work-Logo.svg'),
 };
 
