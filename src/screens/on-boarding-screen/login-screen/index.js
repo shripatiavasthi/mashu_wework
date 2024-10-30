@@ -354,6 +354,7 @@ const LoginScreen = () => {
                             fontSize: 16,
                             color: '#2256DA',
                             paddingHorizontal: 10,
+                            paddingVertical: 5,
                             marginVertical: 24,
                           }}>
                           Forgot Password?
