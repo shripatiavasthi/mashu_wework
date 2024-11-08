@@ -68,7 +68,7 @@ const ForgotPassword = ({route, navigation}) => {
         validateOnBlur={false} // Disable default validation on blur
         validateOnChange={false} // Disable default validation on change
         onSubmit={(values, actions) => {
-          const data = {email: values.email};
+          const data = {email: values.email.toLowerCase()};
           submitHandler(data, actions); // Pass Formik actions for better control
         }}>
         {({

@@ -217,11 +217,11 @@ const LoginScreen = () => {
                 return errors;
               }}
               onSubmit={values => {
-                console.log('Values:', values);
                 const data = {
-                  username: values.email,
+                  username: values.email.toLowerCase(),
                   password: values.password,
                 };
+                console.log('Values:', data);
                 submitHandler(data);
               }}>
               {({
