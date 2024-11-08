@@ -8,6 +8,7 @@
 
 import React, {useState, useEffect, useReducer} from 'react';
 import {
+  KeyboardAvoidingView,
   Platform,
   SafeAreaView,
   ScrollView,
@@ -212,6 +213,7 @@ const App = () => {
       <React.Fragment>
         <AuthContext.Provider value={{loginState, dispatch}}>
           <HeaderProvider>
+          <KeyboardAvoidingView style={{flex:1}} behavior={Platform.OS==='ios'?"padding":'height'}>
             {
               // Check if user has authToken. If not then redirect to rootStack else appStack.
               auth ? (
@@ -225,10 +227,14 @@ const App = () => {
                   <AppStack />
                 )
               ) : (
+               
+
+              
                 <RootStack />
               )
             }
             {!isNetConnected && <NoInternet />}
+            </KeyboardAvoidingView>
           </HeaderProvider>
         </AuthContext.Provider>
       </React.Fragment>
