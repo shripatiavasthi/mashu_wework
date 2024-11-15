@@ -217,11 +217,11 @@ const LoginScreen = () => {
                 return errors;
               }}
               onSubmit={values => {
-                console.log('Values:', values);
                 const data = {
-                  username: values.email,
+                  username: values.email.toLowerCase(),
                   password: values.password,
                 };
+                console.log('Values:', data);
                 submitHandler(data);
               }}>
               {({
@@ -248,6 +248,7 @@ const LoginScreen = () => {
                             selectionColor={COLORS.primaryColor}
                             label="Email Address"
                             keyboardType="default"
+                            autoCapitalize="none"
                             style={[FORM_STYLE.inputText]}
                             theme={THEMES.inputTheme}
                             outlineColor={COLORS.textBorderColor}
@@ -275,6 +276,7 @@ const LoginScreen = () => {
                             secureTextEntry={showPass}
                             selectionColor={COLORS.primaryColor}
                             label="Password"
+                            autoCapitalize="none"
                             style={[FORM_STYLE.inputText]}
                             theme={THEMES.inputTheme}
                             outlineColor={COLORS.textBorderColor}
@@ -354,6 +356,7 @@ const LoginScreen = () => {
                             fontSize: 16,
                             color: '#2256DA',
                             paddingHorizontal: 10,
+                            paddingVertical: 5,
                             marginVertical: 24,
                           }}>
                           Forgot Password?
