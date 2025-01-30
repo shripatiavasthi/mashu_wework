@@ -16,7 +16,7 @@ export const STYLE = StyleSheet.create({
     backgroundColor: COLORS.whiteColor,
     height: 64,
     borderBottomColor: COLORS.greyColor,
-    borderBottomWidth: 2,
+    borderBottomWidth: 1,
     paddingHorizontal: 20,
     flexDirection: 'row',
     alignItems: 'center',
@@ -26,10 +26,12 @@ export const STYLE = StyleSheet.create({
     backgroundColor: COLORS.primaryColor,
   },
   headerLogoWrap: {
-    width: 130,
+    alignItems: 'center',
+    justifyContent: 'center',
+
   },
   headerLogo: {
-    width: '100%',
+    width: 130,
     height: '100%',
     resizeMode: 'contain',
   },

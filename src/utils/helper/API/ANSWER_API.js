@@ -22,17 +22,27 @@ console.log(
 );
 
 // * User Login.
-const postAnswerAPI = (data, authToken) =>
-  axios({
-    method: 'post',
-    url: `${URL['BASE_URL_' + ENVIRONMENT]}/ans/create`,
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${authToken}`,
-    },
-    validateStatus: false,
-    data: JSON.stringify(data),
-  });
+const postAnswerAPI = async (data, authToken) => {
+  console.log('Posting answer:', data, authToken);
+
+  try {
+    const response = await axios({
+      method: 'post',
+      url: `${URL['BASE_URL_' + ENVIRONMENT]}/answer/create`,
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${authToken}`,
+      },
+      validateStatus: false,
+      data: JSON.stringify(data),
+    });
+    console.log('post ans response', response.data);
+    return response.data;
+  } catch (error) {
+    console.error('Request failed:', error);
+    throw new Error(`Request failed: ${error.message || 'Unknown error'}`);
+  }
+};
 
 // ansId=6315cdf05b37aca68a568525&ansCode=ans_code_2
 
@@ -50,12 +60,33 @@ const updateAnswerAPI = (ansId, isCompleteStatus, payload, authToken) =>
     data: JSON.stringify(payload),
   });
 
-const getAnswerAPI = (username, surveyId, date, authToken) =>
+const updateAnswerNewAPI = async (data, authToken) => {
+  try {
+    console.log(`UpdatingAnswer...`, data);
+
+    const resp = await axios({
+      method: 'put',
+      url: `${URL['BASE_URL_' + ENVIRONMENT]}/answer/update`,
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${authToken}`,
+      },
+
+      data: data,
+    });
+
+    console.log('Updating Response:', resp.data);
+    return resp.data;
+  } catch (error) {
+    console.error('Error updating answer:', error);
+    throw error;
+  }
+};
+
+const getAnswerAPI = (surveyId, authToken) =>
   axios({
     method: 'get',
-    url: `${
-      URL['BASE_URL_' + ENVIRONMENT]
-    }/ans?username=${username}&surveyId=${surveyId}&date=${date}`,
+    url: `${URL['BASE_URL_' + ENVIRONMENT]}/answer/survey/${surveyId}`,
     headers: {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${authToken}`,
@@ -94,7 +125,7 @@ const getLastSubmittedSurveyAPI = (username, authToken) =>
 
 export default ANSWER_API = {
   POST_ANSWER: postAnswerAPI,
-  UPDATE_ANSWER: updateAnswerAPI,
+  UPDATE_ANSWER: updateAnswerNewAPI,
   GET_ANSWER: getAnswerAPI,
   GET_PENDING_SURVEYS: getPendingSurveyAPI,
   GET_LAST_SUBMITTED_SURVEY: getLastSubmittedSurveyAPI,

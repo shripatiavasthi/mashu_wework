@@ -15,6 +15,9 @@ import NotificationDetailsScreen from '../screens/app-screen/notification-screen
 // navigation
 import {navigationRef} from './navigation-service';
 import DataPrivacy from '../components/data-privacy/data-privacy';
+import DrawerNavigation from './drawer-navigation';
+import {MainHeader} from '../components';
+import Notification from '../components/local-notification/notification';
 
 const Stack = createStackNavigator();
 
@@ -22,13 +25,20 @@ const AppStack = props => {
   const {userName, userToken, userType, subjectMatter, gender} = props;
 
   useEffect(() => {}, []);
-
   return (
     <NavigationContainer ref={navigationRef}>
+      <MainHeader />
       <Stack.Navigator initialRouteName="home-screen">
         <Stack.Screen
           name="home-screen"
           component={HomeScreen}
+          options={{
+            headerShown: false,
+          }}
+        />
+        <Stack.Screen
+          name="Drawer"
+          component={DrawerNavigation}
           options={{
             headerShown: false,
           }}
@@ -77,6 +87,7 @@ const AppStack = props => {
           }}
         />
       </Stack.Navigator>
+      <Notification />
     </NavigationContainer>
   );
 };

@@ -4,7 +4,7 @@ require_relative '../node_modules/react-native-permissions/scripts/setup'
 
 $RNFirebaseAsStaticFramework = true
 
-platform :ios, '11.0'
+platform :ios, '14.0'
 install! 'cocoapods', :deterministic_uuids => false
 
 setup_permissions([
@@ -55,6 +55,7 @@ target 'weworksmart' do
 
   pod 'react-native-splash-screen', :path => '../node_modules/react-native-splash-screen'
 
+
   target 'weworksmartTests' do
     inherit! :complete
     # Pods for testing
@@ -67,7 +68,8 @@ target 'weworksmart' do
   # use_flipper!()
 
   post_install do |installer|
-    react_native_post_install(installer)
-    __apply_Xcode_12_5_M1_post_install_workaround(installer)
+    installer.pods_project.build_configurations.each do |config|
+      config.build_settings["EXCLUDED_ARCHS[sdk=iphonesimulator*]"] = "arm64"
+    end
   end
 end
