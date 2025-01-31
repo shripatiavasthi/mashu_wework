@@ -34,6 +34,7 @@
 		00E356EE1AD99517003FC87E /* weworksmartTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = weworksmartTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		00E356F11AD99517003FC87E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		00E356F21AD99517003FC87E /* weworksmartTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = weworksmartTests.m; sourceTree = "<group>"; };
+		0B85D375E5EF61B9075C28C1 /* Pods-weworksmart.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-weworksmart.debug.xcconfig"; path = "Target Support Files/Pods-weworksmart/Pods-weworksmart.debug.xcconfig"; sourceTree = "<group>"; };
 		0C7E821DAE44432B2501AB73 /* Pods-weworksmart-weworksmartTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-weworksmart-weworksmartTests.debug.xcconfig"; path = "Target Support Files/Pods-weworksmart-weworksmartTests/Pods-weworksmart-weworksmartTests.debug.xcconfig"; sourceTree = "<group>"; };
 		13B07F961A680F5B00A75B9A /* weworksmart.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = weworksmart.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07FAF1A68108700A75B9A /* AppDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AppDelegate.h; path = weworksmart/AppDelegate.h; sourceTree = "<group>"; };
@@ -176,10 +177,10 @@
 		BBD78D7AC51CEA395F1C20DB /* Pods */ = {
 			isa = PBXGroup;
 			children = (
-				8B91EDE1A24813BAFB0601FD /* Pods-weworksmart.debug.xcconfig */,
 				B2755312828683696E5B90ED /* Pods-weworksmart.release.xcconfig */,
 				0C7E821DAE44432B2501AB73 /* Pods-weworksmart-weworksmartTests.debug.xcconfig */,
 				A539F115E2C2E76CEC871A69 /* Pods-weworksmart-weworksmartTests.release.xcconfig */,
+				0B85D375E5EF61B9075C28C1 /* Pods-weworksmart.debug.xcconfig */,
 			);
 			path = Pods;
 			sourceTree = "<group>";
@@ -562,7 +563,7 @@
 		};
 		13B07F941A680F5B00A75B9A /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 8B91EDE1A24813BAFB0601FD /* Pods-weworksmart.debug.xcconfig */;
+			baseConfigurationReference = 0B85D375E5EF61B9075C28C1 /* Pods-weworksmart.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
@@ -570,7 +571,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 6;
 				DEVELOPMENT_TEAM = 96LZ4VQ529;
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = V8A5KNQG4L;
 				ENABLE_BITCODE = NO;
@@ -612,7 +613,7 @@
 				CODE_SIGN_ENTITLEMENTS = weworksmart/weworksmartRelease.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 6;
 				DEVELOPMENT_TEAM = 96LZ4VQ529;
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = V8A5KNQG4L;
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = arm64;
