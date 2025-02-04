@@ -5,13 +5,15 @@ const GLOBAL_IMAGES = {
   thumb_grey: require('../images/imports/range/thumb-grey.png'),
   surveyImage: require('../images/imports/stock-image/img-2.jpg'),
   loginImage: require('../images/imports/stock-image/img-1.jpg'),
+  loginOverlay: require('../images/imports/stock-image/img-3.jpg'),
+  loginLogo: require('../images/imports/stock-image/Gritty-Work-Logo.svg'),
 };
 
 const GLOBAL_ILLUSTRATION = {
   survey: '../images/imports/illustration/survey.svg',
-  Happy: require('../images/imports/illustration/happy.png'),
+  happy: require('../images/imports/illustration/happy.png'),
   // Neutral: require('../images/imports/illustration/normal.png'),
-  Sad: require('../images/imports/illustration/sad.png'),
+  sad: require('../images/imports/illustration/sad.png'),
 };
 
 const GLOBAL_ICON = {

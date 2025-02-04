@@ -46,8 +46,46 @@ const updateDataUseStatus = authToken =>
     validateStatus: false,
   });
 
+const deleteProfile = authToken =>
+  axios({
+    method: 'delete',
+    url: `${URL['BASE_URL_' + ENVIRONMENT]}/user/delete`,
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${authToken}`,
+    },
+    validateStatus: false,
+  });
+
+// * Forgot Password - Validate Email
+const validateEmail = email =>
+  axios({
+    method: 'post',
+    url: `${URL['BASE_URL_' + ENVIRONMENT]}/user/validate-email`,
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    data: JSON.stringify({email}),
+    validateStatus: false,
+  });
+
+// * Forgot Password - Change Password
+const changePassword = (id, newPassword) =>
+  axios({
+    method: 'post',
+    url: `${URL['BASE_URL_' + ENVIRONMENT]}/user/change-password`,
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    data: JSON.stringify({id, new_password: newPassword}),
+    validateStatus: false,
+  });
+
 export default USER_API = {
   LOGIN: loginAPI,
   GET_DATA_USE_STATUS: getDataUseStatus,
   UPDATE_DATA_USE_STATUS: updateDataUseStatus,
+  DELETE_PROFILE: deleteProfile,
+  VALIDATE_EMAIL: validateEmail,
+  CHANGE_PASSWORD: changePassword,
 };

@@ -26,6 +26,8 @@ const RangeSlider = props => {
   const [max, setMax] = useState(props.max);
   const [floatingLabel, setFloatingLabel] = useState(false);
   const [thumbStatus, setThumbStatus] = useState(false);
+  const [selectedValue, setSelectedValue] = useState(props.value);
+  const [isUserInteraction, setIsUserInteraction] = useState(false);
 
   const renderThumb = useCallback(
     () => <Thumb status={thumbStatus} />,
@@ -35,24 +37,35 @@ const RangeSlider = props => {
   const renderRailSelected = useCallback(() => <RailSelected />, []);
   const renderLabel = useCallback(value => <Label text={value} />, []);
   const renderNotch = useCallback(() => <Notch />, []);
-  const handleValueChange = useCallback((low, high) => {
-    setLow(low);
-    setHigh(high);
-
-    // console.log(low, high, 'value');
-    props.onChange(low, high);
-  }, []);
 
   useEffect(() => {
-    if (low <= props.value && props.isSelected) {
-      handleOnSliderTouchStart();
+    if (props.value) {
+      setSelectedValue(props.value);
     }
-  }, []);
+    if (props.isSelected && parseInt(props.value) > props.min)
+      setThumbStatus(true);
+    else setThumbStatus(false);
+  }, [props.value, props.isSelected, props.reset]);
+
+  const handleValueChange = useCallback(
+    (low, high) => {
+      setLow(low);
+      setHigh(high);
+      setSelectedValue(low);
+
+      if (isUserInteraction) {
+        console.log(low, high, isUserInteraction, 'after value');
+        props.onChange(low, high);
+      }
+    },
+    [low, high, selectedValue],
+  );
 
   const handleOnSliderTouchStart = useCallback((low, high) => {
     console.log('low >>>', low, 'high >>>', high);
-    setThumbStatus(true);
-    props.onTouch(true);
+    setThumbStatus(false);
+    setIsUserInteraction(true);
+    props.onTouch(low, high);
   }, []);
 
   return (
@@ -62,7 +75,7 @@ const RangeSlider = props => {
         min={min}
         max={max}
         step={1}
-        low={props.value}
+        low={selectedValue}
         disableRange={rangeDisabled}
         floatingLabel={floatingLabel}
         renderThumb={() => renderThumb(false)}
@@ -75,7 +88,7 @@ const RangeSlider = props => {
       />
       <View style={STYLE.sliderTextWrap}>
         <View style={STYLE.sliderTextDetails}>
-          {/* <Text style={[STYLE.labelText]}>{min}</Text> */}
+          <Text style={[STYLE.labelText]}>{min}</Text>
           <Text
             style={[STYLE.sliderSubTextText, STYLE.sliderSubTextLeft]}
             numberOfLines={1}>
@@ -83,7 +96,7 @@ const RangeSlider = props => {
           </Text>
         </View>
         <View style={STYLE.sliderTextDetails}>
-          {/* <Text style={[STYLE.labelText, {textAlign: 'right'}]}>{max}</Text> */}
+          <Text style={[STYLE.labelText, {textAlign: 'right'}]}>{max}</Text>
           <Text
             style={[STYLE.sliderSubTextText, STYLE.sliderSubTextRight]}
             numberOfLines={1}>

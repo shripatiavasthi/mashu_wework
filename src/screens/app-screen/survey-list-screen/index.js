@@ -79,11 +79,11 @@ const SurveyListScreen = () => {
 
   return (
     <SafeAreaView style={[GLOBAL_STYLE.safeAreaView, GLOBAL_STYLE.bgColor]}>
-      <MainHeader
+      {/* <MainHeader
         statusBg={COLORS.whiteColor}
         barStyle={'dark-content'}
         homeAction={true}
-      />
+      /> */}
       {isLoading ? (
         <Loader />
       ) : (
@@ -106,7 +106,7 @@ const SurveyListScreen = () => {
                             height: 200,
                             resizeMode: 'cover',
                             borderTopRightRadius: 16,
-                            borderTopLeftRadius: 16
+                            borderTopLeftRadius: 16,
                           }}
                         />
                       }

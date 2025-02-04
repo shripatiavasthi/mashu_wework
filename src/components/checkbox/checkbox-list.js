@@ -1,35 +1,27 @@
 import React, {useContext} from 'react';
 import {View} from 'react-native';
-
 import {List, Text} from 'react-native-paper';
-
-// styles
 import {CHECKBOX_STYLE} from './checkbox-style';
 import {COLORS} from '../../assets/styles/imports/variables';
-
-// components
 import {CheckBox} from '../index';
-
-// redux
 import {AuthContext} from '../../redux/store';
 
 const CheckboxList = props => {
   const {loginState} = useContext(AuthContext);
 
-  // handle on change of check
+  // handle on change of checkbox
   const handleChange = value => {
     let _dataArr = [...props.data];
-    _dataArr.some(elems => {
+    _dataArr = _dataArr.map(elems => {
       if (elems.option_value === value) {
-        elems.isSelected = !elems.isSelected;
+        return { ...elems, isSelected: !elems.isSelected }; // toggle the isSelected value
       }
+      return elems;
     });
 
-    // console.log(value, event, _dataArr, "value, event, _dataArr")
-
-    props.onChange(value, _dataArr);
-    // console.log(value, _dataArr, 'selected checkbox');
-    // props.onChange(_dataArr);
+    // Pass the updated options array back to the parent component
+    props.onChange(_dataArr);
+    console.log(value, _dataArr, 'updated checkbox list');
   };
 
   return (
@@ -42,16 +34,16 @@ const CheckboxList = props => {
               <Text
                 style={[
                   CHECKBOX_STYLE.listTitle,
-                  {...(item.isSelected && CHECKBOX_STYLE.listTitleActive)},
+                  item.isSelected && CHECKBOX_STYLE.listTitleActive,
                 ]}>
                 {item.option_text}
               </Text>
             }
             titleStyle={CHECKBOX_STYLE.listTitle}
-            left={props => (
-              <View style={[CHECKBOX_STYLE.listLeftItem]}>
+            left={() => (
+              <View style={CHECKBOX_STYLE.listLeftItem}>
                 <CheckBox
-                  color={COLORS.primaryColor}
+                  color={COLORS.greenColor}
                   checked={item.isSelected}
                   onChange={() => {
                     handleChange(item.option_value);
@@ -61,7 +53,7 @@ const CheckboxList = props => {
             )}
             style={[
               CHECKBOX_STYLE.list,
-              {...(item.isSelected && CHECKBOX_STYLE.listActive)},
+              item.isSelected && CHECKBOX_STYLE.listActive,
             ]}
             onPress={() => {
               handleChange(item.option_value);

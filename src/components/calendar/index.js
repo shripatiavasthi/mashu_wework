@@ -1,15 +1,9 @@
-import React, {useEffect, useState, useContext} from 'react';
-import {
-  View,
-  Image,
-  TouchableOpacity,
-  StatusBar,
-  SafeAreaView,
-} from 'react-native';
+import React, {useEffect, useState, useCallback} from 'react';
+import {View, Text, TouchableOpacity, Platform} from 'react-native';
 import moment from 'moment';
 import _ from 'lodash';
-
 import {Calendar} from 'react-native-calendars';
+import DateTimePicker from 'react-native-modal-datetime-picker';
 
 // styles
 import {STYLE} from './style';
@@ -17,39 +11,42 @@ import {COLORS} from '../../assets/styles/imports/variables';
 import {FONT_REGULAR} from '../../assets/styles/imports/typography';
 
 const CalendarPicker = props => {
-  const [currentDate, setCurrentDate] = useState('');
-  const [startDate, setStartDate] = useState(null);
-  const [endDate, setEndDate] = useState(null);
+  const [currentDate, setCurrentDate] = useState(null);
+  const [showDatePicker, setShowDatePicker] = useState(false);
 
   useEffect(() => {
-    // const now = new Date();
-    // const tomorrow = new Date();
-    // tomorrow.setDate(now.getDate() + 1);
-
-    // setStartDate(tomorrow.getTime());
-    // const lastDay = new Date(now.getFullYear() + 1, 0);
-    // setEndDate(lastDay.getTime());
-
-    if (props.initialDate === '') {
-      // setCurrentDate(moment(new Date()).format('YYYY-MM-DD'));
-      // setCurrentDate('');
-      return;
+    if (props.initialDate && moment(props.initialDate).isValid()) {
+      setCurrentDate(moment(props.initialDate).format('YYYY-MM-DD'));
     } else {
-      setCurrentDate(props.initialDate);
+      setCurrentDate(null);
     }
+  }, [props.initialDate]);
 
-    // console.log('====================================');
-    // console.log('props.initialDate', props.initialDate);
-    // console.log('====================================');
-    // console.log('currentDate', currentDate);
-    // console.log('====================================');
-  }, []);
+  const setCurrentDateCalendar = useCallback(
+    (val, dateString) => {
+      if (moment(val).isValid()) {
+        const formattedDate = moment(val).format('YYYY-MM-DD');
+        setCurrentDate(formattedDate);
+        props.selectedDate(formattedDate, dateString);
+      }
+    },
+    [props],
+  );
 
-  const setCurrentDateCalendar = (val, dateString) => {
-    // console.warn(val, moment(day.timestamp).format('DD'), moment(day.timestamp).subtract(0, "month").startOf("month").format('MMMM'), moment(day.timestamp).format('YYYY'), moment(day.timestamp).subtract(0, "month"), weekDay[moment(day.timestamp).day()]);
-    setCurrentDate(val);
-    // console.log(val, dateString, "CalendarPicker")
-    props.selectedDate(val, dateString);
+  const handleDateChange = (event, selectedDate) => {
+    setShowDatePicker(false);
+    if (
+      event.type === 'set' &&
+      selectedDate &&
+      moment(selectedDate).isValid()
+    ) {
+      const formattedDate = moment(selectedDate).format('YYYY-MM-DD');
+      setCurrentDate(formattedDate);
+      props.selectedDate(formattedDate, moment(selectedDate));
+    } else if (event.type === 'dismissed' && !currentDate) {
+      setCurrentDate(null);
+      props.selectedDate('', null);
+    }
   };
 
   const getDisabledDates = (startDate, endDate, daysToDisable) => {
@@ -67,17 +64,47 @@ const CalendarPicker = props => {
     return disabledDates;
   };
 
+  const handleMonthChange = month => {
+    if (currentDate) {
+      const newDate = moment(currentDate).month(month).format('YYYY-MM-DD');
+      setCurrentDateCalendar(newDate, moment(newDate));
+    }
+  };
+
+  const CustomHeader = React.useMemo(() => {
+    return () => (
+      <View style={styles.headerContainer}>
+        <TouchableOpacity onPress={() => setShowDatePicker(true)}>
+          <Text style={styles.headerText}>
+            {currentDate
+              ? moment(currentDate).format('MMMM YYYY')
+              : 'Select Date'}
+          </Text>
+        </TouchableOpacity>
+      </View>
+    );
+  }, [currentDate, setShowDatePicker]);
+
   return (
     <View style={[STYLE.cardWrap]}>
-      {console.log(
-        'currentDate',
-        currentDate,
-        'props.initialDate',
-        props.initialDate,
+      {showDatePicker && (
+        <DateTimePicker
+          isVisible={showDatePicker}
+          mode="date"
+          onConfirm={(date) => handleDateChange({type: 'set'}, date)}
+          onCancel={() => setShowDatePicker(false)}
+          date={currentDate ? moment(currentDate).toDate() : new Date()}
+          maximumDate={new Date()}
+          textColor={COLORS.blackColor}
+          accentColor={COLORS.primaryColor}
+          themeVariant="light"
+          style={{
+            backgroundColor: COLORS.whiteColor,
+          }}
+        />
       )}
       <Calendar
-        current={props.initialDate}
-        initialDate={props.initialDate}
+        initialDate={currentDate || undefined}
         markingType={'multi-dot'}
         style={{
           borderWidth: 0,
@@ -103,27 +130,85 @@ const CalendarPicker = props => {
           textDayHeaderFontWeight: '700',
           textMonthFontWeight: '700',
         }}
-        // disabledDaysIndexes={[0, 1, 2, 3, 4, 5, 6]}
         markedDates={{
-          [currentDate]: {
-            selected: true,
-            selectedColor: COLORS.blackColor,
-            color: COLORS.blackColor,
-            marked: true,
-            dotColor: '#50cebb',
-          },
-          ...getDisabledDates(startDate, endDate, [0, 1, 2, 3, 4, 5, 6]),
+          [currentDate]: currentDate
+            ? {
+                selected: true,
+                selectedColor: COLORS.blackColor,
+                color: COLORS.blackColor,
+                marked: true,
+                dotColor: '#50cebb',
+              }
+            : {},
+          ...getDisabledDates(
+            props.startDate,
+            props.endDate,
+            [0, 1, 2, 3, 4, 5, 6],
+          ),
         }}
         enableSwipeMonths={true}
         onDayPress={day => {
           setCurrentDateCalendar(day.dateString, day);
         }}
-        maxDate={new Date()}
+        onMonthChange={month => {
+          handleMonthChange(month.month - 1);
+        }}
+        maxDate={new Date().toISOString().split('T')[0]}
+        renderHeader={CustomHeader}
       />
     </View>
   );
 };
 
-CalendarPicker.defaultProps = {};
+CalendarPicker.defaultProps = {
+  initialDate: '',
+  defaultDate: null,
+  selectedDate: () => {},
+  startDate: null,
+  endDate: null,
+};
+
+const styles = {
+  pickerContainer: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    padding: 3,
+  },
+  pickerLabel: {
+    fontSize: 16,
+
+    fontWeight: 'bold',
+    color: COLORS.blackColor,
+  },
+  picker: {
+    width: 120,
+    color: COLORS.blackColor,
+    borderColor: COLORS.blackColor,
+    backgroundColor: COLORS.whiteColor,
+    borderRadius: 8,
+  },
+  dateText: {
+    fontSize: 16,
+    color: COLORS.blackColor,
+    marginLeft: 10,
+  },
+  headerContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingVertical: 10,
+    paddingHorizontal: 10,
+  },
+  headerText: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: COLORS.blackColor,
+  },
+  arrowText: {
+    fontSize: 24,
+    color: COLORS.blackColor,
+  },
+};
 
 export default CalendarPicker;
