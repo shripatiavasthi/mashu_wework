@@ -707,7 +707,7 @@ const SurveyQuizScreen = props => {
                             setError(true);
                             errors.text = 'Required';
                           } else if (
-                            values.text > surveyQuizList[currentQuiz].max_value
+                           ( values.text > surveyQuizList[currentQuiz].max_value) && surveyQuizList[currentQuiz].is_numeric
                           ) {
                             setError(true);
                             errors.text = `Maximum ${surveyQuizList[currentQuiz].max_value} only`;

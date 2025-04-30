@@ -447,7 +447,6 @@ const styles = StyleSheet.create({
     fontWeight: '900',
     color: '#414241',
     lineHeight: 45,
-    textTransform: 'capitalize',
   },
   dateText: {
     fontSize: 14,

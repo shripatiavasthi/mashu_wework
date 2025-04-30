@@ -32,6 +32,10 @@ const SurveyCard = ({survey, onStart, onResume}) => {
     () => endDateMoment.diff(currentTime, 'days'),
     [endDateMoment, currentTime],
   );
+  const hoursLeft = useMemo(
+    () => endDateMoment.diff(currentTime, 'hours'),
+    [endDateMoment, currentTime],
+  );
   const isExpired = useMemo(() => daysLeft <= 2, [daysLeft]);
 
   const handlePress = () => {
@@ -123,7 +127,9 @@ const SurveyCard = ({survey, onStart, onResume}) => {
         {isExpired && (
           <View style={styles.expiryContainer}>
             <Text style={styles.expiryText}>
-              {daysLeft === 0 ? 'Expires Today' : `Expires in ${daysLeft} days`}
+              {hoursLeft < 24 
+                ? 'Expires Today'
+                : `Expires in ${daysLeft} days`}
             </Text>
           </View>
         )}
