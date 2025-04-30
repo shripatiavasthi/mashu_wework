@@ -72,7 +72,7 @@ const styles = StyleSheet.create({
   description: {
     marginTop: 5,
     fontSize: 14,
-    height: 20,
+    minheight: 20,
     lineHeight: 19,
     color: '#666666',
     fontFamily: 'lato',
