@@ -27,7 +27,6 @@ const styles = StyleSheet.create({
     fontFamily: 'lato',
     color: '#414241',
     fontWeight: '900',
-    textTransform: 'capitalize',
   },
   email: {
     fontFamily: 'lato',
