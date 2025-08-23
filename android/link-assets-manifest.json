@@ -1,0 +1,13 @@
+{
+  "migIndex": 1,
+  "data": [
+    {
+      "path": "src/assets/fonts/Poppins-Regular.ttf",
+      "sha1": "440dc8992517a306d66e55cb0afed0cfe9b971b5"
+    },
+    {
+      "path": "src/assets/fonts/lato.ttf",
+      "sha1": "127f241871a9fe42cd8d073a0835410f3824d57c"
+    }
+  ]
+}

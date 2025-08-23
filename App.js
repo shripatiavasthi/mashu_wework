@@ -35,7 +35,7 @@ import {
 import messaging from '@react-native-firebase/messaging';
 
 // splash screen
-import SplashScreen from 'react-native-splash-screen';
+// import SplashScreen from 'react-native-splash-screen';
 
 // import AppNavigator from './src/navigation/index';
 import AppStack from './src/navigation/app-navigation';
@@ -182,7 +182,7 @@ const App = () => {
   };
 
   useEffect(() => {
-    SplashScreen.hide();
+    // SplashScreen.hide();
     setAuth(true);
     msgHandler();
     checkForAuthToken();
