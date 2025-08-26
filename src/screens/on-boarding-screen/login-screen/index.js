@@ -170,19 +170,20 @@ const LoginScreen = () => {
         backgroundColor="transparent"
         barStyle="dark-content"
       />
-      <View style={[GLOBAL_STYLE.safeAreaView, GLOBAL_STYLE.bgColor]}>
+      <ScrollView style={[GLOBAL_STYLE.safeAreaView, GLOBAL_STYLE.bgColor]}>
         <View
           style={{
             flex: 1,
             justifyContent: 'space-between',
           }}>
-          <View style={{flex: 1, position: 'relative'}}>
+          <View style={{maxHeight: 300, position: 'relative'}}>
             <Image
               source={GLOBAL_IMAGES.loginImage}
               style={{
                 width: '100%',
-                resizeMode: 'cover',
-                height: '100%',
+                resizeMode: 'contain',
+                // height: '100%',
+                maxHeight: 300,
                 borderBottomRightRadius: 24,
                 borderBottomLeftRadius: 24,
                 backgroundColor: 'white',
@@ -383,7 +384,7 @@ const LoginScreen = () => {
             </Formik>
           </View>
         </View>
-      </View>
+      </ScrollView>
     </>
   );
 };

@@ -14,7 +14,7 @@ import {
 export const STYLE = StyleSheet.create({
   headerWrap: {
     backgroundColor: COLORS.whiteColor,
-    height: 64,
+    height: 50,
     borderBottomColor: COLORS.greyColor,
     borderBottomWidth: 1,
     paddingHorizontal: 20,

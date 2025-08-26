@@ -93,7 +93,7 @@ const MainHeader = React.memo(() => {
           <View
             style={{
               backgroundColor: headerConfig.statusBg,
-              height: StatusBar.currentHeight,
+              height: 15,
             }}>
             <SafeAreaView>
               <StatusBar
