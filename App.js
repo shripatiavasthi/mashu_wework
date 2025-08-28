@@ -10,7 +10,6 @@ import React, {useState, useEffect, useReducer} from 'react';
 import {
   KeyboardAvoidingView,
   Platform,
-  SafeAreaView,
   ScrollView,
   StatusBar,
   StyleSheet,
@@ -60,6 +59,7 @@ import {useNetInfo} from '@react-native-community/netinfo';
 import DataPrivacy from './src/components/data-privacy/data-privacy';
 import {HeaderProvider} from './src/components/header/header-context';
 import USER_API from './src/utils/helper/API/USER_API';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const App = () => {
   const netInfo = useNetInfo();
@@ -222,6 +222,10 @@ const App = () => {
   }, []);
 
   return (
+    <>
+     <StatusBar backgroundColor="#264d9b" barStyle="dark-content" />
+    
+    <SafeAreaView style={{flex:1}}>
     <PaperProvider>
       <React.Fragment>
         <AuthContext.Provider value={{loginState, dispatch}}>
@@ -252,6 +256,7 @@ const App = () => {
         </AuthContext.Provider>
       </React.Fragment>
     </PaperProvider>
+    </SafeAreaView></>
   );
 };
 

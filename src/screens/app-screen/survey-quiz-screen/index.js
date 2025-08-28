@@ -539,7 +539,7 @@ const SurveyQuizScreen = props => {
   // );
 
   return (
-    <SafeAreaView style={[GLOBAL_STYLE.safeAreaView, GLOBAL_STYLE.bgColor]}>
+    <View style={[GLOBAL_STYLE.safeAreaView, GLOBAL_STYLE.bgColor]}>
       {loading ? (
         <Loader />
       ) : (
@@ -1088,7 +1088,7 @@ const SurveyQuizScreen = props => {
           NavigationService.navigate('survey-complete-screen');
         }}
       />
-    </SafeAreaView>
+    </View>
   );
 };
 
