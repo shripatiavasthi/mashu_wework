@@ -225,7 +225,7 @@ const App = () => {
     <>
      <StatusBar backgroundColor="#264d9b" barStyle="dark-content" />
     
-    <SafeAreaView style={{flex:1}}>
+    <SafeAreaView style={{flex:1, paddingTop: Platform.OS === 'ios' ? 20 : 0}}>
     <PaperProvider>
       <React.Fragment>
         <AuthContext.Provider value={{loginState, dispatch}}>
