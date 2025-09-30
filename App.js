@@ -16,8 +16,8 @@ import {
   Text,
   useColorScheme,
   View,
+  PermissionsAndroid
 } from 'react-native';
-import {request, PERMISSIONS} from 'react-native-permissions';
 // import GoogleFit, {Scopes} from 'react-native-google-fit';
 // import AppleHealthKit, {
 //   HealthValue,
@@ -116,10 +116,9 @@ const App = () => {
     const authStatus = await messaging().requestPermission();
 
     // For android devices running android 13 or API Version 33 & android 14 or above
-    if (Platform.OS === 'android' && Platform.Version >= 33)
-      await request(PERMISSIONS.ANDROID.POST_NOTIFICATIONS);
+    if (Platform.OS === 'android' && Platform.Version >= 33) 
+      await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS);
 
-    console.log('PERMISSIONS', PERMISSIONS.ANDROID);
     const token = await messaging().getToken();
     const apnToken = await messaging().getAPNSToken();
     dispatch({type: 'FCM_TOKEN', fcmToken: token});
