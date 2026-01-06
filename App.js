@@ -6,7 +6,7 @@
  * @flow strict-local
  */
 
-import React, {useState, useEffect, useReducer} from 'react';
+import React, { useState, useEffect, useReducer } from 'react';
 import {
   KeyboardAvoidingView,
   Platform,
@@ -16,7 +16,8 @@ import {
   Text,
   useColorScheme,
   View,
-  PermissionsAndroid
+  PermissionsAndroid,
+  Alert
 } from 'react-native';
 // import GoogleFit, {Scopes} from 'react-native-google-fit';
 // import AppleHealthKit, {
@@ -33,6 +34,9 @@ import {
 
 import messaging from '@react-native-firebase/messaging';
 
+
+
+
 // splash screen
 // import SplashScreen from 'react-native-splash-screen';
 
@@ -41,23 +45,23 @@ import AppStack from './src/navigation/app-navigation';
 import RootStack from './src/navigation/root-navigation';
 
 // redux management
-import {AuthContext, initialState, loginReducer} from './src/redux/store';
+import { AuthContext, initialState, loginReducer } from './src/redux/store';
 
 // components
-import {Loader, MainHeader} from './src/components';
+import { Loader, MainHeader } from './src/components';
 
 // utils
-import {getData, storeData} from './src/utils/helper/localStorage';
+import { getData, storeData } from './src/utils/helper/localStorage';
 //import USER_HEALTH_API from './src/utils/helper/API/USER_HEALTH_API';
-import {COLORS} from './src/assets/styles/imports/variables';
+import { COLORS } from './src/assets/styles/imports/variables';
 
 // navigation
 
 //no internet
 import NoInternet from './src/components/no-internet';
-import {useNetInfo} from '@react-native-community/netinfo';
+import { useNetInfo } from '@react-native-community/netinfo';
 import DataPrivacy from './src/components/data-privacy/data-privacy';
-import {HeaderProvider} from './src/components/header/header-context';
+import { HeaderProvider } from './src/components/header/header-context';
 import USER_API from './src/utils/helper/API/USER_API';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -70,12 +74,49 @@ const App = () => {
 
   const [auth, setAuth] = useState(true);
 
+
+  // async function requestUserPermission() {
+  //   const authStatus = await messaging().requestPermission();
+  //   const enabled =
+  //     authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
+  //     authStatus === messaging.AuthorizationStatus.PROVISIONAL;
+
+  //   if (enabled) {
+  //     console.log('Authorization status:', authStatus);
+  //   }
+  // }
+
+  // const getFcmToken = async () => {
+  //   const fcmToken = await messaging().getToken();
+  //   if (fcmToken) {
+  //     Alert.alert('Your Firebase Token is:', fcmToken);
+  //     console.log('Your Firebase Token is:', fcmToken);
+  //   } else {
+  //     console.log('Failed', 'No token received');
+  //   }
+  // };
+
+  // React.useEffect(() => {
+  //   const initFCM = async () => {
+  //     await messaging().requestPermission();
+  //     const token = await messaging().getToken();
+  //     console.log('FCM TOKEN:', token);
+  //   };
+
+  //   initFCM();
+  //   getFcmToken()
+  //   requestUserPermission()
+  // }, []);
+
+
+
+
   const msgHandler = async () => {
     // handles notification received in background.
     const saveStatusToStorage = async (key, value) => {
       try {
         await storeData(key, value);
-        dispatch({type: 'UPDATE_BADGE_STATUS', badgeStatus: value});
+        dispatch({ type: 'UPDATE_BADGE_STATUS', badgeStatus: value });
         console.log(
           'Data set in local-storage & redux action has been dispatched!',
         );
@@ -116,12 +157,12 @@ const App = () => {
     const authStatus = await messaging().requestPermission();
 
     // For android devices running android 13 or API Version 33 & android 14 or above
-    if (Platform.OS === 'android' && Platform.Version >= 33) 
+    if (Platform.OS === 'android' && Platform.Version >= 33)
       await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS);
 
     const token = await messaging().getToken();
     const apnToken = await messaging().getAPNSToken();
-    dispatch({type: 'FCM_TOKEN', fcmToken: token});
+    dispatch({ type: 'FCM_TOKEN', fcmToken: token });
 
     console.log('FCM TOKEN ===>', token);
     console.log('APN TOKEN ===>', apnToken);
@@ -202,7 +243,7 @@ const App = () => {
       console.log(loginState.refreshFCMToken, 'loginState.refreshFCMToken');
       console.log('Inside refreshFCMToken if condition');
       requestUserPermission();
-      dispatch({type: 'REFRESH_FCM_TOKEN', refreshFCMToken: false});
+      dispatch({ type: 'REFRESH_FCM_TOKEN', refreshFCMToken: false });
     }
   }, [loginState.refreshFCMToken]);
 
@@ -222,40 +263,40 @@ const App = () => {
 
   return (
     <>
-     <StatusBar backgroundColor="#264d9b" barStyle="dark-content" />
-    
-    <SafeAreaView style={{flex:1, paddingTop: Platform.OS === 'ios' ? 20 : 0}}>
-    <PaperProvider>
-      <React.Fragment>
-        <AuthContext.Provider value={{loginState, dispatch}}>
-          <HeaderProvider>
-          <KeyboardAvoidingView style={{flex:1}} behavior={Platform.OS==='ios'?"padding":'height'}>
-            {
-              // Check if user has authToken. If not then redirect to rootStack else appStack.
-              auth ? (
-                <Loader bgColor={COLORS.primaryColor} />
-              ) : loginState.username != null &&
-                loginState.authToken != null ? (
-                loginState?.dataUseStatus == false ? (
-                  // <DataPrivacy status={false} label={'Acknowledge'} />
-                  <></>
-                ) : (
-                  <AppStack />
-                )
-              ) : (
-               
+      <StatusBar backgroundColor="#264d9b" barStyle="dark-content" />
 
-              
-                <RootStack />
-              )
-            }
-            {!isNetConnected && <NoInternet />}
-            </KeyboardAvoidingView>
-          </HeaderProvider>
-        </AuthContext.Provider>
-      </React.Fragment>
-    </PaperProvider>
-    </SafeAreaView></>
+      <SafeAreaView style={{ flex: 1, paddingTop: Platform.OS === 'ios' ? 20 : 0 }}>
+        <PaperProvider>
+          <React.Fragment>
+            <AuthContext.Provider value={{ loginState, dispatch }}>
+              <HeaderProvider>
+                <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? "padding" : 'height'}>
+                  {
+                    // Check if user has authToken. If not then redirect to rootStack else appStack.
+                    auth ? (
+                      <Loader bgColor={COLORS.primaryColor} />
+                    ) : loginState.username != null &&
+                      loginState.authToken != null ? (
+                      loginState?.dataUseStatus == false ? (
+                        // <DataPrivacy status={false} label={'Acknowledge'} />
+                        <></>
+                      ) : (
+                        <AppStack />
+                      )
+                    ) : (
+
+
+
+                      <RootStack />
+                    )
+                  }
+                  {!isNetConnected && <NoInternet />}
+                </KeyboardAvoidingView>
+              </HeaderProvider>
+            </AuthContext.Provider>
+          </React.Fragment>
+        </PaperProvider>
+      </SafeAreaView></>
   );
 };
 

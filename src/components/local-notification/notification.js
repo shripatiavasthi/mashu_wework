@@ -1,101 +1,107 @@
-import React from 'react';
-import {Platform} from 'react-native';
-import PushNotification from 'react-native-push-notification';
-import PushNotificationIOS from '@react-native-community/push-notification-ios';
+
+
+import React, {useEffect} from 'react';
+import {PermissionsAndroid, Platform} from 'react-native';
+import notifee, {AndroidImportance, EventType} from '@notifee/react-native';
 import messaging from '@react-native-firebase/messaging';
 import {useNavigation} from '@react-navigation/native';
 
-const configurePushNotifications = onNotificationClick => {
-  PushNotification.configure({
-    onRegister: function (token) {
-      console.log('TOKEN:', token);
-    },
-    onNotification: function (notification) {
-      console.log('NOTIFICATION:', notification);
+async function requestNotificationPermissions() {
+  await messaging().requestPermission();
 
-      if (onNotificationClick) {
-        onNotificationClick(notification);
-      }
-
-      // Required for iOS
-      if (Platform.OS === 'ios') {
-        notification.finish(PushNotificationIOS.FetchResult.NoData);
-      }
-    },
-    // iOS-specific settings
-    permissions: {
-      alert: true,
-      badge: true,
-      sound: true,
-    },
-    popInitialNotification: true,
-    requestPermissions: true,
-  });
-
-  // Create channel for Android
-  if (Platform.OS === 'android') {
-    PushNotification.createChannel(
-      {
-        channelId: 'test-channel',
-        channelName: 'Test Channel',
-        channelDescription: 'A test channel for local notifications',
-        importance: 4,
-        vibrate: true,
-      },
-      created => console.log(`Channel created: ${created}`),
+  if (Platform.OS === 'android' && Platform.Version >= 33) {
+    await PermissionsAndroid.request(
+      PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS,
     );
   }
-};
+
+  if (Platform.OS === 'ios') {
+    await notifee.requestPermission();
+  }
+}
+
+async function ensureAndroidChannel() {
+  if (Platform.OS !== 'android') {
+    return;
+  }
+
+  await notifee.createChannel({
+    id: 'default',
+    name: 'Default',
+    importance: AndroidImportance.HIGH,
+  });
+}
+
+async function displayNotification(remoteMessage) {
+  const {title, body} = remoteMessage.notification || {};
+
+  await notifee.displayNotification({
+    title,
+    body,
+    data: remoteMessage.data,
+    android: {
+      channelId: 'default',
+      pressAction: {id: 'default'},
+    },
+    ios: {
+      foregroundPresentationOptions: {
+        alert: true,
+        badge: true,
+        sound: true,
+      },
+    },
+  });
+}
 
 export default function Notification() {
   const navigation = useNavigation();
 
-  React.useEffect(() => {
-    const handleForegroundNotification = async msg => {
-      console.log('noti',msg)
-      if (msg && msg.notification) {
-        if (Platform.OS === 'ios') {
-          PushNotificationIOS.addNotificationRequest({
-            id: msg.messageId,
-            title: msg.notification.title,
-            body: msg.notification.body,
-            sound: 'default',
-          });
-        } else {
-          PushNotification.localNotification({
-            channelId: 'test-channel',
-            title: msg.notification.title,
-            message: msg.notification.body,
-            playSound: true,
-            soundName: 'default',
-            importance: 'high',
-            vibrate: true,
-          });
+  useEffect(() => {
+    const handleNotificationPress = notification => {
+      navigation.navigate('notify-details-screen', {
+        item: {
+          title: notification?.title,
+          description: notification?.body ?? notification?.data?.message,
+          createdAt: notification?.data?.date,
+        },
+        isRedirectFrom: 'notification',
+      });
+    };
+
+    const setupNotifications = async () => {
+      try {
+        await requestNotificationPermissions();
+        await ensureAndroidChannel();
+      } catch (err) {
+        console.log('Notification permission setup failed', err);
+      }
+    };
+
+    setupNotifications();
+
+    const unsubscribeOnMessage = messaging().onMessage(async msg => {
+      if (msg?.notification) {
+        await displayNotification(msg);
+      }
+    });
+
+    const unsubscribeForeground = notifee.onForegroundEvent(
+      ({type, detail}) => {
+        if (type === EventType.PRESS) {
+          handleNotificationPress(detail.notification);
         }
+      },
+    );
 
-        console.log(msg);
+    notifee.onBackgroundEvent(async ({type, detail}) => {
+      if (type === EventType.PRESS) {
+        handleNotificationPress(detail.notification);
       }
-    };
+    });
 
-    const handleNotificationClick = notification => {
-      const isIOS = Platform.OS === 'ios';
-      if (isIOS || notification.foreground) {
-        navigation.navigate('notify-details-screen', {
-          item: {
-            title: isIOS ? notification.title : notification.title,
-            description: isIOS ? notification.body : notification.message,
-            createdAt: isIOS ? notification.date : notification.date,
-          },
-          isRedirectFrom: 'notification-invoked',
-        });
-      }
-    };
-
-    configurePushNotifications(handleNotificationClick)
-
-    const unsubscribe = messaging().onMessage(handleForegroundNotification);
     return () => {
-      unsubscribe();
+      unsubscribeOnMessage();
+      unsubscribeForeground();
     };
   }, [navigation]);
 
