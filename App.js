@@ -1,23 +1,9 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- * @flow strict-local
- */
-
 import React, { useState, useEffect, useReducer } from 'react';
 import {
   KeyboardAvoidingView,
   Platform,
-  ScrollView,
   StatusBar,
-  StyleSheet,
-  Text,
-  useColorScheme,
-  View,
   PermissionsAndroid,
-  Alert
 } from 'react-native';
 // import GoogleFit, {Scopes} from 'react-native-google-fit';
 // import AppleHealthKit, {
@@ -33,8 +19,6 @@ import {
 } from 'react-native-paper';
 
 import messaging from '@react-native-firebase/messaging';
-
-
 
 
 // splash screen
@@ -73,42 +57,6 @@ const App = () => {
   const [loginState, dispatch] = useReducer(loginReducer, initialState);
 
   const [auth, setAuth] = useState(true);
-
-
-  // async function requestUserPermission() {
-  //   const authStatus = await messaging().requestPermission();
-  //   const enabled =
-  //     authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
-  //     authStatus === messaging.AuthorizationStatus.PROVISIONAL;
-
-  //   if (enabled) {
-  //     console.log('Authorization status:', authStatus);
-  //   }
-  // }
-
-  // const getFcmToken = async () => {
-  //   const fcmToken = await messaging().getToken();
-  //   if (fcmToken) {
-  //     Alert.alert('Your Firebase Token is:', fcmToken);
-  //     console.log('Your Firebase Token is:', fcmToken);
-  //   } else {
-  //     console.log('Failed', 'No token received');
-  //   }
-  // };
-
-  // React.useEffect(() => {
-  //   const initFCM = async () => {
-  //     await messaging().requestPermission();
-  //     const token = await messaging().getToken();
-  //     console.log('FCM TOKEN:', token);
-  //   };
-
-  //   initFCM();
-  //   getFcmToken()
-  //   requestUserPermission()
-  // }, []);
-
-
 
 
   const msgHandler = async () => {
@@ -301,3 +249,5 @@ const App = () => {
 };
 
 export default App;
+
+ 
